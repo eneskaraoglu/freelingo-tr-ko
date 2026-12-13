@@ -1,7 +1,8 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-import released from '../../../content/en-tr/released.json';
+import type { ReleasedContent } from '../../core/content/released';
+import { bundledReleased } from '../bundledContent';
 import { listDailyActivity } from '../dailyActivityRepo';
 import { getLessonProgress } from '../lessonProgressRepo';
 import { listMemories } from '../memoryRepo';
@@ -14,9 +15,19 @@ import { createTestDb } from './testDb';
 // current app: build that release's database schema, fill it with the data
 // it writes, upgrade, read it back. One sample per schema version: the first
 // release that shipped it has releases/<version>.sql.
+const released = bundledReleased as ReleasedContent;
 const firstPerSchema = [...new Map([...released.releases].reverse().map((r) => [r.schemaVersion, r])).values()];
 
 describe('updating from a released version keeps all learner progress', () => {
+  // A new app has no release yet; the first upload records one (docs/RELEASE.md §5)
+  // and adds releases/<version>.sql with sample learner data in its schema.
+  if (firstPerSchema.length === 0) {
+    it('has nothing to upgrade before the first Google Play release', () => {
+      expect(released.releases).toEqual([]);
+    });
+    return;
+  }
+
   it.each(firstPerSchema.map((r) => [r.version, r.schemaVersion] as const))('from %s (schema v%i)', async (version, schemaVersion) => {
     const file = join(__dirname, 'releases', `${version}.sql`);
     expect(existsSync(file)).toBe(true); // add releases/<version>.sql for every new schema version

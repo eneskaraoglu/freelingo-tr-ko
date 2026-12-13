@@ -80,7 +80,8 @@ the "KO" badge are done.
   `content/tr-ko/released.json` incl. the database schema version; commit
   it with the release). If the schema version is new, add
   `src/data/__tests__/releases/<version>.sql` with sample learner data in
-  that schema (copy the previous one); `releaseUpgrade.test.ts` upgrades
+  that schema (copy the previous one; for the first release write the sample
+  data that `releaseUpgrade.test.ts` reads back, in the current schema); `releaseUpgrade.test.ts` upgrades
   every release's data to the current schema and fails if anything is lost.
 - Saved progress for lessons or words the app no longer has (e.g. from an
   old backup) is ignored (`knownMemories`, `knownLessonProgress`).

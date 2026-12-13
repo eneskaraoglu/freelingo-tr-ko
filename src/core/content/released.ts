@@ -1,6 +1,6 @@
 import type { Course } from './buildCourse';
 
-// What each published release contained (content/en-tr/released.json).
+// What each published release contained (content/<pairId>/released.json).
 // Learner progress is stored by lesson ID (lesson_progress) and item ID
 // (item_memory), so a later update must keep every released lesson and
 // item, and an item must keep its text: changing "cat" to "dog" would turn
@@ -12,7 +12,7 @@ export type Release = {
   date: string;
   schemaVersion: number; // learner database version the release shipped (src/data/migrations.ts)
   lessonIds: string[];
-  items: Record<string, string>; // item ID → English text
+  items: Record<string, string>; // item ID → target-language text
 };
 
 export type ReleasedContent = { releases: Release[] };

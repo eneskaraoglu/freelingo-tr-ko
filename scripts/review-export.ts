@@ -4,6 +4,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { langPair } from '../src/config/langPair';
 import type { CourseFiles } from '../src/core/content/schema';
 import { loadCourseFilesFromDisk } from './contentFiles';
 import { reviewSheet } from './review/reviewSheet';
@@ -14,7 +15,7 @@ if (units.length === 0) {
   process.exit(1);
 }
 const root = join(__dirname, '..');
-const files = loadCourseFilesFromDisk(join(root, 'content', 'en-tr')) as CourseFiles;
+const files = loadCourseFilesFromDisk(join(root, 'content', langPair.pairId)) as CourseFiles;
 const outDir = join(root, '.generated', 'review');
 mkdirSync(outDir, { recursive: true });
 for (const unit of units) {
