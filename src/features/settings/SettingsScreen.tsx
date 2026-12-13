@@ -1,9 +1,9 @@
 import { useMemo, useRef, useState } from 'react';
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import langPair from '../../../langpair.json';
 import { version } from '../../../package.json';
 import { useApp, useProfile } from '../../app/AppContext';
+import { langPair } from '../../config/langPair';
 import { sentenceCredits } from '../../core/content/credits';
 import type { DailyGoal, Profile } from '../../core/types';
 import { saveProfile } from '../../data/profileRepo';

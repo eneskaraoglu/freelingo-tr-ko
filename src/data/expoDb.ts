@@ -1,6 +1,6 @@
 import * as SQLite from 'expo-sqlite';
 
-import langPair from '../../langpair.json';
+import { langPair } from '../config/langPair';
 import type { Db } from './db';
 import { migrate } from './migrations';
 
