@@ -38,7 +38,7 @@ Known state after Phase 1: `content/en-tr/` is gone, so `src/data/bundledContent
 `validate:content` and the tests that load the bundled course fail until Phase 3.
 
 ## Phase 2 – Pair identity
-- [ ] `app.json` → `app.config.ts` reading `langpair.json` (name, slug, `com.freelingo.tr.ko`, iOS bundle ID, brand color), version 1.0.0, versionCode 1; `package.json` name/version; `eas.json` `appVersionSource: local`
+- [x] `app.json` → `app.config.ts` reading `langpair.json` (name, slug, `com.freelingo.tr.ko`, iOS bundle ID, brand color), version 1.0.0, versionCode 1; `package.json` name/version; `eas.json` `appVersionSource: local`
 - [ ] `plugins/withReleaseSigning.js` reads `keystore.properties` or `<signingPropertyPrefix>_*`; DB name and privacy URL from `langpair.json`; `release-tests/phone-smoke.yaml` appId
 - [ ] Rewrite `docs/BUILD.md` and `docs/RELEASE.md` for this app (placeholder key path, no `tr -> en` release history)
 
@@ -88,3 +88,4 @@ Owner answers needed first: native reviewer (5), A1 scope (9), references (12).
 ## Log
 
 - 2026-12-13 – Bootstrap – Plan approved by the owner ("devam"); open questions answered provisionally (table above). Tracked files of the `tr -> en` code base exported with `git archive` (no `.git`, `android/`, `node_modules`, `release/`, `.generated/`); left out `content/en-tr/`, phase docs, phone checks, store screenshots and the CEFR-J wordlist and lesson-draft scripts; added LICENSE, `content/LICENSE`, TRADEMARKS.md, `langpair.json`, `.example` templates, `.githooks/` (not enabled yet), CLAUDE.md, README.md and this file. Tests that need the bundled course fail until Phase 3.
+- 2026-12-13 – app.config.ts – `app.json` replaced by `app.config.ts` (same file as `tr -> de`), which takes name, slug, package (`com.freelingo.tr.ko`, also the iOS bundle ID) and brand color (adaptive icon, splash) from `langpair.json` and the version from `package.json`; versionCode 1, version 1.0.0; npm package renamed `freelingo-tr-ko`; `eas.json` reads versions locally. `npx expo config` resolves it. appConfig tests: 9. Icons are still the `tr -> en` blue ones on the new indigo background until Phase 9; `docs/BUILD.md` still says `app.json` until its rewrite in this phase. 3 suites (513 tests pass), typecheck and lint still fail only on the missing `content/en-tr/` imports until Phase 3.
