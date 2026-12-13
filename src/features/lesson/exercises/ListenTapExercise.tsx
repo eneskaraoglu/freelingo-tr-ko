@@ -6,7 +6,7 @@ import type { CourseExercise } from '../../../core/content/buildCourse';
 import { gradeTiles, tileWords } from '../../../core/grading/tiles';
 import { seededShuffle } from '../../../core/shuffle';
 import { speechRate } from '../../../core/voice';
-import { speakEnglish } from '../../audio/speech';
+import { speakTarget } from '../../audio/speech';
 import { t } from '../../../i18n';
 import { Button } from '../../ui/Button';
 import { space, useThemedStyles, type Palette } from '../../ui/theme';
@@ -16,13 +16,13 @@ import { TileBuilder } from './TileBuilder';
 type ListenTap = Extract<CourseExercise, { type: 'listenTap' }>;
 type Answer = { words: string[] };
 
-// Hear an English sentence (on-device speech) and build it from tiles.
+// Hear a target-language sentence (on-device speech) and build it from tiles.
 function ListenTapExercise({ exercise, onAnswer, locked, onCantListen, outcome }: ExerciseProps<ListenTap, Answer>) {
   const styles = useThemedStyles(makeStyles);
   const { speechRate: setting } = useProfile();
   const tiles = seededShuffle([...tileWords(exercise.answer), ...exercise.distractors], exercise.id);
   const [placed, setPlaced] = useState<number[]>([]);
-  const play = (slow: boolean) => speakEnglish(exercise.answer, speechRate(setting, slow));
+  const play = (slow: boolean) => speakTarget(exercise.answer, speechRate(setting, slow));
 
   useEffect(() => {
     play(false);

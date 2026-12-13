@@ -5,7 +5,7 @@ import type { CourseExercise } from '../../../core/content/buildCourse';
 import { gradeDialogue } from '../../../core/grading/dialogue';
 import { seededShuffle } from '../../../core/shuffle';
 import { speechRate } from '../../../core/voice';
-import { speakEnglish } from '../../audio/speech';
+import { speakTarget } from '../../audio/speech';
 import { t } from '../../../i18n';
 import { choiceStatus } from '../../../core/choiceStatus';
 import { ChoiceCard } from '../../ui/ChoiceCard';
@@ -34,7 +34,7 @@ function DialogueExercise({ exercise, answer, onAnswer, locked, outcome }: Exerc
             key={i}
             accessibilityRole="button"
             accessibilityLabel={t.guidebook.play(line.text)}
-            onPress={() => speakEnglish(line.text, speechRate(setting, false))}
+            onPress={() => speakTarget(line.text, speechRate(setting, false))}
             style={[styles.bubble, line.speaker === 'a' ? styles.left : styles.right]}
           >
             <Text style={styles.lineText}>

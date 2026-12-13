@@ -5,6 +5,7 @@ import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import * as Speech from 'expo-speech';
 
 import { renderApp } from '../../../app/__tests__/testApp';
+import { langPair } from '../../../config/langPair';
 import { buildCourse } from '../../../core/content/buildCourse';
 import { validCourse } from '../../../core/content/__tests__/fixtures';
 import type { Profile } from '../../../core/types';
@@ -17,6 +18,8 @@ jest.mock('expo-speech', () => ({
   getAvailableVoicesAsync: jest.fn(async () => [
     { identifier: 'en-us-x-sfg-network', language: 'en-US' },
     { identifier: 'en-us-x-tpf-local', language: 'en-US' },
+    { identifier: 'ko-kr-x-kod-network', language: 'ko-KR' },
+    { identifier: 'ko-kr-x-ism-local', language: 'ko-KR' },
   ]),
 }));
 const speak = Speech.speak as jest.Mock;
@@ -76,10 +79,10 @@ async function openLesson() {
 beforeEach(() => speak.mockClear());
 
 describe('listenTap exercise', () => {
-  it('plays the sentence on open with an offline en-US voice', async () => {
+  it('plays the sentence on open with an offline voice of the pair’s TTS locale', async () => {
     await openLesson();
     await waitFor(() =>
-      expect(speak).toHaveBeenCalledWith('No, please.', expect.objectContaining({ language: 'en-US', voice: 'en-us-x-tpf-local', rate: 1 })),
+      expect(speak).toHaveBeenCalledWith('No, please.', expect.objectContaining({ language: langPair.ttsLocale, voice: 'ko-kr-x-ism-local', rate: 1 })),
     );
   });
 

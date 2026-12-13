@@ -5,6 +5,7 @@ import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import * as Speech from 'expo-speech';
 
 import { renderApp } from '../../../app/__tests__/testApp';
+import { langPair } from '../../../config/langPair';
 import { buildCourse } from '../../../core/content/buildCourse';
 import { validCourse } from '../../../core/content/__tests__/fixtures';
 import type { Profile } from '../../../core/types';
@@ -57,7 +58,7 @@ describe('Unit guidebook (SPEC §8.7)', () => {
     await renderApp({ profile, course: courseWithGuidebook() });
     fireEvent.press(await screen.findByRole('button', { name: 'Rehber: Merhaba!' }));
     fireEvent.press(await screen.findByRole('button', { name: 'Dinle: please' }));
-    await waitFor(() => expect(Speech.speak).toHaveBeenCalledWith('please', expect.objectContaining({ language: 'en-US' })));
+    await waitFor(() => expect(Speech.speak).toHaveBeenCalledWith('please', expect.objectContaining({ language: langPair.ttsLocale })));
   });
 
   it('is reachable even when the unit is still locked', async () => {

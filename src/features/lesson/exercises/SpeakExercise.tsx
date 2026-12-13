@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useProfile } from '../../../app/AppContext';
 import type { CourseExercise } from '../../../core/content/buildCourse';
 import { speechRate } from '../../../core/voice';
-import { speakEnglish } from '../../audio/speech';
+import { speakTarget } from '../../audio/speech';
 import { t } from '../../../i18n';
 import { Button } from '../../ui/Button';
 import { space, useThemedStyles, type Palette } from '../../ui/theme';
@@ -20,7 +20,7 @@ function SpeakExercise({ exercise, onSelfCheck, locked, onCantSpeak }: ExerciseP
   const { speechRate: setting } = useProfile();
   const [heard, setHeard] = useState(false);
   const listen = () => {
-    speakEnglish(exercise.text, speechRate(setting, false));
+    speakTarget(exercise.text, speechRate(setting, false));
     setHeard(true);
   };
 

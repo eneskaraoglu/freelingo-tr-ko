@@ -6,7 +6,7 @@ import type { CourseExercise } from '../../../core/content/buildCourse';
 import { gradeReading } from '../../../core/grading/reading';
 import { seededShuffle } from '../../../core/shuffle';
 import { speechRate } from '../../../core/voice';
-import { speakEnglish } from '../../audio/speech';
+import { speakTarget } from '../../audio/speech';
 import { t } from '../../../i18n';
 import { Button } from '../../ui/Button';
 import { choiceStatus } from '../../../core/choiceStatus';
@@ -48,7 +48,7 @@ function ReadingExercise({ exercise, onAnswer, locked, outcome }: ExerciseProps<
         <Button
           label={`🔊 ${t.lesson.readAloud}`}
           a11yLabel={t.lesson.readAloud}
-          onPress={() => speakEnglish(exercise.paragraphs.map((p) => p.text).join(' '), speechRate(setting, false))}
+          onPress={() => speakTarget(exercise.paragraphs.map((p) => p.text).join(' '), speechRate(setting, false))}
         />
         {hasTurkish && (
           <Pressable accessibilityRole="button" onPress={() => setShowTurkish((v) => !v)} hitSlop={8}>
