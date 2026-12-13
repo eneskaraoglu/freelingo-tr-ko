@@ -1,9 +1,11 @@
 import * as SQLite from 'expo-sqlite';
 
+import langPair from '../../langpair.json';
 import type { Db } from './db';
 import { migrate } from './migrations';
 
-const DATABASE_NAME = 'codeek-lang.db';
+// One file per language pair (langpair.json), so pair apps never share one.
+export const DATABASE_NAME = langPair.dbName;
 
 // Device adapter for the Db interface. Not covered by Jest (expo-sqlite
 // needs a native runtime); the repositories it serves are tested with sql.js.

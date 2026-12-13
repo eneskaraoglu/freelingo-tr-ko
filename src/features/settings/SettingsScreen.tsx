@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import langPair from '../../../langpair.json';
 import { version } from '../../../package.json';
 import { useApp, useProfile } from '../../app/AppContext';
 import { sentenceCredits } from '../../core/content/credits';
@@ -17,7 +18,7 @@ import { space, useThemedStyles, type Palette } from '../ui/theme';
 import { TimeStepper } from './TimeStepper';
 
 export const DEFAULT_REMINDER_TIME = '19:00'; // SPEC §7.8
-export const PRIVACY_POLICY_URL = 'https://eneskaraoglu.github.io/freelingo/privacy/'; // docs/RELEASE.md
+export const PRIVACY_POLICY_URL = langPair.privacyPolicyUrl; // docs/RELEASE.md
 
 // SPEC §8.8. Every change is saved at once; no "Save" button.
 export function SettingsScreen() {

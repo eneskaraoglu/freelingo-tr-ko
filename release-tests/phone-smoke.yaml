@@ -2,7 +2,7 @@
 # (docs/BUILD.md "Testing a release build on a phone"):
 #   maestro --device <serial> test release-tests/phone-smoke.yaml
 # Onboarding, lesson 1 with every exercise, results, reminders on.
-appId: com.freelingo.app
+appId: com.freelingo.tr.ko
 ---
 - launchApp
 - extendedWaitUntil:

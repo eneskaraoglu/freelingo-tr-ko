@@ -5,6 +5,7 @@ import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import * as Notifications from 'expo-notifications';
 import { Linking, StyleSheet } from 'react-native';
 
+import langPair from '../../../../langpair.json';
 import { version } from '../../../../package.json';
 
 import { renderApp } from '../../../app/__tests__/testApp';
@@ -161,7 +162,7 @@ describe('Settings (SPEC §8.8)', () => {
     const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
     await openSettings();
     fireEvent.press(screen.getByRole('link', { name: 'Gizlilik politikası' }));
-    expect(open).toHaveBeenCalledWith('https://eneskaraoglu.github.io/freelingo/privacy/');
+    expect(open).toHaveBeenCalledWith(langPair.privacyPolicyUrl);
     open.mockRestore();
   });
 
