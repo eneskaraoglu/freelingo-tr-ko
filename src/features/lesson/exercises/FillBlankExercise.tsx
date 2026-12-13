@@ -79,10 +79,10 @@ function FillBlankExercise({ exercise, answer, onAnswer, locked, outcome }: Exer
 
 export const fillBlank: ExerciseDefinition<FillBlank, Answer> = {
   Component: FillBlankExercise,
-  grade: (exercise, answer) =>
+  grade: (exercise, answer, languages) =>
     'choice' in answer
-      ? gradeFillBlank(exercise, { choice: answer.choice }, { courseWords: { en: new Set(), tr: new Set() }, usedHint: false })
-      : gradeFillBlank(exercise, { text: answer.text }, { courseWords: answer.courseWords, usedHint: false }),
+      ? gradeFillBlank(exercise, { choice: answer.choice }, { courseWords: { source: new Set(), target: new Set() }, usedHint: false, languages })
+      : gradeFillBlank(exercise, { text: answer.text }, { courseWords: answer.courseWords, usedHint: false, languages }),
 };
 
 const makeStyles = (colors: Palette) =>

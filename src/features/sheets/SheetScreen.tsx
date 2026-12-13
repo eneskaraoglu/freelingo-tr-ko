@@ -37,7 +37,7 @@ export function SheetScreen({
           {sheet.title}
         </Text>
         <Markdown source={sheet.intro} />
-        {onPractice && canDrill(sheet) && <Button label={t.sheets.practice} a11yLabel={t.sheets.practiceA11y(sheet.title)} onPress={() => onPractice(sheet.id)} />}
+        {onPractice && canDrill(sheet, course.languages) && <Button label={t.sheets.practice} a11yLabel={t.sheets.practiceA11y(sheet.title)} onPress={() => onPractice(sheet.id)} />}
 
         {sheet.groups.map((group, gi) => (
           <View key={gi} style={styles.group}>

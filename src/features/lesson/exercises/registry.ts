@@ -3,6 +3,7 @@ import type { ComponentType } from 'react';
 import type { CourseExercise } from '../../../core/content/buildCourse';
 import type { ExerciseType } from '../../../core/content/schema';
 import type { GradeOutcome } from '../../../core/grading/types';
+import type { PairLanguages } from '../../../lang';
 import { dialogue } from './DialogueExercise';
 import { fillBlank } from './FillBlankExercise';
 import { listenTap } from './ListenTapExercise';
@@ -30,7 +31,8 @@ export type ExerciseProps<E, A> = {
 
 export type ExerciseDefinition<E, A> = {
   Component: ComponentType<ExerciseProps<E, A>>;
-  grade: (exercise: E, answer: A) => GradeOutcome;
+  // `languages` are the course's (src/lang), so grading stays a pure function.
+  grade: (exercise: E, answer: A, languages: PairLanguages) => GradeOutcome;
   // Graded as soon as the learner answers, with no "Check" button (speak).
   checksItself?: boolean;
 };

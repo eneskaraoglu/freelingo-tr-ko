@@ -1,3 +1,5 @@
+import { en } from '../../../lang/en';
+import { tr } from '../../../lang/tr';
 import type { ContentItem } from '../../content/schema';
 import { hintFor, promptWords } from '../hints';
 
@@ -8,6 +10,8 @@ const items: ContentItem[] = [
   { id: 'item.i', text: 'I', translations: ['ben'], cefr: 'preA1' },
 ];
 
+const languages = { source: tr, target: en };
+
 describe('promptWords', () => {
   it('splits the prompt into tappable words, keeping punctuation for display', () => {
     expect(promptWords('Evet, lütfen.')).toEqual(['Evet,', 'lütfen.']);
@@ -16,20 +20,20 @@ describe('promptWords', () => {
 
 describe('hintFor (SPEC §6.6)', () => {
   it('translates a Turkish prompt word into English', () => {
-    expect(hintFor('lütfen.', 'tr-en', items)).toBe('please');
-    expect(hintFor('Evet,', 'tr-en', items)).toBe('yes');
+    expect(hintFor('lütfen.', 'tr-en', items, languages)).toBe('please');
+    expect(hintFor('Evet,', 'tr-en', items, languages)).toBe('yes');
   });
 
   it('finds the base word inside a Turkish word with a suffix', () => {
-    expect(hintFor('iyiyim.', 'tr-en', items)).toBe('fine');
+    expect(hintFor('iyiyim.', 'tr-en', items, languages)).toBe('fine');
   });
 
   it('translates an English prompt word into Turkish', () => {
-    expect(hintFor('I', 'en-tr', items)).toBe('ben');
-    expect(hintFor('Please!', 'en-tr', items)).toBe('lütfen');
+    expect(hintFor('I', 'en-tr', items, languages)).toBe('ben');
+    expect(hintFor('Please!', 'en-tr', items, languages)).toBe('lütfen');
   });
 
   it('returns null for a word the exercise does not teach', () => {
-    expect(hintFor('Ali', 'tr-en', items)).toBeNull();
+    expect(hintFor('Ali', 'tr-en', items, languages)).toBeNull();
   });
 });

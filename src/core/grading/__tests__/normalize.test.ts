@@ -1,3 +1,5 @@
+import { en } from '../../../lang/en';
+import { tr } from '../../../lang/tr';
 import { normalizeAnswer } from '../normalize';
 
 describe('normalizeAnswer (SPEC §6.3)', () => {
@@ -8,11 +10,11 @@ describe('normalizeAnswer (SPEC §6.3)', () => {
     ['“Hello” (Ali)', 'hello ali'],
     ['well-known — really', 'well known really'],
   ])('en: %j → %j', (input, expected) => {
-    expect(normalizeAnswer(input, 'en')).toBe(expected);
+    expect(normalizeAnswer(input, en)).toBe(expected);
   });
 
   it('turns curly apostrophes into straight ones and keeps them inside words', () => {
-    expect(normalizeAnswer('Ali’nin kitabı', 'tr')).toBe("ali'nin kitabı");
+    expect(normalizeAnswer('Ali’nin kitabı', tr)).toBe("ali'nin kitabı");
   });
 
   it.each([
@@ -24,20 +26,20 @@ describe('normalizeAnswer (SPEC §6.3)', () => {
     ['I can not', 'i cannot'],
     ["They're here", 'they are here'],
   ])('en: expands contractions %j → %j', (input, expected) => {
-    expect(normalizeAnswer(input, 'en')).toBe(expected);
+    expect(normalizeAnswer(input, en)).toBe(expected);
   });
 
   it('uses Turkish casing rules for Turkish answers', () => {
-    expect(normalizeAnswer('IŞIK', 'tr')).toBe('ışık');
-    expect(normalizeAnswer('İYİYİM', 'tr')).toBe('iyiyim');
+    expect(normalizeAnswer('IŞIK', tr)).toBe('ışık');
+    expect(normalizeAnswer('İYİYİM', tr)).toBe('iyiyim');
   });
 
   it('does not expand contractions in Turkish', () => {
-    expect(normalizeAnswer("Ali'nin", 'tr')).toBe("ali'nin");
+    expect(normalizeAnswer("Ali'nin", tr)).toBe("ali'nin");
   });
 
   it('applies Unicode NFC so composed and decomposed letters match', () => {
     const decomposed = 'güle güle'; // ü as u + combining diaeresis
-    expect(normalizeAnswer(decomposed, 'tr')).toBe(normalizeAnswer('güle güle', 'tr'));
+    expect(normalizeAnswer(decomposed, tr)).toBe(normalizeAnswer('güle güle', tr));
   });
 });

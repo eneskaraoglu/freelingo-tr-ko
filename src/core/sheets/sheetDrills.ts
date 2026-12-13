@@ -1,3 +1,4 @@
+import type { LanguageProfile, PairLanguages } from '../../lang';
 import type { CourseExercise, CourseSheet } from '../content/buildCourse';
 import type { SheetDrillKind } from '../content/schema';
 import { normalizeAnswer } from '../grading/normalize';
@@ -16,7 +17,10 @@ const MIN_DRILL = 4;
 
 type Row = { index: number; group: number; cells: string[]; example?: { en: string; tr: string } };
 
-export function buildSheetDrill(sheet: CourseSheet, options: { rotation: number; seed: string; size?: number }): CourseExercise[] {
+export function buildSheetDrill(
+  sheet: CourseSheet,
+  options: { rotation: number; seed: string; size?: number; languages: PairLanguages },
+): CourseExercise[] {
   const kinds = sheet.drill?.kinds ?? [];
   if (kinds.length === 0) return [];
   const size = options.size ?? DRILL_SIZE;
@@ -31,7 +35,7 @@ export function buildSheetDrill(sheet: CourseSheet, options: { rotation: number;
     // Each row gets a kind in turn; the other kinds fill in when one cannot be built.
     for (let k = 0; k < kinds.length; k++) {
       const kind = kinds[(options.rotation + i + k) % kinds.length]!;
-      const exercise = build(sheet, rows, row, kind, options.rotation + i, options.seed);
+      const exercise = build(sheet, rows, row, kind, options.rotation + i, options.seed, options.languages);
       if (exercise && !used.has(exercise.id)) {
         used.add(exercise.id);
         exercises.push(exercise);
@@ -43,13 +47,13 @@ export function buildSheetDrill(sheet: CourseSheet, options: { rotation: number;
 }
 
 // True when the sheet can give at least a short session (rule 12).
-export function canDrill(sheet: CourseSheet): boolean {
+export function canDrill(sheet: CourseSheet, languages: PairLanguages): boolean {
   const kinds = sheet.drill?.kinds ?? [];
   if (kinds.length === 0) return false;
   const rows = allRows(sheet);
   let n = 0;
   for (const row of rows) {
-    if (kinds.some((kind) => build(sheet, rows, row, kind, 0, 'check') !== null)) n++;
+    if (kinds.some((kind) => build(sheet, rows, row, kind, 0, 'check', languages) !== null)) n++;
     if (n >= MIN_DRILL) return true;
   }
   return false;
@@ -62,7 +66,7 @@ function allRows(sheet: CourseSheet): Row[] {
 
 const slug = (sheet: CourseSheet) => sheet.id.slice(sheet.id.lastIndexOf('.') + 1);
 const alternatives = (cell: string) => cell.split(' / ').map((s) => s.trim()).filter(Boolean);
-const same = (a: string, b: string, lang: 'en' | 'tr') => normalizeAnswer(a, lang) === normalizeAnswer(b, lang);
+const same = (a: string, b: string, lang: LanguageProfile) => normalizeAnswer(a, lang) === normalizeAnswer(b, lang);
 
 // Other rows' cells of one column, same group first, deterministic order.
 function candidates(rows: Row[], row: Row, column: number, seed: string): string[] {
@@ -71,7 +75,7 @@ function candidates(rows: Row[], row: Row, column: number, seed: string): string
   return ranked.flatMap((r) => alternatives(r.cells[column] ?? '').slice(0, 1));
 }
 
-function distinct(values: string[], lang: 'en' | 'tr', exclude: string[], count: number): string[] {
+function distinct(values: string[], lang: LanguageProfile, exclude: string[], count: number): string[] {
   const out: string[] = [];
   for (const v of values) {
     if (exclude.some((x) => same(x, v, lang)) || out.some((x) => same(x, v, lang))) continue;
@@ -81,7 +85,15 @@ function distinct(values: string[], lang: 'en' | 'tr', exclude: string[], count:
   return out;
 }
 
-function build(sheet: CourseSheet, rows: Row[], row: Row, kind: SheetDrillKind, turn: number, seed: string): CourseExercise | null {
+function build(
+  sheet: CourseSheet,
+  rows: Row[],
+  row: Row,
+  kind: SheetDrillKind,
+  turn: number,
+  seed: string,
+  { source, target }: PairLanguages,
+): CourseExercise | null {
   const base = { lessonId: sheet.id, itemIds: [] as string[], targetItemIds: [] as string[] };
   const rowSeed = `${seed}.${sheet.id}.r${row.index}`;
   switch (kind.type) {
@@ -98,7 +110,7 @@ function build(sheet: CourseSheet, rows: Row[], row: Row, kind: SheetDrillKind, 
       // Distractors: the same column of other rows, never an accepted answer
       // or another cell of this row (put – put – put).
       const exclude = [...answers, ...row.cells.flatMap(alternatives)];
-      const choices = distinct(candidates(rows, row, column, rowSeed), 'en', exclude, 2);
+      const choices = distinct(candidates(rows, row, column, rowSeed), target, exclude, 2);
       const translation = kind.translationColumn !== undefined ? row.cells[kind.translationColumn] : undefined;
       return {
         ...base,
@@ -114,7 +126,7 @@ function build(sheet: CourseSheet, rows: Row[], row: Row, kind: SheetDrillKind, 
       const prompt = row.cells[kind.promptColumn];
       const answer = alternatives(row.cells[kind.answerColumn] ?? '')[0];
       if (!prompt || !answer) return null;
-      const wrong = distinct(candidates(rows, row, kind.answerColumn, rowSeed), 'tr', [answer], 2);
+      const wrong = distinct(candidates(rows, row, kind.answerColumn, rowSeed), source, [answer], 2);
       if (wrong.length < 2) return null;
       return {
         ...base,
@@ -128,11 +140,11 @@ function build(sheet: CourseSheet, rows: Row[], row: Row, kind: SheetDrillKind, 
     }
     case 'sentence': {
       if (!row.example) return null;
-      const answerWords = new Set(tileWords(row.example.en).map((w) => normalizeAnswer(w, 'en')));
+      const answerWords = new Set(tileWords(row.example.en).map((w) => normalizeAnswer(w, target)));
       const pool = seededShuffle(rows.filter((r) => r.index !== row.index && r.example), rowSeed)
         .flatMap((r) => tileWords(r.example!.en))
-        .filter((w) => !answerWords.has(normalizeAnswer(w, 'en')));
-      const distractors = distinct(pool, 'en', [], 3);
+        .filter((w) => !answerWords.has(normalizeAnswer(w, target)));
+      const distractors = distinct(pool, target, [], 3);
       if (distractors.length < 2) return null;
       return {
         ...base,

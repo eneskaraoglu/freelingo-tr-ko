@@ -60,7 +60,7 @@ function ListenTapExercise({ exercise, onAnswer, locked, onCantListen, outcome }
 
 export const listenTap: ExerciseDefinition<ListenTap, Answer> = {
   Component: ListenTapExercise,
-  grade: (exercise, answer) => gradeTiles(exercise.answer, 'en', answer.words, false),
+  grade: (exercise, answer, languages) => gradeTiles(exercise.answer, languages.target, answer.words, false),
 };
 
 const makeStyles = (colors: Palette) =>

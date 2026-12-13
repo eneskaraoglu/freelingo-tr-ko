@@ -39,7 +39,7 @@ export function SheetPracticeScreen({ sheetId, onExit }: { sheetId: string; onEx
       const date = activityDate(localDateString(today), days);
       const activity = days.find((d) => d.date === date);
       const sessionsToday = activity ? activity.lessonsCompleted + activity.reviewsCompleted : 0;
-      const built = buildSheetDrill(sheet, { rotation: sessionsToday, seed: `${sheet.id}.${date}.${sessionsToday}` }).filter((e) =>
+      const built = buildSheetDrill(sheet, { rotation: sessionsToday, seed: `${sheet.id}.${date}.${sessionsToday}`, languages: course.languages }).filter((e) =>
         isSupported(e.type),
       );
       if (active) setExercises(built);

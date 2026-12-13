@@ -1,7 +1,11 @@
+import { en } from '../../../lang/en';
+import { tr } from '../../../lang/tr';
 import type { CourseSheet } from '../../content/buildCourse';
 import { buildSheetDrill, canDrill, DRILL_SIZE } from '../sheetDrills';
 
 // Phase 12 K3 (SPEC §8.12): exercises generated from a sheet's rows.
+
+const languages = { source: tr, target: en };
 
 const verbs: CourseSheet = {
   id: 'en-tr.sheet.irregular-verbs',
@@ -51,8 +55,8 @@ const ids = (list: { id: string }[]) => list.map((e) => e.id);
 
 describe('buildSheetDrill', () => {
   it('is deterministic for a rotation and seed, and never touches word memory', () => {
-    const a = buildSheetDrill(verbs, { rotation: 0, seed: 'x' });
-    const b = buildSheetDrill(verbs, { rotation: 0, seed: 'x' });
+    const a = buildSheetDrill(verbs, { rotation: 0, seed: 'x', languages });
+    const b = buildSheetDrill(verbs, { rotation: 0, seed: 'x', languages });
     expect(a).toEqual(b);
     for (const e of a) {
       expect(e.itemIds).toEqual([]);
@@ -64,7 +68,7 @@ describe('buildSheetDrill', () => {
 
   it('serves up to 12 exercises and rotates through every row across sessions', () => {
     const rows = 8; // every row of `verbs`
-    const first = buildSheetDrill(verbs, { rotation: 0, seed: 'a' });
+    const first = buildSheetDrill(verbs, { rotation: 0, seed: 'a', languages });
     expect(first).toHaveLength(rows); // fewer rows than DRILL_SIZE: each row once
     const big: CourseSheet = {
       ...verbs,
@@ -72,7 +76,7 @@ describe('buildSheetDrill', () => {
     };
     const seen = new Set<string>();
     for (let rotation = 0; rotation < Math.ceil(30 / DRILL_SIZE); rotation++) {
-      const session = buildSheetDrill(big, { rotation, seed: `s${rotation}` });
+      const session = buildSheetDrill(big, { rotation, seed: `s${rotation}`, languages });
       expect(session).toHaveLength(DRILL_SIZE);
       for (const e of session) seen.add(e.id.split('.')[2]!); // "r<n>"
     }
@@ -80,7 +84,7 @@ describe('buildSheetDrill', () => {
   });
 
   it('blank: one "___" in the pattern, alternatives accepted, 3 unique choices with the answer, same-group distractors first', () => {
-    const session = buildSheetDrill(verbs, { rotation: 0, seed: 'a' });
+    const session = buildSheetDrill(verbs, { rotation: 0, seed: 'a', languages });
     const go = session.find((e) => e.id.startsWith('sheet.irregular-verbs.r0.'));
     if (go?.type !== 'fillBlank') throw new Error('expected fillBlank');
     expect(go.sentence.split('___')).toHaveLength(2);
@@ -96,14 +100,14 @@ describe('buildSheetDrill', () => {
   });
 
   it('blank: falls back to typing when too few distractors are valid (put – put – put)', () => {
-    const session = buildSheetDrill(verbs, { rotation: 0, seed: 'a' });
+    const session = buildSheetDrill(verbs, { rotation: 0, seed: 'a', languages });
     const put = session.find((e) => e.id.startsWith('sheet.irregular-verbs.r6.'));
     if (put?.type !== 'fillBlank') throw new Error('expected fillBlank');
     // Distractors may not equal any accepted answer or another cell of the row;
     // "put" is ruled out, the other verbs' forms are fine, so choices exist.
     expect((put.choices ?? []).filter((c) => c === 'put')).toHaveLength(1); // the answer itself, never as a distractor
     const onlyPuts: CourseSheet = { ...verbs, groups: [{ title: 'x', rows: [{ cells: ['put', 'put', 'put', 'koymak'] }, { cells: ['cut', 'cut', 'cut', 'kesmek'] }, { cells: ['let', 'let', 'let', 'izin vermek'] }, { cells: ['set', 'set', 'set', 'kurmak'] }] }] };
-    const typed = buildSheetDrill(onlyPuts, { rotation: 0, seed: 'a' });
+    const typed = buildSheetDrill(onlyPuts, { rotation: 0, seed: 'a', languages });
     expect(typed.length).toBe(4);
     // Each row has 3 other rows' forms as candidates → choices; but a
     // distractor equal to the row's own cells is never offered.
@@ -111,7 +115,7 @@ describe('buildSheetDrill', () => {
   });
 
   it('meaning: English prompt, Turkish choices from other rows, unique', () => {
-    const session = buildSheetDrill(linking, { rotation: 0, seed: 'm' });
+    const session = buildSheetDrill(linking, { rotation: 0, seed: 'm', languages });
     const meaning = session.find((e) => e.type === 'selectMeaning');
     if (meaning?.type !== 'selectMeaning') throw new Error('expected selectMeaning');
     expect(meaning.direction).toBe('en-tr');
@@ -122,7 +126,7 @@ describe('buildSheetDrill', () => {
   });
 
   it('sentence: Turkish prompt, English answer, 2–4 distractor words that are not in the answer', () => {
-    const session = buildSheetDrill(linking, { rotation: 0, seed: 'm' });
+    const session = buildSheetDrill(linking, { rotation: 0, seed: 'm', languages });
     const sentence = session.find((e) => e.type === 'wordBank');
     if (sentence?.type !== 'wordBank') throw new Error('expected wordBank');
     expect(sentence.direction).toBe('tr-en');
@@ -135,7 +139,7 @@ describe('buildSheetDrill', () => {
   });
 
   it('mixes the kinds: each row gets a kind in turn, the other kinds fill in when one cannot be built', () => {
-    const session = buildSheetDrill(linking, { rotation: 0, seed: 'm' });
+    const session = buildSheetDrill(linking, { rotation: 0, seed: 'm', languages });
     const types = new Set(session.map((e) => e.type));
     expect(types).toEqual(new Set(['selectMeaning', 'wordBank']));
     expect(session).toHaveLength(5);
@@ -144,10 +148,10 @@ describe('buildSheetDrill', () => {
 
 describe('canDrill', () => {
   it('is true when at least 4 exercises can be built, false otherwise', () => {
-    expect(canDrill(verbs)).toBe(true);
-    expect(canDrill(linking)).toBe(true);
-    expect(canDrill({ ...verbs, drill: undefined })).toBe(false);
+    expect(canDrill(verbs, languages)).toBe(true);
+    expect(canDrill(linking, languages)).toBe(true);
+    expect(canDrill({ ...verbs, drill: undefined }, languages)).toBe(false);
     const two: CourseSheet = { ...verbs, groups: [{ title: 'x', rows: verbs.groups[0]!.rows.slice(0, 2) }] };
-    expect(canDrill(two)).toBe(false);
+    expect(canDrill(two, languages)).toBe(false);
   });
 });

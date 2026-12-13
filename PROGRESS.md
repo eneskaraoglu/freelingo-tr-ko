@@ -45,7 +45,7 @@ Known state after Phase 1: `content/en-tr/` is gone, so `src/data/bundledContent
 ## Phase 3 – Language-pair abstraction (shared with `tr -> de`)
 - [x] `src/config/langPair.ts` (zod-validated `langpair.json`)
 - [x] UI strings to `src/i18n/tr.ts` with a target-language name table (no "İngilizce" literals)
-- [ ] Language profiles `src/lang/{tr,en}`; grading takes `source`/`target` instead of `'en'`/`'tr'`
+- [x] Language profiles `src/lang/{tr,en}`; grading takes `source`/`target` instead of `'en'`/`'tr'`
 - [ ] Neutral content fields: `direction: toSource|toTarget`, matchPairs/sheet `{ target, source }`; item `lex` validated per target profile
 - [ ] `npm run content:index` generates the static content imports from `course.json`; validation fails when it is stale
 - [ ] Move tests to a neutral fixture course; `tests/no-hardcoded-lang.test.ts`
@@ -95,3 +95,4 @@ Owner answers needed first: native reviewer (5), A1 scope (9), references (12).
 - 2026-12-13 – BUILD/RELEASE docs – Rewritten from the `tr -> de` versions for `com.freelingo.tr.ko`: own upload key (`freelingo-tr-ko-upload.jks`, `keystore.properties` or `FREELINGO_TR_KO_UPLOAD_*`), version in `package.json` and `VERSION_CODE` in `app.config.ts`, Play Console steps, no `tr -> en` key location or release history; the phone check adds Korean speech, the missing-voice card and Hangul rendering. Phase 2 done.
 - 2026-12-13 – Typed pair config – Same as `tr -> de`: `src/config/langPair.ts` validates `langpair.json` with zod (ISO 639 codes, source ≠ target, `pairId` = source-target, Android package, TTS locale of the target language, store title ≤ 30, slug, `.db` name, #RRGGBB color, https privacy URL, signing prefix); the database and the privacy link read it from there. Tests: 15 (fixture uses `tr -> ko` values).
 - 2026-12-13 – i18n – Same change as `tr -> de` (its patch applied to identical files): `src/features/strings.ts` → `src/i18n/tr.ts` built per pair, `src/i18n/index.ts` picks the catalog by `sourceLang`; the target language name comes from a table of Turkish forms, here extended with ko (Korece/Korecesi), es, ja, zh next to de and en. Tests read pair-dependent texts from the catalog; `src/i18n/__tests__/i18n.test.ts` (7) checks the Korean forms. 542 tests pass; remaining "English" mentions are in grading, schema and `speakEnglish` (next task and Phase 5).
+- 2026-12-13 – Language profiles – Same change as `tr -> de` (patch applied to identical files): `src/lang` profiles (locale, contractions, letter folding, strict words/endings) for tr, en, de and a Korean skeleton `src/lang/ko.ts` (full Korean rules in Phase 4); grading, hints, course words, sheet drills and the validator ask the profile of the answer side.

@@ -161,7 +161,7 @@ export function SessionPlayer({
   const { done, total } = progress(session);
 
   const check = () => {
-    const result = definition.grade(exercise, answer);
+    const result = definition.grade(exercise, answer, course.languages);
     play(soundFor(result));
     setOutcome(result);
   };
@@ -180,7 +180,7 @@ export function SessionPlayer({
   // Exercises that check themselves (speak) are graded on the answer.
   const selfCheck = (value: unknown) => {
     setAnswer(value);
-    const result = definition.grade(exercise, value);
+    const result = definition.grade(exercise, value, course.languages);
     play(soundFor(result));
     setOutcome(result);
   };

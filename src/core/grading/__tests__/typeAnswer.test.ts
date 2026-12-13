@@ -1,3 +1,5 @@
+import { en } from '../../../lang/en';
+import { tr } from '../../../lang/tr';
 import type { Exercise } from '../../content/schema';
 import { gradeTypeAnswer } from '../typeAnswer';
 
@@ -15,8 +17,8 @@ const toEnglish = (answers: string[]): TypeAnswer => ({
 const toTurkish = (answers: string[]): TypeAnswer => ({ ...toEnglish(answers), direction: 'en-tr' });
 
 // Words the course teaches, used to refuse a "typo" that is really another word.
-const courseWords = { en: new Set(['form', 'from', 'thank', 'you', 'fine', 'like', 'likes', 'house', 'horse']), tr: new Set(['ev', 'iyi']) };
-const grade = (ex: TypeAnswer, typed: string, usedHint = false) => gradeTypeAnswer(ex, typed, { courseWords, usedHint });
+const courseWords = { target: new Set(['form', 'from', 'thank', 'you', 'fine', 'like', 'likes', 'house', 'horse']), source: new Set(['ev', 'iyi']) };
+const grade = (ex: TypeAnswer, typed: string, usedHint = false) => gradeTypeAnswer(ex, typed, { courseWords, usedHint, languages: { source: tr, target: en } });
 
 describe('gradeTypeAnswer (SPEC §6.3, §6.4)', () => {
   it('accepts any accepted answer after normalization', () => {

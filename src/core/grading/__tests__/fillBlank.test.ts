@@ -1,3 +1,5 @@
+import { en } from '../../../lang/en';
+import { tr } from '../../../lang/tr';
 import type { CourseExercise } from '../../content/buildCourse';
 import { filledSentence, gradeFillBlank } from '../fillBlank';
 
@@ -6,7 +8,7 @@ type FillBlank = Extract<CourseExercise, { type: 'fillBlank' }>;
 const base = { id: 'x', lessonId: 'l', itemIds: ['item.a'], targetItemIds: ['item.a'], type: 'fillBlank' as const };
 const choose: FillBlank = { ...base, sentence: 'This is ___ old door.', translation: 'Bu eski bir kapı.', choices: ['a', 'an', 'the'], answers: ['an'] };
 const type: FillBlank = { ...base, sentence: 'She ___ my sister.', answers: ['is'] };
-const words = { courseWords: { en: new Set<string>(), tr: new Set<string>() }, usedHint: false };
+const words = { courseWords: { source: new Set<string>(), target: new Set<string>() }, usedHint: false, languages: { source: tr, target: en } };
 
 describe('fill in the blank (SPEC §6.10)', () => {
   it('fills the blank with an answer', () => {

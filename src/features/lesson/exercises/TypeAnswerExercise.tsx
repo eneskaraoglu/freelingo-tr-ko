@@ -61,7 +61,7 @@ function TypeAnswerExercise({ exercise, onAnswer, locked }: ExerciseProps<TypeAn
 
 export const typeAnswer: ExerciseDefinition<TypeAnswer, Answer> = {
   Component: TypeAnswerExercise,
-  grade: (exercise, answer) => gradeTypeAnswer(exercise, answer.text, answer),
+  grade: (exercise, answer, languages) => gradeTypeAnswer(exercise, answer.text, { ...answer, languages }),
 };
 
 const makeStyles = (colors: Palette) =>

@@ -1,3 +1,4 @@
+import { pairLanguages, type PairLanguages } from '../../lang';
 import type { ContentItem, CourseFiles, Exercise, SheetFile } from './schema';
 
 // The in-memory course the app works with (SPEC §3.1): unit files
@@ -27,6 +28,8 @@ export type CourseSheet = SheetFile; // SPEC §9.5, kept as authored
 export type Course = {
   id: string;
   title: string;
+  // Profiles of the course's source and target language (src/lang).
+  languages: PairLanguages;
   contentVersion: number;
   sections: CourseSection[];
   units: CourseUnit[];
@@ -80,6 +83,7 @@ export function buildCourse(files: CourseFiles): Course {
   return {
     id: files.course.id,
     title: files.course.title,
+    languages: pairLanguages(files.course.fromLang, files.course.toLang),
     contentVersion: files.course.contentVersion,
     sections,
     units,
