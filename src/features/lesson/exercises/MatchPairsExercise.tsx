@@ -16,8 +16,8 @@ type Answer = { mismatched: string[] };
 function MatchPairsExercise({ exercise, onAnswer, locked }: ExerciseProps<MatchPairs, Answer>) {
   const styles = useThemedStyles(makeStyles);
   const [state, setState] = useState(emptyMatch);
-  const en = seededShuffle(exercise.pairs, `${exercise.id}:en`);
-  const tr = seededShuffle(exercise.pairs, `${exercise.id}:tr`);
+  const targets = seededShuffle(exercise.pairs, `${exercise.id}:target`);
+  const sources = seededShuffle(exercise.pairs, `${exercise.id}:source`);
 
   useEffect(() => {
     onAnswer(isMatchComplete(exercise, state) ? { mismatched: [...state.mismatched] } : null);
@@ -25,7 +25,7 @@ function MatchPairsExercise({ exercise, onAnswer, locked }: ExerciseProps<MatchP
 
   const tile = (side: Side, itemId: string, text: string) => {
     const matched = state.matched.has(itemId);
-    const selected = (side === 'en' ? state.selectedEn : state.selectedTr) === itemId;
+    const selected = (side === 'target' ? state.selectedTarget : state.selectedSource) === itemId;
     const justWrong = state.lastMismatch?.[side] === itemId;
     return (
       <Pressable
@@ -55,8 +55,8 @@ function MatchPairsExercise({ exercise, onAnswer, locked }: ExerciseProps<MatchP
         {t.lesson.matchPairs}
       </Text>
       <View style={styles.columns}>
-        <View style={styles.column}>{en.map((p) => tile('en', p.itemId, p.en))}</View>
-        <View style={styles.column}>{tr.map((p) => tile('tr', p.itemId, p.tr))}</View>
+        <View style={styles.column}>{targets.map((p) => tile('target', p.itemId, p.target))}</View>
+        <View style={styles.column}>{sources.map((p) => tile('source', p.itemId, p.source))}</View>
       </View>
     </View>
   );

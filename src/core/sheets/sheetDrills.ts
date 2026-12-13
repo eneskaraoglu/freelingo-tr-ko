@@ -15,7 +15,7 @@ import { seededShuffle } from '../shuffle';
 export const DRILL_SIZE = 12;
 const MIN_DRILL = 4;
 
-type Row = { index: number; group: number; cells: string[]; example?: { en: string; tr: string } };
+type Row = { index: number; group: number; cells: string[]; example?: { target: string; source: string } };
 
 export function buildSheetDrill(
   sheet: CourseSheet,
@@ -132,7 +132,7 @@ function build(
         ...base,
         id: `sheet.${slug(sheet)}.r${row.index}.meaning`,
         type: 'selectMeaning',
-        direction: 'en-tr',
+        direction: 'toSource',
         prompt,
         choices: [answer, ...wrong],
         answerIndex: 0, // the screen shuffles the order
@@ -140,9 +140,9 @@ function build(
     }
     case 'sentence': {
       if (!row.example) return null;
-      const answerWords = new Set(tileWords(row.example.en).map((w) => normalizeAnswer(w, target)));
+      const answerWords = new Set(tileWords(row.example.target).map((w) => normalizeAnswer(w, target)));
       const pool = seededShuffle(rows.filter((r) => r.index !== row.index && r.example), rowSeed)
-        .flatMap((r) => tileWords(r.example!.en))
+        .flatMap((r) => tileWords(r.example!.target))
         .filter((w) => !answerWords.has(normalizeAnswer(w, target)));
       const distractors = distinct(pool, target, [], 3);
       if (distractors.length < 2) return null;
@@ -150,9 +150,9 @@ function build(
         ...base,
         id: `sheet.${slug(sheet)}.r${row.index}.sentence`,
         type: 'wordBank',
-        direction: 'tr-en',
-        prompt: row.example.tr,
-        answer: row.example.en,
+        direction: 'toTarget',
+        prompt: row.example.source,
+        answer: row.example.target,
         distractors,
       };
     }

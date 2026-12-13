@@ -83,7 +83,7 @@ export function buildCourse(files: CourseFiles): Course {
   return {
     id: files.course.id,
     title: files.course.title,
-    languages: pairLanguages(files.course.fromLang, files.course.toLang),
+    languages: pairLanguages(files.course.sourceLang, files.course.targetLang),
     contentVersion: files.course.contentVersion,
     sections,
     units,

@@ -1,3 +1,4 @@
+import type { Direction } from '../content/direction';
 import type { Course, CourseExercise } from '../content/buildCourse';
 import { seededShuffle } from '../shuffle';
 import { exerciseKindFor } from '../srs/reviewQueue';
@@ -100,7 +101,7 @@ function generatedFor(
     const listen = generatedListen(course, memory.itemId, learnedItemIds);
     if (listen) return listen;
   }
-  return generatedChoice(course, memory.itemId, memory.lapses > 0 ? 'tr-en' : 'en-tr') ?? generatedTyping(course, memory.itemId);
+  return generatedChoice(course, memory.itemId, memory.lapses > 0 ? 'toTarget' : 'toSource') ?? generatedTyping(course, memory.itemId);
 }
 
 // Words of the other learned items, ranked: same part of speech first.
@@ -115,11 +116,11 @@ function rankedOthers(course: Course, itemId: string) {
 
 // Word → pick its meaning among 3 choices. en-tr shows the English word and
 // Turkish choices; tr-en the other way round (for words with lapses).
-function generatedChoice(course: Course, itemId: string, direction: 'en-tr' | 'tr-en'): CourseExercise | null {
+function generatedChoice(course: Course, itemId: string, direction: Direction): CourseExercise | null {
   const item = course.items.get(itemId);
   if (!item) return null;
-  const shown = (i: typeof item) => (direction === 'en-tr' ? i.translations[0]! : i.text);
-  const prompt = direction === 'en-tr' ? item.text : item.translations[0]!;
+  const shown = (i: typeof item) => (direction === 'toSource' ? i.translations[0]! : i.text);
+  const prompt = direction === 'toSource' ? item.text : item.translations[0]!;
   const answer = shown(item);
   const distractors = [...new Set(rankedOthers(course, itemId).map(shown).filter((s) => s !== answer))].slice(0, 2);
   if (distractors.length < 2) return null;
@@ -173,7 +174,7 @@ function generatedPairs(course: Course, itemIds: string[]): CourseExercise | nul
     type: 'matchPairs',
     itemIds,
     targetItemIds: itemIds,
-    pairs: items.map((i) => ({ itemId: i.id, en: i.text, tr: i.translations[0]! })),
+    pairs: items.map((i) => ({ itemId: i.id, target: i.text, source: i.translations[0]! })),
   };
 }
 
@@ -187,7 +188,7 @@ function generatedTyping(course: Course, itemId: string): CourseExercise | null 
     type: 'typeAnswer',
     itemIds: [itemId],
     targetItemIds: [itemId],
-    direction: 'tr-en',
+    direction: 'toTarget',
     prompt: item.translations[0]!,
     answers: [item.text],
   };

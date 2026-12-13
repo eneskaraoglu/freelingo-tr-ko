@@ -2,6 +2,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { langPair } from '../src/config/langPair';
 import { validateCourse } from '../src/core/content/validate';
 import { knownDatasetsFrom, loadCourseFilesFromDisk } from './contentFiles';
 
@@ -11,7 +12,7 @@ const contentDir = join(root, 'content');
 let failed = false;
 
 for (const course of readdirSync(contentDir).filter((d) => statSync(join(contentDir, d)).isDirectory())) {
-  const { errors, warnings } = validateCourse(loadCourseFilesFromDisk(join(contentDir, course)), { knownDatasets });
+  const { errors, warnings } = validateCourse(loadCourseFilesFromDisk(join(contentDir, course)), { knownDatasets, pair: langPair });
   const line = (kind: string, i: { file: string; id?: string; rule: string; message: string }) =>
     `  ${kind} ${course}/${i.file}${i.id ? ` [${i.id}]` : ''} (${i.rule}): ${i.message}`;
 

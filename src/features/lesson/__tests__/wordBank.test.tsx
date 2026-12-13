@@ -36,7 +36,7 @@ function course() {
       type: 'wordBank',
       itemIds: ['item.yes', 'item.please'],
       targetItemIds: ['item.please'],
-      direction: 'tr-en',
+      direction: 'toTarget',
       prompt: 'Evet, lütfen.',
       answer: 'Yes, please.',
       distractors: ['hello', 'and'],

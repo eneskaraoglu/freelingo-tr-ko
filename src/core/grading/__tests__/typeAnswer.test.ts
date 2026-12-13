@@ -10,11 +10,11 @@ const toEnglish = (answers: string[]): TypeAnswer => ({
   type: 'typeAnswer',
   itemIds: ['item.x'],
   targetItemIds: ['item.x'],
-  direction: 'tr-en',
+  direction: 'toTarget',
   prompt: '…',
   answers,
 });
-const toTurkish = (answers: string[]): TypeAnswer => ({ ...toEnglish(answers), direction: 'en-tr' });
+const toTurkish = (answers: string[]): TypeAnswer => ({ ...toEnglish(answers), direction: 'toSource' });
 
 // Words the course teaches, used to refuse a "typo" that is really another word.
 const courseWords = { target: new Set(['form', 'from', 'thank', 'you', 'fine', 'like', 'likes', 'house', 'horse']), source: new Set(['ev', 'iyi']) };

@@ -1,22 +1,24 @@
+import type { LangSide } from '../../lang';
 import type { Exercise } from '../content/schema';
 import type { GradeOutcome } from './types';
 
 type MatchPairs = Extract<Exercise, { type: 'matchPairs' }>;
-export type Side = 'en' | 'tr';
+// The two columns: target-language words and their source-language meanings.
+export type Side = LangSide;
 
 // Tapping state of a matchPairs exercise. Items are identified by itemId on
 // both sides; a pair matches when both taps name the same item.
 export type MatchState = {
-  selectedEn: string | null;
-  selectedTr: string | null;
+  selectedTarget: string | null;
+  selectedSource: string | null;
   matched: ReadonlySet<string>;
   mismatched: ReadonlySet<string>;
-  lastMismatch: { en: string; tr: string } | null;
+  lastMismatch: { target: string; source: string } | null;
 };
 
 export const emptyMatch = (): MatchState => ({
-  selectedEn: null,
-  selectedTr: null,
+  selectedTarget: null,
+  selectedSource: null,
   matched: new Set(),
   mismatched: new Set(),
   lastMismatch: null,
@@ -24,20 +26,20 @@ export const emptyMatch = (): MatchState => ({
 
 export function tapMatch(s: MatchState, tap: { side: Side; itemId: string }): MatchState {
   if (s.matched.has(tap.itemId)) return s;
-  const selectedEn = tap.side === 'en' ? tap.itemId : s.selectedEn;
-  const selectedTr = tap.side === 'tr' ? tap.itemId : s.selectedTr;
-  if (selectedEn === null || selectedTr === null) return { ...s, selectedEn, selectedTr, lastMismatch: null };
+  const selectedTarget = tap.side === 'target' ? tap.itemId : s.selectedTarget;
+  const selectedSource = tap.side === 'source' ? tap.itemId : s.selectedSource;
+  if (selectedTarget === null || selectedSource === null) return { ...s, selectedTarget, selectedSource, lastMismatch: null };
 
-  if (selectedEn === selectedTr) {
-    return { ...s, selectedEn: null, selectedTr: null, matched: new Set([...s.matched, selectedEn]), lastMismatch: null };
+  if (selectedTarget === selectedSource) {
+    return { ...s, selectedTarget: null, selectedSource: null, matched: new Set([...s.matched, selectedTarget]), lastMismatch: null };
   }
   // Both words of a wrong pair were mixed up (SPEC §6.2).
   return {
     ...s,
-    selectedEn: null,
-    selectedTr: null,
-    mismatched: new Set([...s.mismatched, selectedEn, selectedTr]),
-    lastMismatch: { en: selectedEn, tr: selectedTr },
+    selectedTarget: null,
+    selectedSource: null,
+    mismatched: new Set([...s.mismatched, selectedTarget, selectedSource]),
+    lastMismatch: { target: selectedTarget, source: selectedSource },
   };
 }
 

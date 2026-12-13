@@ -38,7 +38,7 @@ function course() {
       type: 'typeAnswer',
       itemIds: ['item.thank_you'],
       targetItemIds: ['item.thank_you'],
-      direction: 'tr-en',
+      direction: 'toTarget',
       prompt: 'Teşekkürler.',
       answers: ['Thank you.'],
     },
@@ -47,7 +47,7 @@ function course() {
       type: 'typeAnswer',
       itemIds: ['item.thank_you'],
       targetItemIds: ['item.thank_you'],
-      direction: 'en-tr',
+      direction: 'toSource',
       prompt: 'thank you',
       answers: ['teşekkürler'],
     },
@@ -68,7 +68,7 @@ const check = () => fireEvent.press(screen.getByRole('button', { name: 'Kontrol 
 describe('typeAnswer exercise', () => {
   it('enables Check once something is typed and accepts the right answer', async () => {
     await openLesson();
-    expect(screen.getByText(t.lesson.typeAnswer['tr-en'])).toBeOnTheScreen();
+    expect(screen.getByText(t.lesson.typeAnswer['toTarget'])).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: 'Kontrol et' })).toBeDisabled();
     type('thank you');
     check();

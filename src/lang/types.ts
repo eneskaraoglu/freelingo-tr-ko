@@ -1,6 +1,8 @@
 // What answer checking needs to know about one language (README "Language-pair
 // architecture"). Grading code never names a language; it asks the profile of
 // the side the answer is in.
+import type { z } from 'zod';
+
 export type LanguageProfile = {
   code: string;
   // Locale for lowercasing (Turkish "I" → "ı", German "ẞ" → "ß").
@@ -16,6 +18,9 @@ export type LanguageProfile = {
   strictWords: ReadonlySet<string>;
   // Two words that differ only by one of these endings are never a typo.
   strictSuffixes: readonly string[];
+  // The shape of an item's `lex` word details in this language (content
+  // rule 14). Without it, items in this language cannot have `lex`.
+  lexSchema?: z.ZodType;
 };
 
 // The two languages of a course: `source` explains, `target` is taught.

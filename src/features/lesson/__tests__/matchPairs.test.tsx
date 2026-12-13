@@ -37,10 +37,10 @@ function course() {
       itemIds: ['item.hello', 'item.yes', 'item.no', 'item.please'],
       targetItemIds: ['item.hello', 'item.yes', 'item.no', 'item.please'],
       pairs: [
-        { itemId: 'item.hello', en: 'hello', tr: 'merhaba' },
-        { itemId: 'item.yes', en: 'yes', tr: 'evet' },
-        { itemId: 'item.no', en: 'no', tr: 'hayır' },
-        { itemId: 'item.please', en: 'please', tr: 'lütfen' },
+        { itemId: 'item.hello', target: 'hello', source: 'merhaba' },
+        { itemId: 'item.yes', target: 'yes', source: 'evet' },
+        { itemId: 'item.no', target: 'no', source: 'hayır' },
+        { itemId: 'item.please', target: 'please', source: 'lütfen' },
       ],
     },
   ];

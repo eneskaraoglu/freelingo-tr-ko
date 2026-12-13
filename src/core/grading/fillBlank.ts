@@ -26,7 +26,7 @@ export function gradeFillBlank(
     return { result: right ? 'correct' : 'wrong', usedHint: options.usedHint, correctAnswer };
   }
   const outcome = gradeTypeAnswer(
-    { ...exercise, type: 'typeAnswer', direction: 'tr-en', prompt: exercise.sentence, answers: exercise.answers },
+    { ...exercise, type: 'typeAnswer', direction: 'toTarget', prompt: exercise.sentence, answers: exercise.answers },
     answer.text ?? '',
     options,
   );

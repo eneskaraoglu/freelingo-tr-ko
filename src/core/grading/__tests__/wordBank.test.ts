@@ -10,7 +10,7 @@ const exercise: WordBank = {
   type: 'wordBank',
   itemIds: ['item.yes', 'item.please'],
   targetItemIds: ['item.please'],
-  direction: 'tr-en',
+  direction: 'toTarget',
   prompt: 'Evet, lütfen.',
   answer: 'Yes, please.',
   distractors: ['no', 'hello'],

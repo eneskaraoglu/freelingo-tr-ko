@@ -146,7 +146,7 @@ export function SessionPlayer({
         showStreak={profile.showStreak}
         mistakes={wrongItemIds(session).flatMap((id) => {
           const item = course.items.get(id);
-          return item ? [{ en: item.text, tr: item.translations[0] ?? '' }] : [];
+          return item ? [{ target: item.text, source: item.translations[0] ?? '' }] : [];
         })}
         onContinue={() => afterResults(false)}
         onNext={onNext ? () => afterResults(true) : undefined}

@@ -20,8 +20,8 @@ describe('Turkish interface text', () => {
   it('names Korean with the right Turkish forms', () => {
     const ko = forPair('ko');
     expect(ko.welcome.tagline).toBe('Ücretsiz Korece öğren');
-    expect(ko.lesson.selectMeaning['tr-en']).toBe('Korecesi hangisi?');
-    expect(ko.lesson.typeAnswer['tr-en']).toBe('Bunu Korece yaz');
+    expect(ko.lesson.selectMeaning['toTarget']).toBe('Korecesi hangisi?');
+    expect(ko.lesson.typeAnswer['toTarget']).toBe('Bunu Korece yaz');
     expect(ko.reminders.messages).toContain('Birkaç dakikalık Korece için güzel bir zaman.');
     expect(ko.reminders.messages).toContain('Korece pratiği için birkaç dakikan var mı?');
   });
@@ -29,15 +29,15 @@ describe('Turkish interface text', () => {
   it('names English the same way, so the tr -> en texts stay as they were', () => {
     const en = forPair('en');
     expect(en.welcome.tagline).toBe('Ücretsiz İngilizce öğren');
-    expect(en.lesson.selectMeaning['tr-en']).toBe('İngilizcesi hangisi?');
-    expect(en.lesson.typeAnswer['tr-en']).toBe('Bunu İngilizce yaz');
+    expect(en.lesson.selectMeaning['toTarget']).toBe('İngilizcesi hangisi?');
+    expect(en.lesson.typeAnswer['toTarget']).toBe('Bunu İngilizce yaz');
   });
 
   it('names the other Freelingo target languages too (same table as the sibling pairs)', () => {
     expect(forPair('de').welcome.tagline).toBe('Ücretsiz Almanca öğren');
-    expect(forPair('es').lesson.selectMeaning['tr-en']).toBe('İspanyolcası hangisi?');
-    expect(forPair('ja').lesson.typeAnswer['tr-en']).toBe('Bunu Japonca yaz');
-    expect(forPair('zh').lesson.selectMeaning['tr-en']).toBe('Çincesi hangisi?');
+    expect(forPair('es').lesson.selectMeaning['toTarget']).toBe('İspanyolcası hangisi?');
+    expect(forPair('ja').lesson.typeAnswer['toTarget']).toBe('Bunu Japonca yaz');
+    expect(forPair('zh').lesson.selectMeaning['toTarget']).toBe('Çincesi hangisi?');
   });
 
   it('never names another target language', () => {

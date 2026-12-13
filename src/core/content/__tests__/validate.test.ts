@@ -21,6 +21,42 @@ describe('validateCourse (SPEC §9.4)', () => {
     expect(rulesOf(result.warnings)).toContain('lessonSize');
   });
 
+  it('rule 13: names the course languages; each needs a language profile (src/lang)', () => {
+    const { errors } = check((c) => {
+      c.course.targetLang = 'xx';
+    });
+    expect(errors).toEqual([expect.objectContaining({ rule: 'language', file: 'course.json' })]);
+    expect(rulesOf(check((c) => { c.course.targetLang = 'English'; }).errors)).toEqual(['schema']);
+  });
+
+  it('rule 13: rejects a course written for another language pair', () => {
+    const files = validCourse();
+    expect(validateCourse(files, { pair: { sourceLang: 'tr', targetLang: 'en' } }).errors).toEqual([]);
+    const { errors } = validateCourse(files, { pair: { sourceLang: 'tr', targetLang: 'de' } });
+    expect(errors).toEqual([expect.objectContaining({ rule: 'language', file: 'course.json' })]);
+  });
+
+  it('rule 14: an item may list its inflected forms', () => {
+    expect(check((c) => { c.items.items[0]!.forms = ['hellos']; }).errors).toEqual([]);
+    expect(rulesOf(check((c) => { c.items.items[0]!.forms = ['']; }).errors)).toEqual(['schema']);
+  });
+
+  it('rule 14: checks word details (lex) against the target language profile', () => {
+    const german = (lex: unknown) =>
+      check((c) => {
+        c.course.targetLang = 'de';
+        (c.items.items[0] as Record<string, unknown>).lex = lex;
+      });
+    expect(german({ gender: 'm', plural: 'die Hunde' }).errors).toEqual([]);
+    expect(german({ present: { ich: 'spreche', du: 'sprichst', er: 'spricht', wir: 'sprechen', ihr: 'sprecht', sie: 'sprechen' }, aux: 'haben' }).errors).toEqual([]);
+    expect(german({ governs: 'akk' }).errors).toEqual([]);
+    const wrong = german({ gender: 'x' }).errors;
+    expect(wrong).toEqual([expect.objectContaining({ rule: 'lex', file: 'items.json', id: 'item.hello' })]);
+    expect(rulesOf(german({ colour: 'red' }).errors)).toEqual(['lex']);
+    // A language without word details refuses them.
+    expect(rulesOf(check((c) => { (c.items.items[0] as Record<string, unknown>).lex = { gender: 'm' }; }).errors)).toEqual(['lex']);
+  });
+
   it('rule 1: rejects a file that does not match the schema, naming the file', () => {
     const { errors } = check((c) => {
       lesson(c, 0).exercises[0].answerIndex = 'zero';

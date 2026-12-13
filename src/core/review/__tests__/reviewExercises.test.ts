@@ -39,7 +39,7 @@ describe('buildReviewExercises (SPEC §5.5, §6.8)', () => {
       type: 'selectMeaning',
       itemIds: ['item.please'],
       targetItemIds: ['item.please'],
-      direction: 'en-tr',
+      direction: 'toSource',
       prompt: 'please',
       answerIndex: 0,
     });
@@ -54,7 +54,7 @@ describe('buildReviewExercises (SPEC §5.5, §6.8)', () => {
     expect(ex).toMatchObject({
       id: 'review.item.hello.production',
       type: 'typeAnswer',
-      direction: 'tr-en',
+      direction: 'toTarget',
       prompt: 'merhaba',
       answers: ['hello'],
     });
@@ -104,7 +104,7 @@ describe('buildReviewExercises – generated variety (SPEC §5.5, Phase 12 R6)',
     expect(grouped).toHaveLength(1);
     expect(grouped[0]).toMatchObject({ id: `review.pairs.${ids.join('+')}`, type: 'matchPairs', itemIds: ids, targetItemIds: ids });
     if (grouped[0]?.type !== 'matchPairs') throw new Error('expected matchPairs');
-    expect(grouped[0].pairs).toEqual(ids.map((id) => ({ itemId: id, en: id.slice(5), tr: course.items.get(id)!.translations[0] })));
+    expect(grouped[0].pairs).toEqual(ids.map((id) => ({ itemId: id, target: id.slice(5), source: course.items.get(id)!.translations[0] })));
 
     const plain = buildReviewExercises(course, recognition(ids), learned);
     expect(plain.map((e) => e.type)).toEqual(['selectMeaning', 'selectMeaning', 'selectMeaning', 'selectMeaning']);
@@ -150,7 +150,7 @@ describe('buildReviewExercises – generated variety (SPEC §5.5, Phase 12 R6)',
     const { course, learned, ids } = plainCourse(4);
     const lapsed = { ...memory(ids[1]!, 2), lapses: 2 };
     const [ex] = buildReviewExercises(course, [lapsed], learned);
-    expect(ex).toMatchObject({ type: 'selectMeaning', direction: 'tr-en', prompt: 'ekmek', answerIndex: 0 });
+    expect(ex).toMatchObject({ type: 'selectMeaning', direction: 'toTarget', prompt: 'ekmek', answerIndex: 0 });
     if (ex?.type !== 'selectMeaning') throw new Error('expected selectMeaning');
     expect(ex.choices[0]).toBe('bread');
     expect(new Set(ex.choices).size).toBe(3);

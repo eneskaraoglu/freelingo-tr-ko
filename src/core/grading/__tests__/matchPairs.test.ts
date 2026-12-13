@@ -9,48 +9,48 @@ const exercise: MatchPairs = {
   itemIds: ['item.hello', 'item.yes', 'item.no', 'item.please'],
   targetItemIds: ['item.hello', 'item.yes', 'item.no', 'item.please'],
   pairs: [
-    { itemId: 'item.hello', en: 'hello', tr: 'merhaba' },
-    { itemId: 'item.yes', en: 'yes', tr: 'evet' },
-    { itemId: 'item.no', en: 'no', tr: 'hayır' },
-    { itemId: 'item.please', en: 'please', tr: 'lütfen' },
+    { itemId: 'item.hello', target: 'hello', source: 'merhaba' },
+    { itemId: 'item.yes', target: 'yes', source: 'evet' },
+    { itemId: 'item.no', target: 'no', source: 'hayır' },
+    { itemId: 'item.please', target: 'please', source: 'lütfen' },
   ],
 };
 
 describe('tapMatch', () => {
   it('matches a pair when both sides belong to the same item', () => {
-    let s = tapMatch(emptyMatch(), { side: 'en', itemId: 'item.hello' });
-    expect(s.selectedEn).toBe('item.hello');
-    s = tapMatch(s, { side: 'tr', itemId: 'item.hello' });
+    let s = tapMatch(emptyMatch(), { side: 'target', itemId: 'item.hello' });
+    expect(s.selectedTarget).toBe('item.hello');
+    s = tapMatch(s, { side: 'source', itemId: 'item.hello' });
     expect([...s.matched]).toEqual(['item.hello']);
-    expect(s.selectedEn).toBeNull();
-    expect(s.selectedTr).toBeNull();
+    expect(s.selectedTarget).toBeNull();
+    expect(s.selectedSource).toBeNull();
   });
 
   it('works in either order (Turkish first)', () => {
-    let s = tapMatch(emptyMatch(), { side: 'tr', itemId: 'item.yes' });
-    s = tapMatch(s, { side: 'en', itemId: 'item.yes' });
+    let s = tapMatch(emptyMatch(), { side: 'source', itemId: 'item.yes' });
+    s = tapMatch(s, { side: 'target', itemId: 'item.yes' });
     expect([...s.matched]).toEqual(['item.yes']);
   });
 
   it('records a mismatch for both items and clears the selection', () => {
-    let s = tapMatch(emptyMatch(), { side: 'en', itemId: 'item.hello' });
-    s = tapMatch(s, { side: 'tr', itemId: 'item.yes' });
+    let s = tapMatch(emptyMatch(), { side: 'target', itemId: 'item.hello' });
+    s = tapMatch(s, { side: 'source', itemId: 'item.yes' });
     expect([...s.mismatched].sort()).toEqual(['item.hello', 'item.yes']);
     expect(s.matched.size).toBe(0);
-    expect(s.lastMismatch).toEqual({ en: 'item.hello', tr: 'item.yes' });
-    expect(s.selectedEn).toBeNull();
+    expect(s.lastMismatch).toEqual({ target: 'item.hello', source: 'item.yes' });
+    expect(s.selectedTarget).toBeNull();
   });
 
   it('replaces the selection when the same side is tapped twice', () => {
-    let s = tapMatch(emptyMatch(), { side: 'en', itemId: 'item.hello' });
-    s = tapMatch(s, { side: 'en', itemId: 'item.no' });
-    expect(s.selectedEn).toBe('item.no');
+    let s = tapMatch(emptyMatch(), { side: 'target', itemId: 'item.hello' });
+    s = tapMatch(s, { side: 'target', itemId: 'item.no' });
+    expect(s.selectedTarget).toBe('item.no');
   });
 
   it('ignores taps on items that are already matched', () => {
-    let s = tapMatch(emptyMatch(), { side: 'en', itemId: 'item.hello' });
-    s = tapMatch(s, { side: 'tr', itemId: 'item.hello' });
-    const after = tapMatch(s, { side: 'en', itemId: 'item.hello' });
+    let s = tapMatch(emptyMatch(), { side: 'target', itemId: 'item.hello' });
+    s = tapMatch(s, { side: 'source', itemId: 'item.hello' });
+    const after = tapMatch(s, { side: 'target', itemId: 'item.hello' });
     expect(after).toEqual(s);
   });
 
@@ -58,7 +58,7 @@ describe('tapMatch', () => {
     let s = emptyMatch();
     for (const p of exercise.pairs) {
       expect(isMatchComplete(exercise, s)).toBe(false);
-      s = tapMatch(tapMatch(s, { side: 'en', itemId: p.itemId }), { side: 'tr', itemId: p.itemId });
+      s = tapMatch(tapMatch(s, { side: 'target', itemId: p.itemId }), { side: 'source', itemId: p.itemId });
     }
     expect(isMatchComplete(exercise, s)).toBe(true);
   });

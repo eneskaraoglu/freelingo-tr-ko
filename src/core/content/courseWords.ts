@@ -9,7 +9,7 @@ export function courseWords(course: Course): CourseWords {
   const target = new Set<string>();
   const source = new Set<string>();
   for (const item of course.items.values()) {
-    wordsOf(item.text, targetLang).forEach((w) => target.add(w));
+    for (const text of [item.text, ...(item.forms ?? [])]) wordsOf(text, targetLang).forEach((w) => target.add(w));
     item.translations.forEach((t) => wordsOf(t, sourceLang).forEach((w) => source.add(w)));
   }
   return { source, target };

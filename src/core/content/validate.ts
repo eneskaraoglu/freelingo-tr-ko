@@ -1,3 +1,5 @@
+import { z } from 'zod';
+
 import { pairLanguages, type PairLanguages } from '../../lang';
 import { normalizeAnswer, wordsOf } from '../grading/normalize';
 import { canDrill } from '../sheets/sheetDrills';
@@ -36,12 +38,18 @@ export type ContentRule =
   | 'blank'
   | 'dialogue'
   | 'reading'
-  | 'sheet';
+  | 'sheet'
+  | 'language'
+  | 'lex';
 
 export type ContentIssue = { rule: ContentRule; file: string; id?: string; message: string };
 export type ValidationResult = { errors: ContentIssue[]; warnings: ContentIssue[] };
 
-export function validateCourse(raw: RawCourseFiles, options: { knownDatasets?: string[] } = {}): ValidationResult {
+// `pair`: the app's language pair (langpair.json); the course must be for it.
+export function validateCourse(
+  raw: RawCourseFiles,
+  options: { knownDatasets?: string[]; pair?: { sourceLang: string; targetLang: string } } = {},
+): ValidationResult {
   const errors: ContentIssue[] = [];
   const warnings: ContentIssue[] = [];
   const error = (rule: ContentRule, file: string, message: string, id?: string) =>
@@ -69,7 +77,31 @@ export function validateCourse(raw: RawCourseFiles, options: { knownDatasets?: s
     if (sheet) sheets.set(name, sheet);
   }
   if (!course || !items || errors.length > 0) return { errors, warnings };
-  const languages = pairLanguages(course.fromLang, course.toLang);
+
+  // Rule 13 – the course's languages have profiles and match the app's pair.
+  let languages: PairLanguages;
+  try {
+    languages = pairLanguages(course.sourceLang, course.targetLang);
+  } catch (e) {
+    error('language', 'course.json', (e as Error).message);
+    return { errors, warnings };
+  }
+  const { pair } = options;
+  if (pair && (pair.sourceLang !== course.sourceLang || pair.targetLang !== course.targetLang)) {
+    error('language', 'course.json', `the course is ${course.sourceLang} -> ${course.targetLang}, the app is ${pair.sourceLang} -> ${pair.targetLang} (langpair.json)`);
+  }
+
+  // Rule 14 – word details (lex) follow the target language's profile.
+  const { lexSchema } = languages.target;
+  for (const item of items.items) {
+    if (item.lex === undefined) continue;
+    if (!lexSchema) {
+      error('lex', 'items.json', `"${course.targetLang}" has no word details (lexSchema in src/lang)`, item.id);
+      continue;
+    }
+    const result = lexSchema.safeParse(item.lex);
+    if (!result.success) error('lex', 'items.json', z.prettifyError(result.error).replace(/\n/g, ' '), item.id);
+  }
 
   const itemIds = new Set(items.items.map((i) => i.id));
   const sectionIds = new Set(course.sections.map((s) => s.id));

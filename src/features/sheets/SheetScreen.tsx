@@ -86,7 +86,7 @@ function patternOf(sheet: CourseSheet): { pattern: string; columns: Set<number> 
 
 // First cell bold with audio; a joined line for the drill pattern, if any;
 // the other cells with their column label.
-function RowCard({ sheet, cells, example }: { sheet: CourseSheet; cells: string[]; example?: { en: string; tr: string } }) {
+function RowCard({ sheet, cells, example }: { sheet: CourseSheet; cells: string[]; example?: { target: string; source: string } }) {
   const styles = useThemedStyles(makeStyles);
   const head = cells[0] ?? '';
   const joined = patternOf(sheet);
@@ -102,7 +102,7 @@ function RowCard({ sheet, cells, example }: { sheet: CourseSheet; cells: string[
         <AudioButton text={head} label={t.guidebook.play(head)} />
         <Text style={styles.cellHead}>{head}</Text>
       </View>
-      {line && line !== head ? <Text style={styles.exampleEn}>{line}</Text> : null}
+      {line && line !== head ? <Text style={styles.exampleTarget}>{line}</Text> : null}
       {sheet.columns.slice(1).map((column, i) =>
         joined?.columns.has(i + 1) ? null : (
           <Text key={column} style={styles.cell}>
@@ -112,8 +112,8 @@ function RowCard({ sheet, cells, example }: { sheet: CourseSheet; cells: string[
       )}
       {example && (
         <View style={styles.example}>
-          <Text style={styles.exampleEn}>{example.en}</Text>
-          <Text style={styles.muted}>{example.tr}</Text>
+          <Text style={styles.exampleTarget}>{example.target}</Text>
+          <Text style={styles.muted}>{example.source}</Text>
         </View>
       )}
     </View>
@@ -133,6 +133,6 @@ const makeStyles = (colors: Palette) =>
   cellHead: { fontSize: 19, fontWeight: '700', color: colors.text, flexShrink: 1 },
   cell: { fontSize: 16, color: colors.text },
   example: { marginTop: space.xs, gap: 2 },
-  exampleEn: { fontSize: 16, fontStyle: 'italic', color: colors.text },
+  exampleTarget: { fontSize: 16, fontStyle: 'italic', color: colors.text },
   link: { fontSize: 17, fontWeight: '600', color: colors.primary, paddingVertical: space.xs },
 });

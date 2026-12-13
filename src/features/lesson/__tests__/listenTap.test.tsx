@@ -57,7 +57,7 @@ function course() {
       type: 'selectMeaning',
       itemIds: ['item.hello'],
       targetItemIds: ['item.hello'],
-      direction: 'en-tr',
+      direction: 'toSource',
       prompt: 'hello',
       choices: ['merhaba', 'evet', 'lütfen'],
       answerIndex: 0,

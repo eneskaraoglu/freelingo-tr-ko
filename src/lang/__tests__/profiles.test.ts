@@ -44,3 +44,27 @@ describe('language profiles', () => {
     expect(en.strictSuffixes).toEqual(['s', 'es']);
   });
 });
+
+describe('Korean word details (lex)', () => {
+  const lex = profileFor('ko').lexSchema!;
+  const ok = (value: unknown) => lex.safeParse(value).success;
+
+  it('accepts verbs with dictionary, 해요 and past forms and an irregular type', () => {
+    expect(ok({ dict: '먹다', polite: '먹어요', past: '먹었어요' })).toBe(true);
+    expect(ok({ dict: '듣다', polite: '들어요', past: '들었어요', irregular: 'ㄷ' })).toBe(true);
+  });
+
+  it('accepts the number system of a numeral and the hanja of a Sino-Korean word', () => {
+    expect(ok({ numberSystem: 'native' })).toBe(true);
+    expect(ok({ numberSystem: 'sino', hanja: '三' })).toBe(true);
+    expect(ok({ counter: true })).toBe(true);
+  });
+
+  it('rejects malformed details', () => {
+    expect(ok({ dict: '먹어요' })).toBe(false); // a dictionary form ends in 다
+    expect(ok({ polite: 'meogeoyo' })).toBe(false); // Hangul only
+    expect(ok({ irregular: 'x' })).toBe(false);
+    expect(ok({ numberSystem: 'arabic' })).toBe(false);
+    expect(ok({ gender: 'm' })).toBe(false); // German fields do not belong here
+  });
+});

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useApp } from '../../../app/AppContext';
+import type { Direction } from '../../../core/content/direction';
 import { hintFor, promptWords } from '../../../core/grading/hints';
 import { t } from '../../../i18n';
 import { space, useThemedStyles, type Palette } from '../../ui/theme';
@@ -18,7 +19,7 @@ export function PromptWithHints({
   onHint,
 }: {
   prompt: string;
-  direction: 'en-tr' | 'tr-en';
+  direction: Direction;
   itemIds: string[];
   locked: boolean;
   onHint: () => void;

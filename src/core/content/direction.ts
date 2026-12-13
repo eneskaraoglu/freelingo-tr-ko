@@ -1,9 +1,11 @@
 import type { LangSide } from '../../lang';
 
-// An exercise's direction as written in the content: 'en-tr' = prompt in the
-// target language, answer in the source language; 'tr-en' = the other way.
-// Code asks which side a text is on, never which language (src/lang).
-export type Direction = 'en-tr' | 'tr-en';
+// An exercise's direction (SPEC §9.2), named by the side the answer is on:
+// `toTarget` = prompt in the source language, answer in the target language
+// (Turkish → German); `toSource` = the other way. Code asks which side a
+// text is on, never which language (src/lang).
+export const DIRECTIONS = ['toTarget', 'toSource'] as const;
+export type Direction = (typeof DIRECTIONS)[number];
 
-export const answerSide = (direction: Direction): LangSide => (direction === 'tr-en' ? 'target' : 'source');
-export const promptSide = (direction: Direction): LangSide => (direction === 'tr-en' ? 'source' : 'target');
+export const answerSide = (direction: Direction): LangSide => (direction === 'toTarget' ? 'target' : 'source');
+export const promptSide = (direction: Direction): LangSide => (direction === 'toTarget' ? 'source' : 'target');

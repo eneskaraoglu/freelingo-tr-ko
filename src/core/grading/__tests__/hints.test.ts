@@ -20,20 +20,20 @@ describe('promptWords', () => {
 
 describe('hintFor (SPEC §6.6)', () => {
   it('translates a Turkish prompt word into English', () => {
-    expect(hintFor('lütfen.', 'tr-en', items, languages)).toBe('please');
-    expect(hintFor('Evet,', 'tr-en', items, languages)).toBe('yes');
+    expect(hintFor('lütfen.', 'toTarget', items, languages)).toBe('please');
+    expect(hintFor('Evet,', 'toTarget', items, languages)).toBe('yes');
   });
 
   it('finds the base word inside a Turkish word with a suffix', () => {
-    expect(hintFor('iyiyim.', 'tr-en', items, languages)).toBe('fine');
+    expect(hintFor('iyiyim.', 'toTarget', items, languages)).toBe('fine');
   });
 
   it('translates an English prompt word into Turkish', () => {
-    expect(hintFor('I', 'en-tr', items, languages)).toBe('ben');
-    expect(hintFor('Please!', 'en-tr', items, languages)).toBe('lütfen');
+    expect(hintFor('I', 'toSource', items, languages)).toBe('ben');
+    expect(hintFor('Please!', 'toSource', items, languages)).toBe('lütfen');
   });
 
   it('returns null for a word the exercise does not teach', () => {
-    expect(hintFor('Ali', 'tr-en', items, languages)).toBeNull();
+    expect(hintFor('Ali', 'toTarget', items, languages)).toBeNull();
   });
 });

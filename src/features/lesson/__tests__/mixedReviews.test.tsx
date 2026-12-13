@@ -37,7 +37,7 @@ function course() {
     type: 'selectMeaning' as const,
     itemIds: [itemId],
     targetItemIds: [itemId],
-    direction: 'en-tr' as const,
+    direction: 'toSource' as const,
     prompt,
     choices,
     answerIndex: 0,
