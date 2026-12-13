@@ -1,14 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
-  <!-- Android 13+ themed icon: one colour, the F cut out of the bubble so it
-       stays readable when the system tints the shape. -->
+  <!-- Android 13+ themed icon: one colour. The F and a gap around the badge
+       are cut out of the bubble, and "KO" is cut out of the badge, so both
+       stay readable when the system tints the shapes. -->
   <defs>
-    <mask id="f-hole">
+    <mask id="bubble-cut">
       <rect width="1024" height="1024" fill="#FFFFFF"/>
       <path fill="#000000" d="M418 352 H624 V422 H500 V462 H604 V530 H500 V620 H418 Z"/>
+      <circle cx="785" cy="235" r="140" fill="#000000"/>
+    </mask>
+    <mask id="ko-cut">
+      <rect width="1024" height="1024" fill="#FFFFFF"/>
+      <g fill="#000000"><g transform="translate(785 235) scale(0.88) translate(-105 -55)" fill-rule="evenodd"><path d="M0 0 H26 V44 L62 0 H94 L50 52 L96 110 H64 L26 62 V110 H0 Z"/><path d="M98 55 A56 55 0 1 0 210 55 A56 55 0 1 0 98 55 Z M122 55 A32 31 0 1 1 186 55 A32 31 0 1 1 122 55 Z"/></g></g>
     </mask>
   </defs>
-  <g transform="translate(512 512) scale(0.68) translate(-512 -499)">
-    <path fill="#FFFFFF" mask="url(#f-hole)" d="M300 250 H724 A110 110 0 0 1 834 360 V600 A110 110 0 0 1 724 710 H470 L330 830 L360 710 H300 A110 110 0 0 1 190 600 V360 A110 110 0 0 1 300 250 Z"/>
-    <path fill="#FFFFFF" d="M752 168 L772 222 L826 242 L772 262 L752 316 L732 262 L678 242 L732 222 Z"/>
+  <g transform="translate(512 512) scale(0.68) translate(-555 -465)">
+    <path fill="#FFFFFF" mask="url(#bubble-cut)" d="M300 250 H724 A110 110 0 0 1 834 360 V600 A110 110 0 0 1 724 710 H470 L330 830 L360 710 H300 A110 110 0 0 1 190 600 V360 A110 110 0 0 1 300 250 Z"/>
+    <circle cx="785" cy="235" r="122" fill="#FFFFFF" mask="url(#ko-cut)"/>
   </g>
 </svg>

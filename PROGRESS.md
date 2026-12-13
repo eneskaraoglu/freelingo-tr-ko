@@ -18,7 +18,7 @@ recommended defaults below are used until the owner says otherwise.
 | # | Question | Provisional answer |
 |---|---|---|
 | 1 | Code base | Bootstrapped from `codeek-lang`; same conventions as `tr -> de`. Phase 3 should reuse the `tr -> de` abstraction if it lands first |
-| 2 | Name / color | Launcher "Freelingo", store title "Freelingo: Korece Öğren", brand color `#3949AB` |
+| 2 | Name / color / icon | Launcher "Freelingo", store title "Freelingo: Korece Öğren", brand color `#3949AB`; icon: the Freelingo bubble with a Latin "KO" badge in place of the spark (owner choice 2026-12-13: Latin letters because the learners are Turkish speakers) |
 | 3 | Ads / IAP / Firebase | None (as the reference and `tr -> de`) |
 | 4 | License | Code Apache-2.0, content CC BY-SA 4.0, brand in TRADEMARKS.md |
 | 5 | Native Korean reviewer | **OPEN** – needed before any unit ships |
@@ -81,7 +81,8 @@ Owner answers needed first: native reviewer (5), A1 scope (9), references (12).
 - [ ] Reference sheets (particles and their Turkish mapping, number systems and counters, -아요/-어요 table, question words, location nouns)
 
 ## Phase 9 – Brand, store and first release
-- [ ] Icons, splash, feature graphic and listing for "Freelingo: Korece Öğren"; new phone screenshots
+- [x] Icons, splash and feature graphic with the "KO" badge and indigo brand colors
+- [ ] Store listing texts for "Freelingo: Korece Öğren"; new phone screenshots
 - [ ] New upload key outside the repo; privacy policy page
 - [ ] First signed AAB 1.0.0 (versionCode 1), phone smoke test; Play Console upload is the owner's step
 
@@ -89,3 +90,4 @@ Owner answers needed first: native reviewer (5), A1 scope (9), references (12).
 
 - 2026-12-13 – Bootstrap – Plan approved by the owner ("devam"); open questions answered provisionally (table above). Tracked files of the `tr -> en` code base exported with `git archive` (no `.git`, `android/`, `node_modules`, `release/`, `.generated/`); left out `content/en-tr/`, phase docs, phone checks, store screenshots and the CEFR-J wordlist and lesson-draft scripts; added LICENSE, `content/LICENSE`, TRADEMARKS.md, `langpair.json`, `.example` templates, `.githooks/` (not enabled yet), CLAUDE.md, README.md and this file. Tests that need the bundled course fail until Phase 3.
 - 2026-12-13 – app.config.ts – `app.json` replaced by `app.config.ts` (same file as `tr -> de`), which takes name, slug, package (`com.freelingo.tr.ko`, also the iOS bundle ID) and brand color (adaptive icon, splash) from `langpair.json` and the version from `package.json`; versionCode 1, version 1.0.0; npm package renamed `freelingo-tr-ko`; `eas.json` reads versions locally. `npx expo config` resolves it. appConfig tests: 9. Icons are still the `tr -> en` blue ones on the new indigo background until Phase 9; `docs/BUILD.md` still says `app.json` until its rewrite in this phase. 3 suites (513 tests pass), typecheck and lint still fail only on the missing `content/en-tr/` imports until Phase 3.
+- 2026-12-13 – Icon – Out of phase order at the owner's request: the spark of the Freelingo mark is replaced by an orange "KO" badge (letters drawn as shapes, no font), background gradient #4A5BC4 → #26318A around the brand color, F in #3949AB. All four icon SVGs and the feature graphic (tagline "Kısa derslerle Korece öğren") re-rendered with `npx tsx store/render-graphics.ts`. Adaptive foreground reaches 310.5 px from the centre (safe zone 312.9 px); the monochrome icon cuts "KO" out of the badge. The same badge slot suits other pairs (e.g. "DE", "ES"). `store/listing.md` still describes `tr -> en`.
