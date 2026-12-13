@@ -4,7 +4,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { useApp, useProfile } from '../../app/AppContext';
 import { saveProfile } from '../../data/profileRepo';
 import { refreshRemindersFromDb, requestReminderPermission } from '../notifications/reminderService';
-import { t } from '../strings';
+import { t } from '../../i18n';
 import { Button } from '../ui/Button';
 import { space, useThemedStyles, type Palette } from '../ui/theme';
 import { DEFAULT_REMINDER_TIME } from './SettingsScreen';

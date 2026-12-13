@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { AccessibilityInfo, Animated, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { GradeOutcome } from '../../core/grading/types';
-import { t } from '../strings';
+import { t } from '../../i18n';
 import { Button } from '../ui/Button';
 import { useEnterMotion } from '../ui/motion';
 import { space, useThemedStyles, type Palette, useTheme } from '../ui/theme';

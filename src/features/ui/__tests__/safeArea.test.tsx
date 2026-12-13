@@ -6,6 +6,7 @@ import { StyleSheet } from 'react-native';
 
 import { renderApp } from '../../../app/__tests__/testApp';
 import type { Profile } from '../../../core/types';
+import { t } from '../../../i18n';
 
 const profile: Profile = {
   courseId: 'en-tr',
@@ -30,7 +31,7 @@ const flat = (id: string) => StyleSheet.flatten(screen.getByTestId(id).props.sty
 describe('safe areas', () => {
   it('keeps onboarding clear of the status bar and the navigation bar', async () => {
     await renderApp({ insets });
-    await screen.findByText('Ücretsiz İngilizce öğren');
+    await screen.findByText(t.welcome.tagline);
     expect(flat('screen')).toMatchObject({ paddingTop: 30, paddingBottom: 48 });
   });
 

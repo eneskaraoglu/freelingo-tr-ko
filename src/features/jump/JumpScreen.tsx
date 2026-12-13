@@ -11,7 +11,7 @@ import { completeSession } from '../../data/completeSession';
 import { listLessonProgress } from '../../data/lessonProgressRepo';
 import { isSupported } from '../lesson/exercises/registry';
 import { SessionPlayer } from '../lesson/SessionPlayer';
-import { t } from '../strings';
+import { t } from '../../i18n';
 import { Button } from '../ui/Button';
 import { Screen } from '../ui/Screen';
 import { space, useThemedStyles, type Palette, useTheme } from '../ui/theme';

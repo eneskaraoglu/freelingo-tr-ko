@@ -7,12 +7,13 @@ import { renderApp } from '../../../app/__tests__/testApp';
 import { buildCourse } from '../../../core/content/buildCourse';
 import { validCourse } from '../../../core/content/__tests__/fixtures';
 import { getProfile } from '../../../data/profileRepo';
+import { t } from '../../../i18n';
 
 // SPEC §8.2: Welcome → Starting point → Daily goal → Path.
 describe('onboarding', () => {
   it('starts on the welcome screen when there is no profile', async () => {
     await renderApp();
-    expect(await screen.findByText('Ücretsiz İngilizce öğren')).toBeOnTheScreen();
+    expect(await screen.findByText(t.welcome.tagline)).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: 'Başla' })).toBeOnTheScreen();
   });
 
@@ -79,6 +80,6 @@ describe('onboarding', () => {
       },
     });
     expect(await screen.findByTestId('path-screen')).toBeOnTheScreen();
-    expect(screen.queryByText('Ücretsiz İngilizce öğren')).toBeNull();
+    expect(screen.queryByText(t.welcome.tagline)).toBeNull();
   });
 });

@@ -9,6 +9,7 @@ import { renderApp } from '../../../app/__tests__/testApp';
 import { contrastRatio } from '../contrast';
 import { uncoloredText } from './a11yAudit';
 import { darkColors, lightColors, resolveScheme, ThemeProvider, useTheme, type Palette } from '../theme';
+import { t } from '../../../i18n';
 
 // Shows the status-bar style as text so tests can read it.
 jest.mock('expo-status-bar', () => {
@@ -151,7 +152,7 @@ const bg = (id: string) => StyleSheet.flatten(screen.getByTestId(id).props.style
 describe('app in dark mode', () => {
   it('paints onboarding with the dark palette', async () => {
     await renderApp({ scheme: 'dark' });
-    await screen.findByText('Ücretsiz İngilizce öğren');
+    await screen.findByText(t.welcome.tagline);
     expect(bg('screen')).toBe(darkColors.background);
   });
 

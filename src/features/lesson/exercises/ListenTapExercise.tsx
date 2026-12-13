@@ -7,7 +7,7 @@ import { gradeTiles, tileWords } from '../../../core/grading/tiles';
 import { seededShuffle } from '../../../core/shuffle';
 import { speechRate } from '../../../core/voice';
 import { speakEnglish } from '../../audio/speech';
-import { t } from '../../strings';
+import { t } from '../../../i18n';
 import { Button } from '../../ui/Button';
 import { space, useThemedStyles, type Palette } from '../../ui/theme';
 import type { ExerciseDefinition, ExerciseProps } from './registry';

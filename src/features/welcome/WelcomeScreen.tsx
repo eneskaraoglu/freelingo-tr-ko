@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 
-import { t } from '../strings';
+import { t } from '../../i18n';
 import { Button } from '../ui/Button';
 import { Screen } from '../ui/Screen';
 import { space, useThemedStyles, type Palette } from '../ui/theme';

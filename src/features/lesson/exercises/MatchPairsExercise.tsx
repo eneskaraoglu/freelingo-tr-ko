@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { CourseExercise } from '../../../core/content/buildCourse';
 import { emptyMatch, gradeMatchPairs, isMatchComplete, tapMatch, type Side } from '../../../core/grading/matchPairs';
 import { seededShuffle } from '../../../core/shuffle';
-import { t } from '../../strings';
+import { t } from '../../../i18n';
 import { space, useThemedStyles, type Palette } from '../../ui/theme';
 import type { ExerciseDefinition, ExerciseProps } from './registry';
 

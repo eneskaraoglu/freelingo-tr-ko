@@ -4,7 +4,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import type { CourseExercise } from '../../../core/content/buildCourse';
 import { gradeTiles, tileWords } from '../../../core/grading/tiles';
 import { seededShuffle } from '../../../core/shuffle';
-import { t } from '../../strings';
+import { t } from '../../../i18n';
 import { space, useThemedStyles, type Palette } from '../../ui/theme';
 import { PromptWithHints } from './PromptWithHints';
 import type { ExerciseDefinition, ExerciseProps } from './registry';

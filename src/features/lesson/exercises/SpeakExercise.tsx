@@ -5,7 +5,7 @@ import { useProfile } from '../../../app/AppContext';
 import type { CourseExercise } from '../../../core/content/buildCourse';
 import { speechRate } from '../../../core/voice';
 import { speakEnglish } from '../../audio/speech';
-import { t } from '../../strings';
+import { t } from '../../../i18n';
 import { Button } from '../../ui/Button';
 import { space, useThemedStyles, type Palette } from '../../ui/theme';
 import type { ExerciseDefinition, ExerciseProps } from './registry';

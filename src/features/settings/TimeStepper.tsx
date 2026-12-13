@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { addReminderMinutes } from '../../core/reminders';
-import { t } from '../strings';
+import { t } from '../../i18n';
 import { space, useThemedStyles, type Palette } from '../ui/theme';
 
 // Reminder time in 30-minute steps; avoids a native time-picker dependency.

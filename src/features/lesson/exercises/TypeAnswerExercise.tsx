@@ -5,7 +5,7 @@ import { useApp } from '../../../app/AppContext';
 import type { CourseExercise } from '../../../core/content/buildCourse';
 import { courseWords as wordsOfCourse } from '../../../core/content/courseWords';
 import { gradeTypeAnswer, type CourseWords } from '../../../core/grading/typeAnswer';
-import { t } from '../../strings';
+import { t } from '../../../i18n';
 import { space, useTheme, useThemedStyles, type Palette } from '../../ui/theme';
 import { PromptWithHints } from './PromptWithHints';
 import type { ExerciseDefinition, ExerciseProps } from './registry';

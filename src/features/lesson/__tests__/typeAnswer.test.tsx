@@ -9,6 +9,7 @@ import { validCourse } from '../../../core/content/__tests__/fixtures';
 import type { Profile } from '../../../core/types';
 import { listAnswerReports } from '../../../data/answerReportRepo';
 import { listReviewLogForItem } from '../../../data/reviewLogRepo';
+import { t } from '../../../i18n';
 
 const profile: Profile = {
   courseId: 'en-tr',
@@ -67,7 +68,7 @@ const check = () => fireEvent.press(screen.getByRole('button', { name: 'Kontrol 
 describe('typeAnswer exercise', () => {
   it('enables Check once something is typed and accepts the right answer', async () => {
     await openLesson();
-    expect(screen.getByText('Bunu İngilizce yaz')).toBeOnTheScreen();
+    expect(screen.getByText(t.lesson.typeAnswer['tr-en'])).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: 'Kontrol et' })).toBeDisabled();
     type('thank you');
     check();

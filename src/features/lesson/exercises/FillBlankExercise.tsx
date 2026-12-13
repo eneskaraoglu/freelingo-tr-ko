@@ -7,7 +7,7 @@ import { courseWords as wordsOfCourse } from '../../../core/content/courseWords'
 import { filledSentence, gradeFillBlank } from '../../../core/grading/fillBlank';
 import type { CourseWords } from '../../../core/grading/typeAnswer';
 import { seededShuffle } from '../../../core/shuffle';
-import { t } from '../../strings';
+import { t } from '../../../i18n';
 import { choiceStatus } from '../../../core/choiceStatus';
 import { ChoiceCard } from '../../ui/ChoiceCard';
 import { space, useTheme, useThemedStyles, type Palette } from '../../ui/theme';

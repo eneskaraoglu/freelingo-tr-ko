@@ -2,7 +2,7 @@ import { Animated, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import type { Milestone } from '../../core/streak';
 import type { SessionSummary } from '../../data/completeSession';
-import { t } from '../strings';
+import { t } from '../../i18n';
 import { Button } from '../ui/Button';
 import { useEnterMotion } from '../ui/motion';
 import { space, useThemedStyles, type Palette } from '../ui/theme';

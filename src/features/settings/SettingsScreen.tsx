@@ -9,7 +9,7 @@ import type { DailyGoal, Profile } from '../../core/types';
 import { saveProfile } from '../../data/profileRepo';
 import { resetProgress } from '../../data/resetProgress';
 import { refreshRemindersFromDb, requestReminderPermission } from '../notifications/reminderService';
-import { t } from '../strings';
+import { t } from '../../i18n';
 import { Button } from '../ui/Button';
 import { ChoiceCard } from '../ui/ChoiceCard';
 import { Screen } from '../ui/Screen';

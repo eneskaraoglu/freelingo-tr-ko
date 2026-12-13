@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useApp } from '../../../app/AppContext';
 import { hintFor, promptWords } from '../../../core/grading/hints';
-import { t } from '../../strings';
+import { t } from '../../../i18n';
 import { space, useThemedStyles, type Palette } from '../../ui/theme';
 
 const stripPunctuation = (w: string) => w.replace(/^[^\p{L}\p{N}']+|[^\p{L}\p{N}']+$/gu, '');

@@ -2,7 +2,7 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { useApp } from '../../app/AppContext';
 import { AudioButton } from '../audio/AudioButton';
-import { t } from '../strings';
+import { t } from '../../i18n';
 import { Markdown } from '../ui/Markdown';
 import { Screen } from '../ui/Screen';
 import { space, useThemedStyles, type Palette } from '../ui/theme';

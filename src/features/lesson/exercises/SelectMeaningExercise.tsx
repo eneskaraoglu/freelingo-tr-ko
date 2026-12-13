@@ -4,7 +4,7 @@ import type { CourseExercise } from '../../../core/content/buildCourse';
 import { choiceStatus } from '../../../core/choiceStatus';
 import { gradeSelectMeaning } from '../../../core/grading/selectMeaning';
 import { seededShuffle } from '../../../core/shuffle';
-import { t } from '../../strings';
+import { t } from '../../../i18n';
 import { ChoiceCard } from '../../ui/ChoiceCard';
 import { space, useThemedStyles, type Palette } from '../../ui/theme';
 import type { ExerciseDefinition, ExerciseProps } from './registry';

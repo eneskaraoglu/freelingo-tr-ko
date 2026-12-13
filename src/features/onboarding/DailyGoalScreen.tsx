@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import type { DailyGoal } from '../../core/types';
-import { t } from '../strings';
+import { t } from '../../i18n';
 import { Button } from '../ui/Button';
 import { ChoiceCard } from '../ui/ChoiceCard';
 import { Screen } from '../ui/Screen';

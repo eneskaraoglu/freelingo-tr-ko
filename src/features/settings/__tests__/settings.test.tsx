@@ -15,6 +15,7 @@ import type { Profile } from '../../../core/types';
 import { listLessonProgress, recordLessonCompletion } from '../../../data/lessonProgressRepo';
 import { getProfile } from '../../../data/profileRepo';
 import { darkColors, lightColors } from '../../ui/theme';
+import { t } from '../../../i18n';
 
 const schedule = Notifications.scheduleNotificationAsync as jest.Mock;
 const cancelAll = Notifications.cancelAllScheduledNotificationsAsync as jest.Mock;
@@ -89,7 +90,7 @@ describe('Settings (SPEC §8.8)', () => {
     expect((await getProfile(db))!).toMatchObject({ reminderEnabled: true, reminderTime: '19:00' });
     expect(screen.getByText('19:00')).toBeOnTheScreen();
     expect(schedule.mock.calls[0][0]).toMatchObject({
-      content: { title: 'Freelingo' },
+      content: { title: t.reminders.title },
       trigger: { type: 'date', date: new Date('2026-10-18T16:00:00.000Z') },
     });
   });
@@ -175,7 +176,7 @@ describe('Settings (SPEC §8.8)', () => {
 
     fireEvent.press(screen.getByRole('button', { name: 'İlerlemeyi sıfırla' }));
     fireEvent.press(await screen.findByRole('button', { name: 'Sil' }));
-    expect(await screen.findByText('Ücretsiz İngilizce öğren')).toBeOnTheScreen();
+    expect(await screen.findByText(t.welcome.tagline)).toBeOnTheScreen();
     expect(await getProfile(db)).toBeNull();
     expect(await listLessonProgress(db)).toEqual([]);
   });

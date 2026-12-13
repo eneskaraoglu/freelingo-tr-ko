@@ -6,7 +6,7 @@ import { gradeDialogue } from '../../../core/grading/dialogue';
 import { seededShuffle } from '../../../core/shuffle';
 import { speechRate } from '../../../core/voice';
 import { speakEnglish } from '../../audio/speech';
-import { t } from '../../strings';
+import { t } from '../../../i18n';
 import { choiceStatus } from '../../../core/choiceStatus';
 import { ChoiceCard } from '../../ui/ChoiceCard';
 import { space, useThemedStyles, type Palette } from '../../ui/theme';

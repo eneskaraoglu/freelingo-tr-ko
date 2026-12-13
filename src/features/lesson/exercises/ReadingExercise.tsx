@@ -7,7 +7,7 @@ import { gradeReading } from '../../../core/grading/reading';
 import { seededShuffle } from '../../../core/shuffle';
 import { speechRate } from '../../../core/voice';
 import { speakEnglish } from '../../audio/speech';
-import { t } from '../../strings';
+import { t } from '../../../i18n';
 import { Button } from '../../ui/Button';
 import { choiceStatus } from '../../../core/choiceStatus';
 import { ChoiceCard } from '../../ui/ChoiceCard';

@@ -3,7 +3,7 @@ import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from
 
 import { useApp, useProfile } from '../../app/AppContext';
 import { currentPosition, defaultOpenSection, learnedWordsInUnit, type LessonStatus, type PathLesson } from '../../core/path';
-import { t } from '../strings';
+import { t } from '../../i18n';
 import { saveProfile } from '../../data/profileRepo';
 import { refreshRemindersFromDb } from '../notifications/reminderService';
 import { Button } from '../ui/Button';

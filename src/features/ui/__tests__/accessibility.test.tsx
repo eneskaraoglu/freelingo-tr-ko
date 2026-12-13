@@ -10,6 +10,7 @@ import { validCourse, validSheet } from '../../../core/content/__tests__/fixture
 import type { Profile } from '../../../core/types';
 import { recordLessonCompletion } from '../../../data/lessonProgressRepo';
 import { auditScreen, uncoloredText } from './a11yAudit';
+import { t } from '../../../i18n';
 
 jest.mock('expo-speech', () => ({
   speak: jest.fn(),
@@ -57,7 +58,7 @@ const noProblems = () => {
 describe('accessibility audit (SPEC §8.9): every control has a role and a label', () => {
   it('onboarding', async () => {
     await renderApp({ scheme: 'dark' });
-    await screen.findByText('Ücretsiz İngilizce öğren');
+    await screen.findByText(t.welcome.tagline);
     noProblems();
     fireEvent.press(screen.getByRole('button', { name: 'Başla' }));
     await screen.findByText('Nereden başlamak istersin?');

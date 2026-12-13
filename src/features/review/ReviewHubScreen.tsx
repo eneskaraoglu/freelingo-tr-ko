@@ -8,7 +8,7 @@ import { endOfLocalDay } from '../../core/dates';
 import { practiceScopes, weakCount, type PracticeScope } from '../../core/review/practiceQueue';
 import { listMemories } from '../../data/memoryRepo';
 import { listRecentMistakes } from '../../data/reviewLogRepo';
-import { t } from '../strings';
+import { t } from '../../i18n';
 import { Button } from '../ui/Button';
 import { ChoiceCard } from '../ui/ChoiceCard';
 import { Screen } from '../ui/Screen';

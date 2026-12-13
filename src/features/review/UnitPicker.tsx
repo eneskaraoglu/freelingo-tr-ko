@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { PracticeScope } from '../../core/review/practiceQueue';
-import { t } from '../strings';
+import { t } from '../../i18n';
 import { ChoiceCard } from '../ui/ChoiceCard';
 import { space, useThemedStyles, type Palette } from '../ui/theme';
 import type { PracticeParams } from './PracticeScreen';

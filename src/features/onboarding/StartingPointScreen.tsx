@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 
 import type { StartingPoint } from '../../core/types';
-import { t } from '../strings';
+import { t } from '../../i18n';
 import { ChoiceCard } from '../ui/ChoiceCard';
 import { Screen } from '../ui/Screen';
 import { space, useThemedStyles, type Palette } from '../ui/theme';

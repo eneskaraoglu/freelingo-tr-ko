@@ -13,7 +13,7 @@ import { completeSession } from '../../data/completeSession';
 import { listLessonProgress } from '../../data/lessonProgressRepo';
 import { listMemories } from '../../data/memoryRepo';
 import { knownMemories } from '../../core/content/released';
-import { t } from '../strings';
+import { t } from '../../i18n';
 import { Button } from '../ui/Button';
 import { Screen } from '../ui/Screen';
 import { space, useThemedStyles, type Palette, useTheme } from '../ui/theme';

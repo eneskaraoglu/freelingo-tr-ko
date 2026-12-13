@@ -25,7 +25,7 @@ import { SheetsScreen } from '../features/sheets/SheetsScreen';
 import { StartingPointScreen } from '../features/onboarding/StartingPointScreen';
 import { PathScreen } from '../features/path/PathScreen';
 import { ProgressScreen } from '../features/progress/ProgressScreen';
-import { t } from '../features/strings';
+import { t } from '../i18n';
 import { Screen } from '../features/ui/Screen';
 import { darkColors, ThemeProvider, useThemedStyles, useTheme, type Palette, type ThemeChoice } from '../features/ui/theme';
 import { WelcomeScreen } from '../features/welcome/WelcomeScreen';

@@ -22,7 +22,7 @@ import type { SessionSummary } from '../../data/completeSession';
 import { listMemories } from '../../data/memoryRepo';
 import { refreshRemindersFromDb } from '../notifications/reminderService';
 import { ReminderQuestionView } from '../settings/ReminderQuestionView';
-import { t } from '../strings';
+import { t } from '../../i18n';
 import { Button } from '../ui/Button';
 import { space, useThemedStyles, type Palette } from '../ui/theme';
 import { definitionFor } from './exercises/registry';

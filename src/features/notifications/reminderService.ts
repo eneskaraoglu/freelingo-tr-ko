@@ -6,7 +6,7 @@ import { planReminders } from '../../core/reminders';
 import type { Profile } from '../../core/types';
 import { getDailyActivity } from '../../data/dailyActivityRepo';
 import type { Db } from '../../data/db';
-import { t } from '../strings';
+import { t } from '../../i18n';
 import { inExpoGo } from './expoGo';
 
 // The only module that talks to expo-notifications. Reminders are local,

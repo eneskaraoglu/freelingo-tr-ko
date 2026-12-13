@@ -4,7 +4,7 @@ import { useApp } from '../../app/AppContext';
 import type { CourseSheet } from '../../core/content/buildCourse';
 import { canDrill } from '../../core/sheets/sheetDrills';
 import { AudioButton } from '../audio/AudioButton';
-import { t } from '../strings';
+import { t } from '../../i18n';
 import { Button } from '../ui/Button';
 import { Markdown } from '../ui/Markdown';
 import { Screen } from '../ui/Screen';

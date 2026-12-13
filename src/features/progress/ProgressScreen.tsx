@@ -11,7 +11,7 @@ import { listDailyActivity } from '../../data/dailyActivityRepo';
 import { listLessonProgress } from '../../data/lessonProgressRepo';
 import { listMemories } from '../../data/memoryRepo';
 import { listReviewLogSince } from '../../data/reviewLogRepo';
-import { t } from '../strings';
+import { t } from '../../i18n';
 import { Button } from '../ui/Button';
 import { Screen } from '../ui/Screen';
 import { space, useTheme, useThemedStyles, type Palette } from '../ui/theme';
