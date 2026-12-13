@@ -1,0 +1,27 @@
+{
+  "id": "tr-ko",
+  "sourceLang": "tr",
+  "targetLang": "ko",
+  "title": "Korece",
+  "contentVersion": 1,
+  "sections": [
+    {
+      "id": "tr-ko.s1",
+      "order": 1,
+      "cefr": "preA1",
+      "title": "Hangul",
+      "unitFiles": [
+        "u01.json"
+      ]
+    },
+    {
+      "id": "tr-ko.s2",
+      "order": 2,
+      "cefr": "A1",
+      "title": "Temel 1",
+      "unitFiles": [
+        "u02.json"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "id": "tr-ko.u01",
+  "sectionId": "tr-ko.s1",
+  "order": 1,
+  "title": "Hangul: Ünlüler",
+  "canDo": "Korece ünlüleri tanıyıp okuyabilir, onlarla yazılmış ilk kelimeleri anlayabilirim.",
+  "guidebook": "## Hangul nedir?\n\nKorece alfabeye **Hangul** (한글) denir. Harfler hece blokları hâlinde yazılır: her blok bir hecedir.\n\n## Sessiz ㅇ\n\nBir hece ünlüyle başlıyorsa önüne **ㅇ** yazılır. Hecenin başında ses vermez: **아** = a.\n\n## Temel ünlüler\n\n- **아** = a\n- **어** = eo: ağız açık, dudaklar yuvarlak değil; a ile o arası bir ses. **오** ile karıştırma.\n- **오** = o: dudaklar yuvarlak.\n- **우** = u\n- **으** = eu: Türkçedeki **ı** sesine çok yakın.\n- **이** = i\n\nOkunuşlar Revize Romanizasyon (RR) ile yazılır: **eo** ve **eu** tek bir sestir, Türkçedeki gibi iki harf okunmaz.\n\n## Y'li ünlüler\n\nKısa çizgi ikiye çıkınca ünlünün başına y gelir: **야** (ya), **여** (yeo), **요** (yo), **유** (yu).\n\n## İlk kelimeler\n\n- **아이** = çocuk\n- **오이** = salatalık\n- **우유** = süt\n- **여우** = tilki",
+  "lessons": [
+    {
+      "id": "tr-ko.u01.l01",
+      "order": 1,
+      "kind": "learn",
+      "newItemIds": ["item.v_a","item.v_eo","item.v_o","item.v_u","item.v_eu","item.v_i"],
+      "exercises": [
+        {"id":"tr-ko.u01.l01.e01","type":"selectMeaning","itemIds":["item.v_a"],"targetItemIds":["item.v_a"],"direction":"toSource","prompt":"아","choices":["a","o","i"],"answerIndex":0},
+        {"id":"tr-ko.u01.l01.e02","type":"selectMeaning","itemIds":["item.v_o"],"targetItemIds":["item.v_o"],"direction":"toSource","prompt":"오","choices":["u","o","eo"],"answerIndex":1},
+        {"id":"tr-ko.u01.l01.e03","type":"selectMeaning","itemIds":["item.v_i"],"targetItemIds":["item.v_i"],"direction":"toSource","prompt":"이","choices":["eu","a","i"],"answerIndex":2},
+        {"id":"tr-ko.u01.l01.e04","type":"selectMeaning","itemIds":["item.v_u"],"targetItemIds":["item.v_u"],"direction":"toTarget","prompt":"u","choices":["우","오","으"],"answerIndex":0},
+        {"id":"tr-ko.u01.l01.e05","type":"matchPairs","itemIds":["item.v_a","item.v_o","item.v_u","item.v_i"],"targetItemIds":["item.v_a","item.v_o","item.v_u","item.v_i"],"pairs":[{"itemId":"item.v_a","target":"아","source":"a"},{"itemId":"item.v_o","target":"오","source":"o"},{"itemId":"item.v_u","target":"우","source":"u"},{"itemId":"item.v_i","target":"이","source":"i"}]},
+        {"id":"tr-ko.u01.l01.e06","type":"selectMeaning","itemIds":["item.v_eo"],"targetItemIds":["item.v_eo"],"direction":"toSource","prompt":"어","choices":["o","eo","u"],"answerIndex":1},
+        {"id":"tr-ko.u01.l01.e07","type":"selectMeaning","itemIds":["item.v_eu"],"targetItemIds":["item.v_eu"],"direction":"toSource","prompt":"으","choices":["eu","u","i"],"answerIndex":0},
+        {"id":"tr-ko.u01.l01.e08","type":"selectMeaning","itemIds":["item.v_eo"],"targetItemIds":["item.v_eo"],"direction":"toTarget","prompt":"eo","choices":["오","어","아"],"answerIndex":1},
+        {"id":"tr-ko.u01.l01.e09","type":"listenTap","itemIds":["item.v_a"],"targetItemIds":["item.v_a"],"answer":"아","distractors":["어","오"],"slowAudio":true},
+        {"id":"tr-ko.u01.l01.e10","type":"listenTap","itemIds":["item.v_o","item.v_u"],"targetItemIds":["item.v_o","item.v_u"],"answer":"오 우","distractors":["어","으"],"slowAudio":true},
+        {"id":"tr-ko.u01.l01.e11","type":"matchPairs","itemIds":["item.v_eo","item.v_eu","item.v_o","item.v_u"],"targetItemIds":["item.v_eo","item.v_eu","item.v_o","item.v_u"],"pairs":[{"itemId":"item.v_eo","target":"어","source":"eo"},{"itemId":"item.v_eu","target":"으","source":"eu"},{"itemId":"item.v_o","target":"오","source":"o"},{"itemId":"item.v_u","target":"우","source":"u"}]},
+        {"id":"tr-ko.u01.l01.e12","type":"selectMeaning","itemIds":["item.v_eu"],"targetItemIds":["item.v_eu"],"direction":"toTarget","prompt":"eu","choices":["우","으","이"],"answerIndex":1},
+        {"id":"tr-ko.u01.l01.e13","type":"listenTap","itemIds":["item.v_eo","item.v_i"],"targetItemIds":["item.v_eo","item.v_i"],"answer":"어 이","distractors":["오","으"],"slowAudio":true}
+      ]
+    },
+    {
+      "id": "tr-ko.u01.l02",
+      "order": 2,
+      "kind": "learn",
+      "newItemIds": ["item.v_ya","item.v_yeo","item.v_yo","item.v_yu","item.ai","item.oi","item.uyu","item.yeou"],
+      "exercises": [
+        {"id":"tr-ko.u01.l02.e01","type":"selectMeaning","itemIds":["item.v_ya"],"targetItemIds":["item.v_ya"],"direction":"toSource","prompt":"야","choices":["ya","a","yo"],"answerIndex":0},
+        {"id":"tr-ko.u01.l02.e02","type":"selectMeaning","itemIds":["item.v_yeo"],"targetItemIds":["item.v_yeo"],"direction":"toSource","prompt":"여","choices":["yo","yeo","eo"],"answerIndex":1},
+        {"id":"tr-ko.u01.l02.e03","type":"matchPairs","itemIds":["item.v_ya","item.v_yeo","item.v_yo","item.v_yu"],"targetItemIds":["item.v_ya","item.v_yeo","item.v_yo","item.v_yu"],"pairs":[{"itemId":"item.v_ya","target":"야","source":"ya"},{"itemId":"item.v_yeo","target":"여","source":"yeo"},{"itemId":"item.v_yo","target":"요","source":"yo"},{"itemId":"item.v_yu","target":"유","source":"yu"}]},
+        {"id":"tr-ko.u01.l02.e04","type":"selectMeaning","itemIds":["item.v_yu"],"targetItemIds":["item.v_yu"],"direction":"toTarget","prompt":"yu","choices":["우","유","요"],"answerIndex":1},
+        {"id":"tr-ko.u01.l02.e05","type":"selectMeaning","itemIds":["item.ai"],"targetItemIds":["item.ai"],"direction":"toSource","prompt":"아이","choices":["çocuk","süt","tilki"],"answerIndex":0},
+        {"id":"tr-ko.u01.l02.e06","type":"selectMeaning","itemIds":["item.uyu"],"targetItemIds":["item.uyu"],"direction":"toSource","prompt":"우유","choices":["salatalık","süt","çocuk"],"answerIndex":1},
+        {"id":"tr-ko.u01.l02.e07","type":"selectMeaning","itemIds":["item.yeou"],"targetItemIds":["item.yeou"],"direction":"toTarget","prompt":"tilki","choices":["여우","오이","우유"],"answerIndex":0},
+        {"id":"tr-ko.u01.l02.e08","type":"listenTap","itemIds":["item.uyu"],"targetItemIds":["item.uyu"],"answer":"우유","distractors":["오이","아이"],"slowAudio":false},
+        {"id":"tr-ko.u01.l02.e09","type":"matchPairs","itemIds":["item.ai","item.oi","item.uyu","item.yeou"],"targetItemIds":["item.ai","item.oi","item.uyu","item.yeou"],"pairs":[{"itemId":"item.ai","target":"아이","source":"çocuk"},{"itemId":"item.oi","target":"오이","source":"salatalık"},{"itemId":"item.uyu","target":"우유","source":"süt"},{"itemId":"item.yeou","target":"여우","source":"tilki"}]},
+        {"id":"tr-ko.u01.l02.e10","type":"typeAnswer","itemIds":["item.yeou"],"targetItemIds":["item.yeou"],"direction":"toSource","prompt":"여우","answers":["tilki"]},
+        {"id":"tr-ko.u01.l02.e11","type":"typeAnswer","itemIds":["item.oi"],"targetItemIds":["item.oi"],"direction":"toSource","prompt":"오이","answers":["salatalık"]},
+        {"id":"tr-ko.u01.l02.e12","type":"listenTap","itemIds":["item.yeou"],"targetItemIds":["item.yeou"],"answer":"여우","distractors":["요","아이"],"slowAudio":false},
+        {"id":"tr-ko.u01.l02.e13","type":"selectMeaning","itemIds":["item.v_yo"],"targetItemIds":["item.v_yo"],"direction":"toSource","prompt":"요","choices":["yo","yu","ya"],"answerIndex":0}
+      ]
+    },
+    {
+      "id": "tr-ko.u01.l03",
+      "order": 3,
+      "kind": "unitReview",
+      "newItemIds": [],
+      "exercises": [
+        {"id":"tr-ko.u01.l03.e01","type":"matchPairs","itemIds":["item.v_a","item.v_eo","item.v_o","item.v_u","item.v_eu"],"targetItemIds":["item.v_a","item.v_eo","item.v_o","item.v_u","item.v_eu"],"pairs":[{"itemId":"item.v_a","target":"아","source":"a"},{"itemId":"item.v_eo","target":"어","source":"eo"},{"itemId":"item.v_o","target":"오","source":"o"},{"itemId":"item.v_u","target":"우","source":"u"},{"itemId":"item.v_eu","target":"으","source":"eu"}]},
+        {"id":"tr-ko.u01.l03.e02","type":"selectMeaning","itemIds":["item.v_o"],"targetItemIds":["item.v_o"],"direction":"toTarget","prompt":"o","choices":["어","오","우"],"answerIndex":1},
+        {"id":"tr-ko.u01.l03.e03","type":"selectMeaning","itemIds":["item.v_eo"],"targetItemIds":["item.v_eo"],"direction":"toTarget","prompt":"eo","choices":["오","우","어"],"answerIndex":2},
+        {"id":"tr-ko.u01.l03.e04","type":"selectMeaning","itemIds":["item.v_eu"],"targetItemIds":["item.v_eu"],"direction":"toTarget","prompt":"eu","choices":["으","이","우"],"answerIndex":0},
+        {"id":"tr-ko.u01.l03.e05","type":"listenTap","itemIds":["item.ai","item.oi"],"targetItemIds":["item.ai","item.oi"],"answer":"아이 오이","distractors":["우유","여우"],"slowAudio":false},
+        {"id":"tr-ko.u01.l03.e06","type":"listenTap","itemIds":["item.v_eu","item.v_eo"],"targetItemIds":["item.v_eu","item.v_eo"],"answer":"으 어","distractors":["우","오"],"slowAudio":true},
+        {"id":"tr-ko.u01.l03.e07","type":"matchPairs","itemIds":["item.v_ya","item.v_yeo","item.v_yo","item.v_yu","item.v_i"],"targetItemIds":["item.v_ya","item.v_yeo","item.v_yo","item.v_yu","item.v_i"],"pairs":[{"itemId":"item.v_ya","target":"야","source":"ya"},{"itemId":"item.v_yeo","target":"여","source":"yeo"},{"itemId":"item.v_yo","target":"요","source":"yo"},{"itemId":"item.v_yu","target":"유","source":"yu"},{"itemId":"item.v_i","target":"이","source":"i"}]},
+        {"id":"tr-ko.u01.l03.e08","type":"selectMeaning","itemIds":["item.oi"],"targetItemIds":["item.oi"],"direction":"toSource","prompt":"오이","choices":["tilki","salatalık","süt"],"answerIndex":1},
+        {"id":"tr-ko.u01.l03.e09","type":"typeAnswer","itemIds":["item.ai"],"targetItemIds":["item.ai"],"direction":"toSource","prompt":"아이","answers":["çocuk"]},
+        {"id":"tr-ko.u01.l03.e10","type":"typeAnswer","itemIds":["item.uyu"],"targetItemIds":["item.uyu"],"direction":"toSource","prompt":"우유","answers":["süt"]},
+        {"id":"tr-ko.u01.l03.e11","type":"matchPairs","itemIds":["item.ai","item.oi","item.uyu","item.yeou"],"targetItemIds":["item.ai","item.oi","item.uyu","item.yeou"],"pairs":[{"itemId":"item.ai","target":"아이","source":"çocuk"},{"itemId":"item.oi","target":"오이","source":"salatalık"},{"itemId":"item.uyu","target":"우유","source":"süt"},{"itemId":"item.yeou","target":"여우","source":"tilki"}]},
+        {"id":"tr-ko.u01.l03.e12","type":"listenTap","itemIds":["item.yeou"],"targetItemIds":["item.yeou"],"answer":"여우","distractors":["요","아이"],"slowAudio":false}
+      ]
+    }
+  ]
+}

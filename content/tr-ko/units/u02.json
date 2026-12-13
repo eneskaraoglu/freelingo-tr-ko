@@ -1,0 +1,72 @@
+{
+  "id": "tr-ko.u02",
+  "sectionId": "tr-ko.s2",
+  "order": 1,
+  "title": "Merhaba!",
+  "canDo": "Selamlaşıp vedalaşabilir, teşekkür edip özür dileyebilir, kendimi kısaca tanıtabilirim.",
+  "guidebook": "## Selamlaşma\n\n- **안녕하세요** = merhaba (günün her saatinde, kibar)\n- **네** = evet, **아니요** = hayır\n- **감사합니다** = teşekkür ederim, **죄송합니다** = özür dilerim\n\n## Giden mi, kalan mı?\n\nKorecede vedalaşma, kimin gittiğine göre değişir:\n\n- **안녕히 가세요** = güle güle: giden kişiye söylenir.\n- **안녕히 계세요** = hoşça kal: sen giderken, kalan kişiye söylenir.\n\n## Konuşma seviyeleri\n\nKorecede cümlenin sonu, karşındakine ne kadar kibar konuştuğunu gösterir. Bu kursta günlük kibar dil olan **해요체** kullanılır; cümleleri **…요** ile biter.\n\n**감사합니다** ve **죄송합니다** gibi **…니다** ile bitenler daha resmîdir. Şimdilik onları kalıp olarak öğren. Yazıldığı gibi değil, **[감사함니다]** diye okunurlar.\n\n## Ben öğrenciyim\n\n- **저는 학생이에요.** = Ben öğrenciyim.\n- **저는 튀르키예 사람이에요.** = Ben Türk'üm.\n\nKorece de Türkçe gibi ek alır ve fiil cümlenin sonuna gelir. **는** konuyu işaretler: \"ben ise, bana gelince\". **이에요** \"-(y)im, -dir\" anlamındadır.\n\n- Sessiz harfle biten kelimeden sonra **이에요**: 학생**이에요**\n- Ünlüyle biten kelimeden sonra **예요**: 우유**예요** = Süttür.\n\nTürkçedeki kaynaştırma ünsüzünü hatırla: öğrenci-**y**-im. Korecede de ünlüden sonra kısa biçim gelir.",
+  "lessons": [
+    {
+      "id": "tr-ko.u02.l01",
+      "order": 1,
+      "kind": "learn",
+      "newItemIds": ["item.annyeonghaseyo","item.ne","item.aniyo","item.gamsahamnida","item.joesonghamnida","item.annyeonghi_gaseyo","item.annyeonghi_gyeseyo"],
+      "exercises": [
+        {"id":"tr-ko.u02.l01.e01","type":"selectMeaning","itemIds":["item.annyeonghaseyo"],"targetItemIds":["item.annyeonghaseyo"],"direction":"toSource","prompt":"안녕하세요","choices":["merhaba","evet","hayır"],"answerIndex":0},
+        {"id":"tr-ko.u02.l01.e02","type":"selectMeaning","itemIds":["item.ne"],"targetItemIds":["item.ne"],"direction":"toSource","prompt":"네","choices":["hayır","evet","merhaba"],"answerIndex":1},
+        {"id":"tr-ko.u02.l01.e03","type":"selectMeaning","itemIds":["item.aniyo"],"targetItemIds":["item.aniyo"],"direction":"toTarget","prompt":"hayır","choices":["네","아니요","감사합니다"],"answerIndex":1},
+        {"id":"tr-ko.u02.l01.e04","type":"matchPairs","itemIds":["item.annyeonghaseyo","item.ne","item.aniyo","item.gamsahamnida"],"targetItemIds":["item.annyeonghaseyo","item.ne","item.aniyo","item.gamsahamnida"],"pairs":[{"itemId":"item.annyeonghaseyo","target":"안녕하세요","source":"merhaba"},{"itemId":"item.ne","target":"네","source":"evet"},{"itemId":"item.aniyo","target":"아니요","source":"hayır"},{"itemId":"item.gamsahamnida","target":"감사합니다","source":"teşekkür ederim"}]},
+        {"id":"tr-ko.u02.l01.e05","type":"selectMeaning","itemIds":["item.gamsahamnida"],"targetItemIds":["item.gamsahamnida"],"direction":"toSource","prompt":"감사합니다","choices":["özür dilerim","teşekkür ederim","güle güle"],"answerIndex":1},
+        {"id":"tr-ko.u02.l01.e06","type":"selectMeaning","itemIds":["item.joesonghamnida"],"targetItemIds":["item.joesonghamnida"],"direction":"toSource","prompt":"죄송합니다","choices":["özür dilerim","merhaba","evet"],"answerIndex":0},
+        {"id":"tr-ko.u02.l01.e07","type":"listenTap","itemIds":["item.ne","item.gamsahamnida"],"targetItemIds":["item.ne","item.gamsahamnida"],"answer":"네 감사합니다","distractors":["아니요","안녕하세요"],"slowAudio":false},
+        {"id":"tr-ko.u02.l01.e08","type":"selectMeaning","itemIds":["item.annyeonghi_gaseyo"],"targetItemIds":["item.annyeonghi_gaseyo"],"direction":"toSource","prompt":"안녕히 가세요","choices":["hoşça kal","güle güle","teşekkür ederim"],"answerIndex":1},
+        {"id":"tr-ko.u02.l01.e09","type":"selectMeaning","itemIds":["item.annyeonghi_gyeseyo"],"targetItemIds":["item.annyeonghi_gyeseyo"],"direction":"toSource","prompt":"안녕히 계세요","choices":["güle güle","merhaba","hoşça kal"],"answerIndex":2},
+        {"id":"tr-ko.u02.l01.e10","type":"wordBank","itemIds":["item.ne","item.gamsahamnida"],"targetItemIds":["item.ne","item.gamsahamnida"],"direction":"toTarget","prompt":"Evet, teşekkür ederim.","answer":"네, 감사합니다.","distractors":["아니요","죄송합니다"]},
+        {"id":"tr-ko.u02.l01.e11","type":"typeAnswer","itemIds":["item.joesonghamnida"],"targetItemIds":["item.joesonghamnida"],"direction":"toSource","prompt":"죄송합니다","answers":["özür dilerim"]},
+        {"id":"tr-ko.u02.l01.e12","type":"matchPairs","itemIds":["item.joesonghamnida","item.annyeonghi_gaseyo","item.annyeonghi_gyeseyo","item.annyeonghaseyo"],"targetItemIds":["item.joesonghamnida","item.annyeonghi_gaseyo","item.annyeonghi_gyeseyo","item.annyeonghaseyo"],"pairs":[{"itemId":"item.joesonghamnida","target":"죄송합니다","source":"özür dilerim"},{"itemId":"item.annyeonghi_gaseyo","target":"안녕히 가세요","source":"güle güle"},{"itemId":"item.annyeonghi_gyeseyo","target":"안녕히 계세요","source":"hoşça kal"},{"itemId":"item.annyeonghaseyo","target":"안녕하세요","source":"merhaba"}]},
+        {"id":"tr-ko.u02.l01.e13","type":"listenTap","itemIds":["item.aniyo","item.joesonghamnida"],"targetItemIds":["item.aniyo","item.joesonghamnida"],"answer":"아니요 죄송합니다","distractors":["네","감사합니다"],"slowAudio":false}
+      ]
+    },
+    {
+      "id": "tr-ko.u02.l02",
+      "order": 2,
+      "kind": "learn",
+      "newItemIds": ["item.jeo","item.ireum","item.haksaeng","item.seonsaengnim","item.hanguk","item.saram","item.turkiye","item.bangawoyo"],
+      "exercises": [
+        {"id":"tr-ko.u02.l02.e01","type":"selectMeaning","itemIds":["item.jeo"],"targetItemIds":["item.jeo"],"direction":"toSource","prompt":"저","choices":["ben","öğrenci","isim"],"answerIndex":0},
+        {"id":"tr-ko.u02.l02.e02","type":"selectMeaning","itemIds":["item.haksaeng"],"targetItemIds":["item.haksaeng"],"direction":"toSource","prompt":"학생","choices":["öğretmen","öğrenci","insan"],"answerIndex":1},
+        {"id":"tr-ko.u02.l02.e03","type":"selectMeaning","itemIds":["item.seonsaengnim"],"targetItemIds":["item.seonsaengnim"],"direction":"toTarget","prompt":"öğretmen","choices":["학생","선생님","사람"],"answerIndex":1},
+        {"id":"tr-ko.u02.l02.e04","type":"matchPairs","itemIds":["item.jeo","item.ireum","item.haksaeng","item.seonsaengnim"],"targetItemIds":["item.jeo","item.ireum","item.haksaeng","item.seonsaengnim"],"pairs":[{"itemId":"item.jeo","target":"저","source":"ben"},{"itemId":"item.ireum","target":"이름","source":"isim"},{"itemId":"item.haksaeng","target":"학생","source":"öğrenci"},{"itemId":"item.seonsaengnim","target":"선생님","source":"öğretmen"}]},
+        {"id":"tr-ko.u02.l02.e05","type":"selectMeaning","itemIds":["item.hanguk"],"targetItemIds":["item.hanguk"],"direction":"toSource","prompt":"한국","choices":["Türkiye","Kore","insan"],"answerIndex":1},
+        {"id":"tr-ko.u02.l02.e06","type":"selectMeaning","itemIds":["item.saram"],"targetItemIds":["item.saram"],"direction":"toSource","prompt":"사람","choices":["kişi","isim","ben"],"answerIndex":0},
+        {"id":"tr-ko.u02.l02.e07","type":"matchPairs","itemIds":["item.hanguk","item.saram","item.turkiye","item.bangawoyo"],"targetItemIds":["item.hanguk","item.saram","item.turkiye","item.bangawoyo"],"pairs":[{"itemId":"item.hanguk","target":"한국","source":"Kore"},{"itemId":"item.saram","target":"사람","source":"insan"},{"itemId":"item.turkiye","target":"튀르키예","source":"Türkiye"},{"itemId":"item.bangawoyo","target":"반가워요","source":"memnun oldum"}]},
+        {"id":"tr-ko.u02.l02.e08","type":"wordBank","itemIds":["item.jeo","item.haksaeng"],"targetItemIds":["item.haksaeng"],"direction":"toTarget","prompt":"Ben öğrenciyim.","answer":"저는 학생이에요.","distractors":["선생님이에요","한국"]},
+        {"id":"tr-ko.u02.l02.e09","type":"wordBank","itemIds":["item.jeo","item.turkiye","item.saram"],"targetItemIds":["item.turkiye","item.saram"],"direction":"toSource","prompt":"저는 튀르키예 사람이에요.","answer":"Ben Türkiyeliyim.","distractors":["Koreliyim","öğrenciyim"]},
+        {"id":"tr-ko.u02.l02.e10","type":"listenTap","itemIds":["item.jeo","item.seonsaengnim"],"targetItemIds":["item.seonsaengnim"],"answer":"저는 선생님이에요","distractors":["학생이에요","한국"],"slowAudio":false},
+        {"id":"tr-ko.u02.l02.e11","type":"selectMeaning","itemIds":["item.bangawoyo"],"targetItemIds":["item.bangawoyo"],"direction":"toSource","prompt":"반가워요","choices":["memnun oldum","teşekkür ederim","özür dilerim"],"answerIndex":0},
+        {"id":"tr-ko.u02.l02.e12","type":"typeAnswer","itemIds":["item.ireum"],"targetItemIds":["item.ireum"],"direction":"toSource","prompt":"이름","answers":["isim","ad"]},
+        {"id":"tr-ko.u02.l02.e13","type":"wordBank","itemIds":["item.jeo","item.hanguk","item.saram"],"targetItemIds":["item.hanguk","item.saram"],"direction":"toTarget","prompt":"Ben Koreliyim.","answer":"저는 한국 사람이에요.","distractors":["튀르키예","학생이에요"]}
+      ]
+    },
+    {
+      "id": "tr-ko.u02.l03",
+      "order": 3,
+      "kind": "unitReview",
+      "newItemIds": [],
+      "exercises": [
+        {"id":"tr-ko.u02.l03.e01","type":"matchPairs","itemIds":["item.annyeonghaseyo","item.gamsahamnida","item.joesonghamnida","item.ne","item.aniyo"],"targetItemIds":["item.annyeonghaseyo","item.gamsahamnida","item.joesonghamnida","item.ne","item.aniyo"],"pairs":[{"itemId":"item.annyeonghaseyo","target":"안녕하세요","source":"merhaba"},{"itemId":"item.gamsahamnida","target":"감사합니다","source":"teşekkür ederim"},{"itemId":"item.joesonghamnida","target":"죄송합니다","source":"özür dilerim"},{"itemId":"item.ne","target":"네","source":"evet"},{"itemId":"item.aniyo","target":"아니요","source":"hayır"}]},
+        {"id":"tr-ko.u02.l03.e02","type":"selectMeaning","itemIds":["item.annyeonghi_gaseyo"],"targetItemIds":["item.annyeonghi_gaseyo"],"direction":"toTarget","prompt":"güle güle","choices":["안녕히 계세요","안녕히 가세요","안녕하세요"],"answerIndex":1},
+        {"id":"tr-ko.u02.l03.e03","type":"selectMeaning","itemIds":["item.annyeonghi_gyeseyo"],"targetItemIds":["item.annyeonghi_gyeseyo"],"direction":"toTarget","prompt":"hoşça kal","choices":["안녕히 가세요","안녕히 계세요","반가워요"],"answerIndex":1},
+        {"id":"tr-ko.u02.l03.e04","type":"listenTap","itemIds":["item.annyeonghaseyo","item.bangawoyo"],"targetItemIds":["item.annyeonghaseyo","item.bangawoyo"],"answer":"안녕하세요 반가워요","distractors":["감사합니다","네"],"slowAudio":false},
+        {"id":"tr-ko.u02.l03.e05","type":"wordBank","itemIds":["item.annyeonghaseyo","item.jeo","item.seonsaengnim"],"targetItemIds":["item.seonsaengnim"],"direction":"toTarget","prompt":"Merhaba, ben öğretmenim.","answer":"안녕하세요, 저는 선생님이에요.","distractors":["학생이에요","아니요"]},
+        {"id":"tr-ko.u02.l03.e06","type":"wordBank","itemIds":["item.ne","item.gamsahamnida"],"targetItemIds":["item.ne","item.gamsahamnida"],"direction":"toSource","prompt":"네, 감사합니다.","answer":"Evet, teşekkür ederim.","distractors":["hayır","merhaba"]},
+        {"id":"tr-ko.u02.l03.e07","type":"matchPairs","itemIds":["item.jeo","item.haksaeng","item.seonsaengnim","item.saram","item.ireum"],"targetItemIds":["item.jeo","item.haksaeng","item.seonsaengnim","item.saram","item.ireum"],"pairs":[{"itemId":"item.jeo","target":"저","source":"ben"},{"itemId":"item.haksaeng","target":"학생","source":"öğrenci"},{"itemId":"item.seonsaengnim","target":"선생님","source":"öğretmen"},{"itemId":"item.saram","target":"사람","source":"insan"},{"itemId":"item.ireum","target":"이름","source":"isim"}]},
+        {"id":"tr-ko.u02.l03.e08","type":"typeAnswer","itemIds":["item.haksaeng"],"targetItemIds":["item.haksaeng"],"direction":"toSource","prompt":"학생","answers":["öğrenci"]},
+        {"id":"tr-ko.u02.l03.e09","type":"typeAnswer","itemIds":["item.gamsahamnida"],"targetItemIds":["item.gamsahamnida"],"direction":"toSource","prompt":"감사합니다","answers":["teşekkür ederim","teşekkürler"]},
+        {"id":"tr-ko.u02.l03.e10","type":"selectMeaning","itemIds":["item.turkiye"],"targetItemIds":["item.turkiye"],"direction":"toSource","prompt":"튀르키예","choices":["Kore","Türkiye","insan"],"answerIndex":1},
+        {"id":"tr-ko.u02.l03.e11","type":"listenTap","itemIds":["item.jeo","item.haksaeng"],"targetItemIds":["item.haksaeng"],"answer":"저는 학생이에요","distractors":["선생님이에요","사람"],"slowAudio":false},
+        {"id":"tr-ko.u02.l03.e12","type":"selectMeaning","itemIds":["item.aniyo"],"targetItemIds":["item.aniyo"],"direction":"toSource","prompt":"아니요","choices":["evet","hayır","merhaba"],"answerIndex":1}
+      ]
+    }
+  ]
+}

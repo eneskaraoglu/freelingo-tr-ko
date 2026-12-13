@@ -1,0 +1,33 @@
+{
+  "items": [
+    {"id":"item.v_a","text":"아","translations":["a"],"pos":"letter","cefr":"preA1","note":"ㅏ ünlüsü: Türkçedeki a gibi. Baştaki ㅇ burada ses vermez."},
+    {"id":"item.v_eo","text":"어","translations":["eo"],"pos":"letter","cefr":"preA1","note":"ㅓ ünlüsü: ağız açık, dudaklar yuvarlak değil; a ile o arası. 오 ile karıştırma."},
+    {"id":"item.v_o","text":"오","translations":["o"],"pos":"letter","cefr":"preA1","note":"ㅗ ünlüsü: dudaklar yuvarlak, Türkçedeki o gibi."},
+    {"id":"item.v_u","text":"우","translations":["u"],"pos":"letter","cefr":"preA1","note":"ㅜ ünlüsü: Türkçedeki u gibi."},
+    {"id":"item.v_eu","text":"으","translations":["eu"],"pos":"letter","cefr":"preA1","note":"ㅡ ünlüsü: Türkçedeki ı sesine çok yakın."},
+    {"id":"item.v_i","text":"이","translations":["i"],"pos":"letter","cefr":"preA1","note":"ㅣ ünlüsü: Türkçedeki i gibi."},
+    {"id":"item.v_ya","text":"야","translations":["ya"],"pos":"letter","cefr":"preA1","note":"ㅑ: ㅏ'ya bir çizgi daha eklenince başa y gelir."},
+    {"id":"item.v_yeo","text":"여","translations":["yeo"],"pos":"letter","cefr":"preA1","note":"ㅕ: y + ㅓ."},
+    {"id":"item.v_yo","text":"요","translations":["yo"],"pos":"letter","cefr":"preA1","note":"ㅛ: y + ㅗ."},
+    {"id":"item.v_yu","text":"유","translations":["yu"],"pos":"letter","cefr":"preA1","note":"ㅠ: y + ㅜ."},
+    {"id":"item.ai","text":"아이","translations":["çocuk"],"pos":"noun","cefr":"preA1"},
+    {"id":"item.oi","text":"오이","translations":["salatalık"],"pos":"noun","cefr":"preA1"},
+    {"id":"item.uyu","text":"우유","translations":["süt"],"pos":"noun","cefr":"preA1"},
+    {"id":"item.yeou","text":"여우","translations":["tilki"],"pos":"noun","cefr":"preA1"},
+    {"id":"item.annyeonghaseyo","text":"안녕하세요","translations":["merhaba","iyi günler"],"pos":"phrase","cefr":"A1","note":"Günün her saatinde kullanılan kibar selam."},
+    {"id":"item.ne","text":"네","translations":["evet"],"pos":"interjection","cefr":"A1"},
+    {"id":"item.aniyo","text":"아니요","translations":["hayır"],"pos":"interjection","cefr":"A1"},
+    {"id":"item.gamsahamnida","text":"감사합니다","translations":["teşekkür ederim","teşekkürler"],"pos":"phrase","cefr":"A1","note":"Resmî kalıp (…니다). [감사함니다] diye okunur."},
+    {"id":"item.joesonghamnida","text":"죄송합니다","translations":["özür dilerim"],"pos":"phrase","cefr":"A1","note":"Resmî kalıp (…니다). [죄송함니다] diye okunur."},
+    {"id":"item.annyeonghi_gaseyo","text":"안녕히 가세요","translations":["güle güle"],"pos":"phrase","cefr":"A1","note":"Giden kişiye söylenir."},
+    {"id":"item.annyeonghi_gyeseyo","text":"안녕히 계세요","translations":["hoşça kal"],"pos":"phrase","cefr":"A1","note":"Sen giderken, kalan kişiye söylenir."},
+    {"id":"item.jeo","text":"저","translations":["ben"],"pos":"pronoun","cefr":"A1","note":"Kibar \"ben\". 저는 = ben (ise), bana gelince."},
+    {"id":"item.ireum","text":"이름","translations":["isim","ad"],"pos":"noun","cefr":"A1"},
+    {"id":"item.haksaeng","text":"학생","translations":["öğrenci"],"pos":"noun","cefr":"A1","note":"[학쌩] diye okunur."},
+    {"id":"item.seonsaengnim","text":"선생님","translations":["öğretmen"],"pos":"noun","cefr":"A1","note":"님 saygı ekidir; öğretmene hep 선생님 denir."},
+    {"id":"item.hanguk","text":"한국","translations":["Kore"],"pos":"noun","cefr":"A1"},
+    {"id":"item.saram","text":"사람","translations":["insan","kişi"],"pos":"noun","cefr":"A1","note":"한국 사람 = Koreli, 튀르키예 사람 = Türk (Türkiyeli)."},
+    {"id":"item.turkiye","text":"튀르키예","translations":["Türkiye"],"pos":"noun","cefr":"A1"},
+    {"id":"item.bangawoyo","text":"반가워요","translations":["memnun oldum"],"pos":"phrase","cefr":"A1","note":"Tanışınca söylenir."}
+  ]
+}
