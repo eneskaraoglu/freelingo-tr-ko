@@ -1,0 +1,65 @@
+# Dependencies
+node_modules/
+
+# Expo / React Native
+.expo/
+.expo-shared/
+dist/
+web-build/
+ios/
+android/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Env and secrets (use the .example templates)
+.env
+.env.*
+!.env.example
+
+# Release signing: keep the upload key OUTSIDE the repo (docs/BUILD.md)
+keystore.properties
+*.keystore
+
+# Firebase / Google configs (preventive: this app uses neither)
+google-services.json
+GoogleService-Info.plist
+
+# Native local config
+local.properties
+
+# Test and coverage
+coverage/
+.maestro/screenshots/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+
+# Claude Code local (personal) settings
+.claude/settings.local.json
+
+# Expo / Metro (from create-expo-app)
+expo-env.d.ts
+.metro-health-check*
+.kotlin/
+*.orig.*
+*.pem
+*.tsbuildinfo
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# Generated planning files
+.generated/
+
+# Raw store screenshots (the chosen ones are in store/screenshots/phone/)
+store/screenshots/raw/
+store/graphics/.render/
+
+# Release bundles for Google Play (docs/BUILD.md)
+release/

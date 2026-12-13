@@ -1,0 +1,14 @@
+The course content in this folder (course, units, items, reference sheets,
+guidebooks and example sentences) is licensed under the Creative Commons
+Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0).
+
+Full legal text: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+Attribution: "Freelingo course content (https://github.com/eneskaraoglu/freelingo-tr-ko)".
+
+Parts that come from third-party datasets keep their own license and
+attribution; they are listed in docs/CONTENT_SOURCES.md and marked with a
+`source` field in the JSON files.
+
+The CC BY-SA license does not cover the Freelingo name, logo or store
+graphics (see TRADEMARKS.md).

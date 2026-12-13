@@ -1,0 +1,14 @@
+{
+  "sourceLang": "tr",
+  "targetLang": "ko",
+  "pairId": "tr-ko",
+  "packageName": "com.freelingo.tr.ko",
+  "ttsLocale": "ko-KR",
+  "appName": "Freelingo",
+  "storeTitle": "Freelingo: Korece Öğren",
+  "slug": "freelingo-tr-ko",
+  "dbName": "freelingo-tr-ko.db",
+  "brandColor": "#3949AB",
+  "privacyPolicyUrl": "https://eneskaraoglu.github.io/freelingo-tr-ko/privacy/",
+  "signingPropertyPrefix": "FREELINGO_TR_KO_UPLOAD"
+}

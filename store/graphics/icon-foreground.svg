@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Android adaptive icon foreground and splash image: the mark on a
+       transparent background, scaled to stay inside the 66 % safe zone
+       that launcher masks never cut. Same shapes as icon.svg. -->
+  <g transform="translate(512 512) scale(0.68) translate(-512 -499)">
+    <path fill="#FFFFFF" d="M300 250 H724 A110 110 0 0 1 834 360 V600 A110 110 0 0 1 724 710 H470 L330 830 L360 710 H300 A110 110 0 0 1 190 600 V360 A110 110 0 0 1 300 250 Z"/>
+    <path fill="#1A6FD8" d="M418 352 H624 V422 H500 V462 H604 V530 H500 V620 H418 Z"/>
+    <path fill="#FFB020" d="M752 168 L772 222 L826 242 L772 262 L752 316 L732 262 L678 242 L732 222 Z"/>
+  </g>
+</svg>

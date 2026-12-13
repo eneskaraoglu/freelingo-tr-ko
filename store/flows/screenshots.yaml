@@ -1,0 +1,82 @@
+# Store screenshots (docs/RELEASE.md). Run on an emulator set to 1080x2160
+# with a fresh profile, Expo Go's tools button off and status bar demo mode:
+#   maestro --device emulator-5554 test store/flows/screenshots.yaml
+# from the project folder; images land in store/screenshots/raw/.
+appId: host.exp.exponent
+---
+- extendedWaitUntil:
+    visible: Başla
+    timeout: 60000
+- takeScreenshot: store/screenshots/raw/01-welcome
+- tapOn: Başla
+- tapOn: .*Yeni başlıyorum.*
+- tapOn: Devam
+
+- tapOn: Ders 1, şimdi
+- tapOn: merhaba
+- takeScreenshot: store/screenshots/raw/02-choose
+- tapOn: Kontrol et
+- takeScreenshot: store/screenshots/raw/03-feedback
+- tapOn: Devam
+- tapOn: evet
+- tapOn: Kontrol et
+- tapOn: Devam
+- tapOn: "no"
+- tapOn: Kontrol et
+- tapOn: Devam
+- tapOn: hello
+- tapOn: merhaba
+- tapOn: "yes"
+- tapOn: evet
+- takeScreenshot: store/screenshots/raw/04-match
+- tapOn: "no"
+- tapOn: hayır
+- tapOn: please
+- tapOn: lütfen
+- tapOn: Kontrol et
+- tapOn: Devam
+- tapOn: teşekkürler
+- tapOn: Kontrol et
+- tapOn: Devam
+- tapOn: goodbye
+- tapOn: Kontrol et
+- tapOn: Devam
+- tapOn: Yes, ekle
+- tapOn: please, ekle
+- takeScreenshot: store/screenshots/raw/05-wordbank
+- tapOn: Kontrol et
+- tapOn: Devam
+- tapOn: No, ekle
+- tapOn: thank, ekle
+- tapOn: you, ekle
+- takeScreenshot: store/screenshots/raw/06-listen
+- tapOn: Kontrol et
+- tapOn: Devam
+- tapOn: Doğrusunu dinle
+- takeScreenshot: store/screenshots/raw/07-speak
+- tapOn: Doğru söyledim
+- tapOn: Devam
+- tapOn: Cevabını yaz
+- inputText: Hello
+- tapOn: Kontrol et
+- tapOn: Devam
+- tapOn: Cevabını yaz
+- inputText: hosca kal
+- tapOn: Kontrol et
+- tapOn: Devam
+
+- extendedWaitUntil:
+    visible: Ders tamamlandı!
+    timeout: 15000
+- takeScreenshot: store/screenshots/raw/08-results
+- tapOn: Derslere dön
+- tapOn: Şimdi değil
+- extendedWaitUntil:
+    visible: Ders 2, şimdi
+    timeout: 10000
+- takeScreenshot: store/screenshots/raw/09-path
+- tapOn: Rehber
+- extendedWaitUntil:
+    visible: Selamlaşma
+    timeout: 10000
+- takeScreenshot: store/screenshots/raw/10-guidebook

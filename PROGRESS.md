@@ -1,0 +1,90 @@
+# Progress
+
+Current phase: **Phase 2 – Pair identity**
+
+Rule: one task per session. Tick the box, add a log line, commit.
+
+The `tr -> en` reference app is `D:\CODE-BASE\MOBIL\codeek-lang` (read only). Its
+`docs/SPEC.md`, `BUILD.md`, `RELEASE.md`, `CONTENT_SOURCES.md`, `content-review-checklist.md`
+and `spikes/` were copied as a starting point and still describe `tr -> en`; they are
+adapted to `tr -> ko` in the tasks below. Conventions follow the sibling `tr -> de` repo
+(`langpair.json`, `src/lang`, `src/i18n`, `.githooks`), so the pair abstraction can be shared.
+
+## Provisional owner decisions (2026-12-13, confirm or change)
+
+The owner approved the plan with "devam" without answering the open questions; the
+recommended defaults below are used until the owner says otherwise.
+
+| # | Question | Provisional answer |
+|---|---|---|
+| 1 | Code base | Bootstrapped from `codeek-lang`; same conventions as `tr -> de`. Phase 3 should reuse the `tr -> de` abstraction if it lands first |
+| 2 | Name / color | Launcher "Freelingo", store title "Freelingo: Korece Öğren", brand color `#3949AB` |
+| 3 | Ads / IAP / Firebase | None (as the reference and `tr -> de`) |
+| 4 | License | Code Apache-2.0, content CC BY-SA 4.0, brand in TRADEMARKS.md |
+| 5 | Native Korean reviewer | **OPEN** – needed before any unit ships |
+| 6 | Recorded audio for Hangul sounds that TTS gets wrong | **OPEN** – decide after the TTS audit (Phase 5) |
+| 7 | Readings | Revised Romanization + Hangul pronunciation spelling (`pron`); "Auto" fades by section policy and FSRS stability |
+| 8 | Korean keyboard typing | Off by default, switch in Settings |
+| 9 | A1 scope of 합니다체, -고 싶어요, 못, -세요 | **OPEN** – 합니다체 as set phrases only until decided |
+| 10 | iOS | `bundleIdentifier` set; only Android builds |
+| 11 | Privacy URL / contact email | `eneskaraoglu.github.io/freelingo-tr-ko/privacy/`; contact email in `store/listing.md` **OPEN** (public repo) |
+| 12 | Korean references | 국립국어원 rules (표준 발음법, 로마자 표기법, 한글 맞춤법) as references; dataset reuse (e.g. krdict) **OPEN**, license UNVERIFIED |
+| 13 | GitHub repo | Exists (`origin`); push only with owner approval |
+
+## Phase 1 – Bootstrap
+- [x] Copy the tracked files of the `tr -> en` code base (no history, no build output), drop its course content, phase docs, phone checks, store screenshots and English-only scripts; add LICENSE, TRADEMARKS.md, langpair.json, `.example` templates, `.githooks/`, CLAUDE.md, README.md
+
+Known state after Phase 1: `content/en-tr/` is gone, so `src/data/bundledContent.ts`,
+`validate:content` and the tests that load the bundled course fail until Phase 3.
+
+## Phase 2 – Pair identity
+- [ ] `app.json` → `app.config.ts` reading `langpair.json` (name, slug, `com.freelingo.tr.ko`, iOS bundle ID, brand color), version 1.0.0, versionCode 1; `package.json` name/version; `eas.json` `appVersionSource: local`
+- [ ] `plugins/withReleaseSigning.js` reads `keystore.properties` or `<signingPropertyPrefix>_*`; DB name and privacy URL from `langpair.json`; `release-tests/phone-smoke.yaml` appId
+- [ ] Rewrite `docs/BUILD.md` and `docs/RELEASE.md` for this app (placeholder key path, no `tr -> en` release history)
+
+## Phase 3 – Language-pair abstraction (shared with `tr -> de`)
+- [ ] `src/config/langPair.ts` (zod-validated `langpair.json`)
+- [ ] UI strings to `src/i18n/tr.ts` with a target-language name table (no "İngilizce" literals)
+- [ ] Language profiles `src/lang/{tr,en}`; grading takes `source`/`target` instead of `'en'`/`'tr'`
+- [ ] Neutral content fields: `direction: toSource|toTarget`, matchPairs/sheet `{ target, source }`; item `lex` validated per target profile
+- [ ] `npm run content:index` generates the static content imports from `course.json`; validation fails when it is stale
+- [ ] Move tests to a neutral fixture course; `tests/no-hardcoded-lang.test.ts`
+- [ ] Adapt `docs/SPEC.md` to `tr -> ko` and add `docs/LANG_PAIR.md`
+
+## Phase 4 – Non-Latin script layer and Korean answer checking
+- [ ] Reading fields `rom`, `pron`, `ruby`, `tts`, `audio` on items and target texts; section `romanization` policy and `topik` level
+- [ ] Romanization setting (Auto / Always / Off) with fading by section policy and FSRS stability ≥ 7 days; tap to show
+- [ ] Attached tiles (`"+는"`) for wordBank/listenTap; spaceless joining for future ja/zh
+- [ ] New exercise types `intro`, `listenChoose`, `scriptBuild` (jamo → syllable via `0xAC00 + (L×21+V)×28+T`)
+- [ ] `src/lang/ko`: NFKC + zero-width cleanup, jamo-level (NFD) typo distance with ≥ 4 jamo, strict particles, `correctWithSpacing` for 띄어쓰기, stem hints with 1-syllable minimum
+- [ ] "Korean keyboard" setting; typing-to-target exercises become tiles when it is off
+- [ ] `scripts/romanize.ts` (RR with liaison, nasalization, aspiration, ㅎ weakening) and validator rules: script check, `rom` presence/charset, particle allomorphs by batchim, regular conjugation of `lex`, digits in TTS text
+
+## Phase 5 – Korean TTS
+- [ ] `speakTarget()` with `ttsLocale`; voice status `ok | networkOnly | missing | unknown`, retry and re-check on foreground
+- [ ] "Korean voice missing" card with Android TTS settings intents (`expo-intent-launcher`); listening skipped and audio buttons disabled while no voice
+- [ ] Dev-only TTS audit screen for all Hangul-module sounds; results on Google TTS, Samsung TTS and iOS in `docs/spikes/tts-ko.md`
+
+## Phase 6 – Git protections
+- [ ] `package.json` `prepare` → `git config core.hooksPath .githooks`; tests for `.githooks/rules.js`
+- [ ] CI: `validate:content`, commit-message lint, gitleaks
+- [ ] `.claude/settings.json`: empty attribution, ask before `git push`, deny reading keystore/env files
+
+## Phase 7 – Curriculum and Hangul module
+Owner answers needed first: native reviewer (5), A1 scope (9), references (12).
+- [ ] `docs/curriculum-tr-ko.md`: TOPIK mapping, Hangul module (H1–H9), A1 sections and ~16 units, can-do goals, word lists, Turkish speakers' typical difficulties and the similarities used (SOV, suffixes, bu/şu/o, var/yok, vowel-harmony-like -아요/-어요, ㅡ ≈ ı)
+- [ ] Rewrite `docs/content-review-checklist.md` and `docs/CONTENT_SOURCES.md` for Korean
+- [ ] Hangul module units, one per session, each passing `validate:content`; onboarding "Hangul okuyabiliyorum" jump
+
+## Phase 8 – Korean A1 course
+- [ ] A1 units, one per session (`content: …`), each passing `validate:content` and sent for review
+- [ ] Reference sheets (particles and their Turkish mapping, number systems and counters, -아요/-어요 table, question words, location nouns)
+
+## Phase 9 – Brand, store and first release
+- [ ] Icons, splash, feature graphic and listing for "Freelingo: Korece Öğren"; new phone screenshots
+- [ ] New upload key outside the repo; privacy policy page
+- [ ] First signed AAB 1.0.0 (versionCode 1), phone smoke test; Play Console upload is the owner's step
+
+## Log
+
+- 2026-12-13 – Bootstrap – Plan approved by the owner ("devam"); open questions answered provisionally (table above). Tracked files of the `tr -> en` code base exported with `git archive` (no `.git`, `android/`, `node_modules`, `release/`, `.generated/`); left out `content/en-tr/`, phase docs, phone checks, store screenshots and the CEFR-J wordlist and lesson-draft scripts; added LICENSE, `content/LICENSE`, TRADEMARKS.md, `langpair.json`, `.example` templates, `.githooks/` (not enabled yet), CLAUDE.md, README.md and this file. Tests that need the bundled course fail until Phase 3.

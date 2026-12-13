@@ -1,0 +1,98 @@
+# End-to-end: a new learner finishes onboarding and lesson 1 (SPEC §8.1–8.6).
+# Runs the app inside Expo Go against a running Metro server. Start it with
+# `npm run e2e`, which wipes Expo Go's data on the emulator first (e2e/README.md).
+appId: host.exp.exponent
+env:
+  APP_URL: exp://10.0.2.2:8081
+---
+- launchApp
+- openLink: ${APP_URL}
+# On a fresh install Expo Go opens its developer menu (or a one-time tip about
+# it) over the app; close it.
+- extendedWaitUntil:
+    visible: Continue|Go home
+    timeout: 120000
+- runFlow:
+    when:
+      visible: Continue
+    commands:
+      - tapOn: Continue
+- runFlow:
+    when:
+      visible: Go home
+    commands:
+      - pressKey: back
+- extendedWaitUntil:
+    visible: Ücretsiz İngilizce öğren
+    timeout: 10000
+
+# Onboarding
+- tapOn: Başla
+- tapOn: .*Yeni başlıyorum.*
+- assertVisible: Günlük hedefin ne olsun\?
+- tapOn: Devam
+
+# Lesson 1, every answer right
+- tapOn: Ders 1, şimdi
+- tapOn: merhaba
+- tapOn: Kontrol et
+- tapOn: Devam
+- tapOn: evet
+- tapOn: Kontrol et
+- tapOn: Devam
+- tapOn: "no"
+- tapOn: Kontrol et
+- tapOn: Devam
+# matchPairs: tap both sides of each pair
+- tapOn: hello
+- tapOn: merhaba
+- tapOn: "yes"
+- tapOn: evet
+- tapOn: "no"
+- tapOn: hayır
+- tapOn: please
+- tapOn: lütfen
+- tapOn: Kontrol et
+- tapOn: Devam
+- tapOn: teşekkürler
+- tapOn: Kontrol et
+- tapOn: Devam
+- tapOn: goodbye
+- tapOn: Kontrol et
+- tapOn: Devam
+# wordBank "Evet, lütfen."
+- tapOn: Yes, ekle
+- tapOn: please, ekle
+- tapOn: Kontrol et
+- tapOn: Devam
+# listenTap "No, thank you."
+- tapOn: No, ekle
+- tapOn: thank, ekle
+- tapOn: you, ekle
+- tapOn: Kontrol et
+- tapOn: Devam
+# speak "No, thank you." (self-check, no Check button)
+- tapOn: Doğrusunu dinle
+- tapOn: Doğru söyledim
+- tapOn: Devam
+# typeAnswer
+- tapOn: Cevabını yaz
+- inputText: Hello
+- tapOn: Kontrol et
+- tapOn: Devam
+# Plain letters for "hoşça kal" are accepted (Turkish-letter fallback, §6.3).
+- tapOn: Cevabını yaz
+- inputText: hosca kal
+- tapOn: Kontrol et
+- tapOn: Devam
+
+# Results, then the one-time reminder question, then back on the path
+- extendedWaitUntil:
+    visible: Ders tamamlandı!
+    timeout: 15000
+- assertVisible: \+15 XP
+- assertVisible: Sonraki ders
+- tapOn: Derslere dön
+- assertVisible: Her gün hatırlatma ister misin\?
+- tapOn: Şimdi değil
+- assertVisible: Ders 1, tamamlandı.*

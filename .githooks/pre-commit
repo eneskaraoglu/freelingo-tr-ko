@@ -1,0 +1,15 @@
+#!/usr/bin/env node
+// Blocks commits that stage secret or machine-local files (keystores, .env, Firebase configs).
+const { execFileSync } = require('node:child_process');
+const { forbiddenFiles } = require('./rules');
+
+const staged = execFileSync('git', ['diff', '--cached', '--name-only', '--diff-filter=ACMR'], { encoding: 'utf8' })
+  .split('\n')
+  .filter(Boolean);
+const blocked = forbiddenFiles(staged);
+if (blocked.length > 0) {
+  console.error('pre-commit: these files must never be committed (use the .example templates):');
+  for (const f of blocked) console.error(`  - ${f}`);
+  console.error('Unstage them with: git restore --staged <file>');
+  process.exit(1);
+}

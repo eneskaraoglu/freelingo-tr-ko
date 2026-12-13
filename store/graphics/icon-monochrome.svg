@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Android 13+ themed icon: one colour, the F cut out of the bubble so it
+       stays readable when the system tints the shape. -->
+  <defs>
+    <mask id="f-hole">
+      <rect width="1024" height="1024" fill="#FFFFFF"/>
+      <path fill="#000000" d="M418 352 H624 V422 H500 V462 H604 V530 H500 V620 H418 Z"/>
+    </mask>
+  </defs>
+  <g transform="translate(512 512) scale(0.68) translate(-512 -499)">
+    <path fill="#FFFFFF" mask="url(#f-hole)" d="M300 250 H724 A110 110 0 0 1 834 360 V600 A110 110 0 0 1 724 710 H470 L330 830 L360 710 H300 A110 110 0 0 1 190 600 V360 A110 110 0 0 1 300 250 Z"/>
+    <path fill="#FFFFFF" d="M752 168 L772 222 L826 242 L772 262 L752 316 L732 262 L678 242 L732 222 Z"/>
+  </g>
+</svg>

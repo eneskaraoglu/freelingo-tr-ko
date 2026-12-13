@@ -1,0 +1,56 @@
+# End-to-end: a new learner opens Kaynaklar, reads the irregular verbs sheet
+# and starts its drill (SPEC §8.12, Phase 12). Runs the app inside Expo Go
+# against a running Metro server; `npm run e2e` wipes Expo Go's data on the
+# emulator first (e2e/README.md).
+appId: host.exp.exponent
+env:
+  APP_URL: exp://10.0.2.2:8081
+---
+- launchApp
+- openLink: ${APP_URL}
+# On a fresh install Expo Go opens its developer menu (or a one-time tip about
+# it) over the app; close it.
+- extendedWaitUntil:
+    visible: Continue|Go home
+    timeout: 120000
+- runFlow:
+    when:
+      visible: Continue
+    commands:
+      - tapOn: Continue
+- runFlow:
+    when:
+      visible: Go home
+    commands:
+      - pressKey: back
+- extendedWaitUntil:
+    visible: Ücretsiz İngilizce öğren
+    timeout: 10000
+
+# Onboarding
+- tapOn: Başla
+- tapOn: .*Yeni başlıyorum.*
+- assertVisible: Günlük hedefin ne olsun\?
+- tapOn: Devam
+
+# Kaynaklar from the path header, before anything is learned
+- tapOn: Kaynaklar
+- assertVisible: Düzensiz fiiller
+- assertVisible: Zamanlar
+- tapOn: "Kaynak: Düzensiz fiiller"
+- assertVisible: Düzensiz fiil nedir\?
+- assertVisible: Üçü de aynı.*
+
+# The drill: a fill-in-the-blank from the verb table, no word memory touched
+- tapOn: "Pratik yap: Düzensiz fiiller"
+- extendedWaitUntil:
+    visible: Boşluğu doldur
+    timeout: 10000
+- assertVisible: .*___.*
+- assertVisible: Kontrol et
+
+# Leave without saving; the sheet page is still there
+- tapOn: Kapat
+- assertVisible: Dersten çıkılsın mı\?
+- tapOn: Çık
+- assertVisible: Düzensiz fiiller

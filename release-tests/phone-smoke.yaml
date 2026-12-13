@@ -1,0 +1,84 @@
+# Release smoke test on a phone with a fresh install of the release APK
+# (docs/BUILD.md "Testing a release build on a phone"):
+#   maestro --device <serial> test release-tests/phone-smoke.yaml
+# Onboarding, lesson 1 with every exercise, results, reminders on.
+appId: com.freelingo.app
+---
+- launchApp
+- extendedWaitUntil:
+    visible: (Başla|Ders 1, şimdi)
+    timeout: 30000
+# Onboarding, unless the profile already exists
+- runFlow:
+    when:
+      visible: Başla
+    commands:
+      - tapOn: Başla
+      - tapOn: .*Yeni başlıyorum.*
+      - tapOn: Devam
+
+- tapOn: Ders 1, şimdi
+- tapOn: merhaba
+- tapOn: Kontrol et
+- tapOn: Devam
+- tapOn: evet
+- tapOn: Kontrol et
+- tapOn: Devam
+- tapOn: "no"
+- tapOn: Kontrol et
+- tapOn: Devam
+- tapOn: hello
+- tapOn: merhaba
+- tapOn: "yes"
+- tapOn: evet
+- tapOn: "no"
+- tapOn: hayır
+- tapOn: please
+- tapOn: lütfen
+- tapOn: Kontrol et
+- tapOn: Devam
+- tapOn: teşekkürler
+- tapOn: Kontrol et
+- tapOn: Devam
+- tapOn: goodbye
+- tapOn: Kontrol et
+- tapOn: Devam
+- tapOn: Yes, ekle
+- tapOn: please, ekle
+- tapOn: Kontrol et
+- tapOn: Devam
+- tapOn: No, ekle
+- tapOn: thank, ekle
+- tapOn: you, ekle
+- tapOn: Kontrol et
+- tapOn: Devam
+- tapOn: Doğrusunu dinle
+- tapOn: Doğru söyledim
+- tapOn: Devam
+- tapOn: Cevabını yaz
+- inputText: Hello
+- tapOn: Kontrol et
+- tapOn: Devam
+- tapOn: Cevabını yaz
+- inputText: hosca kal
+- tapOn: Kontrol et
+- tapOn: Devam
+
+- extendedWaitUntil:
+    visible: Ders tamamlandı!
+    timeout: 15000
+- assertVisible: \+15 XP
+- tapOn: Derslere dön
+# Reminders on (local notifications; Android 13+ asks for permission)
+- assertVisible: Her gün hatırlatma ister misin\?
+- tapOn: Evet
+- runFlow:
+    when:
+      visible: (Allow|İzin ver)
+    commands:
+      - tapOn: (Allow|İzin ver)
+- extendedWaitUntil:
+    visible: Ders 2, şimdi
+    timeout: 10000
+- assertVisible: Ders 1, tamamlandı.*
+- assertVisible: 🔥 1 günlük seri
