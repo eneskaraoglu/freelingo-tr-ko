@@ -1,6 +1,6 @@
 # Progress
 
-Current phase: **Phase 2 – Pair identity**
+Current phase: **Phase 3 – Language-pair abstraction**
 
 Rule: one task per session. Tick the box, add a log line, commit.
 
@@ -40,7 +40,7 @@ Known state after Phase 1: `content/en-tr/` is gone, so `src/data/bundledContent
 ## Phase 2 – Pair identity
 - [x] `app.json` → `app.config.ts` reading `langpair.json` (name, slug, `com.freelingo.tr.ko`, iOS bundle ID, brand color), version 1.0.0, versionCode 1; `package.json` name/version; `eas.json` `appVersionSource: local`
 - [x] `plugins/withReleaseSigning.js` reads `keystore.properties` or `<signingPropertyPrefix>_*`; DB name and privacy URL from `langpair.json`; `release-tests/phone-smoke.yaml` appId
-- [ ] Rewrite `docs/BUILD.md` and `docs/RELEASE.md` for this app (placeholder key path, no `tr -> en` release history)
+- [x] Rewrite `docs/BUILD.md` and `docs/RELEASE.md` for this app (placeholder key path, no `tr -> en` release history)
 
 ## Phase 3 – Language-pair abstraction (shared with `tr -> de`)
 - [ ] `src/config/langPair.ts` (zod-validated `langpair.json`)
@@ -92,3 +92,4 @@ Owner answers needed first: native reviewer (5), A1 scope (9), references (12).
 - 2026-12-13 – app.config.ts – `app.json` replaced by `app.config.ts` (same file as `tr -> de`), which takes name, slug, package (`com.freelingo.tr.ko`, also the iOS bundle ID) and brand color (adaptive icon, splash) from `langpair.json` and the version from `package.json`; versionCode 1, version 1.0.0; npm package renamed `freelingo-tr-ko`; `eas.json` reads versions locally. `npx expo config` resolves it. appConfig tests: 9. Icons are still the `tr -> en` blue ones on the new indigo background until Phase 9; `docs/BUILD.md` still says `app.json` until its rewrite in this phase. 3 suites (513 tests pass), typecheck and lint still fail only on the missing `content/en-tr/` imports until Phase 3.
 - 2026-12-13 – Icon – Out of phase order at the owner's request: the spark of the Freelingo mark is replaced by an orange "KO" badge (letters drawn as shapes, no font), background gradient #4A5BC4 → #26318A around the brand color, F in #3949AB. All four icon SVGs and the feature graphic (tagline "Kısa derslerle Korece öğren") re-rendered with `npx tsx store/render-graphics.ts`. Adaptive foreground reaches 310.5 px from the centre (safe zone 312.9 px); the monochrome icon cuts "KO" out of the badge. The same badge slot suits other pairs (e.g. "DE", "ES"). `store/listing.md` still describes `tr -> en`.
 - 2026-12-13 – Signing, DB, privacy URL – Same change as `tr -> de`: release signing reads `keystore.properties` first, then `FREELINGO_TR_KO_UPLOAD_*` Gradle properties (never the `tr -> en` `FREELINGO_UPLOAD_*`); DB file `freelingo-tr-ko.db` and the privacy policy URL come from `langpair.json`; `release-tests/phone-smoke.yaml` targets `com.freelingo.tr.ko`. Tests: `plugins/__tests__/withReleaseSigning.test.js` (5), `tests/pairIdentity.test.ts` (2), settings privacy link. A real `expo prebuild` produced `com/freelingo/tr/ko/MainActivity.kt`, namespace/applicationId `com.freelingo.tr.ko`, versionCode 1 and the pair signing block (the generated `android/` was deleted again). 3 suites (520 tests pass), typecheck and lint still fail only on the missing `content/en-tr/` imports until Phase 3.
+- 2026-12-13 – BUILD/RELEASE docs – Rewritten from the `tr -> de` versions for `com.freelingo.tr.ko`: own upload key (`freelingo-tr-ko-upload.jks`, `keystore.properties` or `FREELINGO_TR_KO_UPLOAD_*`), version in `package.json` and `VERSION_CODE` in `app.config.ts`, Play Console steps, no `tr -> en` key location or release history; the phone check adds Korean speech, the missing-voice card and Hangul rendering. Phase 2 done.
