@@ -8,6 +8,7 @@ import { filledSentence, gradeFillBlank } from '../../../core/grading/fillBlank'
 import type { CourseWords } from '../../../core/grading/typeAnswer';
 import { seededShuffle } from '../../../core/shuffle';
 import { t } from '../../../i18n';
+import { useSpeakTarget } from '../../audio/useSpeakTarget';
 import { choiceStatus } from '../../../core/choiceStatus';
 import { ChoiceCard } from '../../ui/ChoiceCard';
 import { space, useTheme, useThemedStyles, type Palette } from '../../ui/theme';
@@ -20,9 +21,11 @@ type Answer = { choice: string } | { text: string; courseWords: CourseWords };
 const BLANK = '____';
 
 // Fill in the blank (SPEC §6.10): pick the missing word, or type it when the
-// exercise has no choices. The chosen word is shown in the sentence.
+// exercise has no choices. The chosen word is shown in the sentence and
+// spoken (SPEC §8.4); the whole sentence can be heard after Check.
 function FillBlankExercise({ exercise, answer, onAnswer, locked, outcome }: ExerciseProps<FillBlank, Answer>) {
   const styles = useThemedStyles(makeStyles);
+  const say = useSpeakTarget();
   const colors = useTheme();
   const { course } = useApp();
   const courseWords = useMemo(() => wordsOfCourse(course), [course]);
@@ -52,7 +55,10 @@ function FillBlankExercise({ exercise, answer, onAnswer, locked, outcome }: Exer
                 chosen: chosen ?? null,
                 correct: choices.find((x) => exercise.answers.includes(x)) ?? null,
               })}
-              onPress={() => onAnswer({ choice: c })}
+              onPress={() => {
+                onAnswer({ choice: c });
+                say(c);
+              }}
             />
           ))}
         </View>

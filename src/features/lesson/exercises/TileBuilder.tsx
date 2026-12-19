@@ -7,17 +7,20 @@ import { space, useThemedStyles, type Palette, useTheme } from '../../ui/theme';
 
 // Shared by wordBank and listenTap: an answer line of placed tiles and a
 // bank of remaining ones. `placed` holds indexes into `tiles`. After Check
-// the answer line is marked right or wrong (SPEC §6.5).
+// the answer line is marked right or wrong (SPEC §6.5). `onAdd` gets the
+// word of a tile moved to the answer line (wordBank speaks target ones).
 export function TileBuilder({
   tiles,
   placed,
   onChange,
+  onAdd,
   locked,
   status = null,
 }: {
   tiles: readonly string[];
   placed: readonly number[];
   onChange: (placed: number[]) => void;
+  onAdd?: (word: string) => void;
   locked: boolean;
   status?: ChoiceStatus;
 }) {
@@ -49,7 +52,10 @@ export function TileBuilder({
       </Animated.View>
       <View style={styles.bank}>
         {inBank.map((i) => (
-          <Tile key={i} text={tiles[i]!} label={`${tiles[i]}, ${t.lesson.add}`} disabled={locked} onPress={() => onChange([...placed, i])} />
+          <Tile key={i} text={tiles[i]!} label={`${tiles[i]}, ${t.lesson.add}`} disabled={locked} onPress={() => {
+            onChange([...placed, i]);
+            onAdd?.(tiles[i]!);
+          }} />
         ))}
       </View>
     </View>

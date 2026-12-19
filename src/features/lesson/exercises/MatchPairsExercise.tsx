@@ -5,6 +5,7 @@ import type { CourseExercise } from '../../../core/content/buildCourse';
 import { emptyMatch, gradeMatchPairs, isMatchComplete, tapMatch, type Side } from '../../../core/grading/matchPairs';
 import { seededShuffle } from '../../../core/shuffle';
 import { t } from '../../../i18n';
+import { useSpeakTarget } from '../../audio/useSpeakTarget';
 import { space, useThemedStyles, type Palette } from '../../ui/theme';
 import type { ExerciseDefinition, ExerciseProps } from './registry';
 
@@ -12,9 +13,11 @@ type MatchPairs = Extract<CourseExercise, { type: 'matchPairs' }>;
 type Answer = { mismatched: string[] };
 
 // Two shuffled columns; tap one word on each side to pair them. The answer
-// becomes available (Check enabled) once every pair is matched.
+// becomes available (Check enabled) once every pair is matched. A target
+// word is spoken when tapped (SPEC §8.4).
 function MatchPairsExercise({ exercise, onAnswer, locked }: ExerciseProps<MatchPairs, Answer>) {
   const styles = useThemedStyles(makeStyles);
+  const say = useSpeakTarget();
   const [state, setState] = useState(emptyMatch);
   const targets = seededShuffle(exercise.pairs, `${exercise.id}:target`);
   const sources = seededShuffle(exercise.pairs, `${exercise.id}:source`);
@@ -34,7 +37,10 @@ function MatchPairsExercise({ exercise, onAnswer, locked }: ExerciseProps<MatchP
         accessibilityLabel={matched ? `${text}, ${t.lesson.matched}` : text}
         accessibilityState={{ disabled: matched || locked, selected }}
         disabled={matched || locked}
-        onPress={() => setState((s) => tapMatch(s, { side, itemId }))}
+        onPress={() => {
+          setState((s) => tapMatch(s, { side, itemId }));
+          if (side === 'target') say(text);
+        }}
         style={[
           styles.tile,
           selected && styles.selected,

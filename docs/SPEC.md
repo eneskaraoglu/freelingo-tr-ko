@@ -649,10 +649,18 @@ flowchart TD
 - **Top:** progress bar and close (X) button.
 - **Middle:** the exercise (§6.2). Prompt words can be tapped for hints
   (§6.6). Listening exercises have play and slow-play buttons.
+- **Hearing the target language everywhere** *(Phase 10 A1)*: a
+  target-language prompt (`selectMeaning`, `wordBank`, `typeAnswer` with
+  `toSource`) has a 🔊 button; a target-language word is spoken when tapped
+  (`selectMeaning` choices, the target column of `matchPairs`, target
+  `wordBank` tiles as they are placed, `fillBlank` choices). The source
+  language is never spoken. All of it uses the Settings speed (§8.8).
 - **Bottom:** "Kontrol et" (Check) button, enabled once an answer is given.
 - **Feedback panel** slides up after Check: right / right with typo / wrong,
   the canonical answer, an optional note, the report button for typed
-  answers (§6.5), and "Devam" (Continue).
+  answers (§6.5), and "Devam" (Continue). A target-language answer has a
+  🔊 button next to it (a `fillBlank` reads the whole sentence); source
+  answers and `matchPairs` have none.
 - Wrong exercises come back once at the end (§5.4).
 - **Close (X):** confirmation in the page "Dersten çıkılsın mı? İlerleme
   kaydedilmez" (Leave the lesson? Progress is not saved), with Stay and
