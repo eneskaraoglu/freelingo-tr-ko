@@ -1,19 +1,27 @@
-// npx tsx store/render-graphics.ts
-// Renders the icon and feature graphic sources in store/graphics/ with
-// headless Chrome, then sizes and converts them with ffmpeg:
+// npm run store:graphics
+// Writes the icon and feature graphic sources in store/graphics/ from
+// store/brand.json (store/graphics/build.ts), renders them with headless
+// Chrome, then sizes and converts them with ffmpeg:
 //   assets/icon.png, android-icon-{foreground,background,monochrome}.png,
 //   splash-icon.png, favicon.png (the app), store/icon-512.png and
 //   store/feature-graphic.png (Google Play: 1024×500, no alpha).
 // Needs Chrome (CHROME env var or the default Windows path) and ffmpeg.
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, rmSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+
+import { graphicsSources, parseBrand } from './graphics/build';
 
 const root = join(__dirname, '..');
 const sources = join(__dirname, 'graphics');
 const tmp = join(__dirname, 'graphics', '.render');
 const chrome = process.env.CHROME ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+
+const brand = parseBrand(JSON.parse(readFileSync(join(__dirname, 'brand.json'), 'utf8')));
+for (const [file, text] of Object.entries(graphicsSources(brand))) {
+  writeFileSync(join(sources, file), text);
+}
 
 mkdirSync(tmp, { recursive: true });
 
@@ -57,4 +65,4 @@ convert(icon, join(__dirname, 'icon-512.png'), '512:512', 'rgba');
 convert(feature, join(__dirname, 'feature-graphic.png'), null, 'rgb24');
 
 rmSync(tmp, { recursive: true, force: true });
-console.log('Rendered app icons to assets/ and store graphics to store/.');
+console.log(`Wrote store/graphics/ from store/brand.json (${brand.source.flag} -> ${brand.target.flag}); rendered app icons to assets/ and store graphics to store/.`);

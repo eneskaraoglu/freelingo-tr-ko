@@ -18,7 +18,7 @@ recommended defaults below are used until the owner says otherwise.
 | # | Question | Provisional answer |
 |---|---|---|
 | 1 | Code base | Bootstrapped from `codeek-lang`; same conventions as `tr -> de`. Phase 3 should reuse the `tr -> de` abstraction if it lands first |
-| 2 | Name / color / icon | Launcher "Freelingo", store title "Freelingo: Korece Öğren", brand color `#3949AB`; icon: the Freelingo bubble with a Latin "KO" badge in place of the spark (owner choice 2026-12-13: Latin letters because the learners are Turkish speakers) |
+| 2 | Name / color / icon | Launcher "Freelingo", store title "Freelingo: Korece Öğren", brand color `#1A6FD8`; icon: the Freelingo mark shared by every Freelingo app with the Turkish flag (small, behind) and the South Korean flag (large, in front) at the bubble's bottom right (owner, 2026-12-19; replaces the "KO" badge and indigo colours of 2026-12-13) |
 | 3 | Ads / IAP / Firebase | None (as the reference and `tr -> de`) |
 | 4 | License | Code Apache-2.0, content CC BY-SA 4.0, brand in TRADEMARKS.md |
 | 5 | Native Korean reviewer | **OPEN** – needed before any unit ships |
@@ -82,6 +82,7 @@ Owner answers needed first: native reviewer (5), A1 scope (9), references (12).
 
 ## Phase 9 – Brand, store and first release
 - [x] Icons, splash and feature graphic with the "KO" badge and indigo brand colors
+- [x] Two-flag icon shared by every Freelingo app (owner, 2026-12-19): Turkish and South Korean flags, blue brand colour, generated from `store/brand.json` by `npm run store:graphics`
 - [ ] Store listing texts for "Freelingo: Korece Öğren"; new phone screenshots
 - [ ] New upload key outside the repo; privacy policy page
 - [ ] First signed AAB 1.0.0 (versionCode 1), phone smoke test; Play Console upload is the owner's step
@@ -101,3 +102,4 @@ Owner answers needed first: native reviewer (5), A1 scope (9), references (12).
 - 2026-12-13 – Content index – `npm run content:index` (`scripts/contentIndex.ts`, pure and tested) writes `src/data/bundledContent.generated.ts` with static imports of `content/<pairId>/` course, items, released, units (path order) and sheets; `tests/contentIndex.test.ts` fails when it is stale and `npm run check` runs it with `--check`. `bundledContent.ts` validates with the pair; `snapshot-release` and `review-export` use `pairId`. The `tr -> en` release SQL samples were removed (no `tr -> ko` release yet; `releaseUpgrade.test.ts` handles none). **`npm run check` passes completely for the first time: 576 tests.**
 - 2026-12-13 – speakTarget – `speakEnglish` (fixed en-US) replaced by `speakTarget`, which speaks with `ttsLocale` from `langpair.json` (ko-KR) and prefers an offline (`-local`) voice of it; all five callers switched; `src/features/audio/__tests__/speech.test.ts` (2) and the listenTap, guidebook and sheets tests expect the pair locale. Voice-missing check and card stay in Phase 5. 578 tests pass.
 - 2026-12-13 – First phone run – Expo Go on an LG V30 (Android 9) through Metro on port 8082: welcome ("Ücretsiz Korece öğren"), starting point, daily goal, path with Hangul (Pre-A1) and Temel 1 (A1), lesson 1 of u01 played through choice, "Korecesi hangisi?" and matching exercises; Hangul renders with the system font. Findings for later tasks: the phone has **no Korean TTS voice** (Google TTS lists only en-us), so listening needs the Phase 5 voice-missing card; the unit card counts letters as "kelime" (0/14 kelime öğrenildi).
+- 2026-12-19 – Two-flag icon – owner standardised the icon of all five Freelingo apps: same mark, blue `#1A6FD8` (`brandColor` was `#3949AB`), launcher name "Freelingo", and the source flag (small, behind) and target flag (large, in front) at the bubble's bottom right; replaces the "KO" badge. Shared files `store/graphics/{flags,build}.ts`, `store/render-graphics.ts` and `store/__tests__/graphics.test.ts` (same as `tr -> de`) build the sources from `store/brand.json`. `store/listing.md` still described the `tr -> en` course: names and short descriptions are now for Korean, the full descriptions and captions are TODO for Phase 9. 14 tests.

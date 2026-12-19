@@ -21,8 +21,8 @@ A separate app in the owner's Google Play developer account, next to the
 
 PROGRESS.md Phase 9: store texts in `store/`, phone screenshots, a new
 upload key (`docs/BUILD.md`), the privacy policy page, a signed AAB and a
-release build tested on a phone. The icon, splash and feature graphic with
-the "KO" badge are done.
+release build tested on a phone. The icon, splash and feature graphic (Turkish
+and South Korean flags, `store/brand.json`) are done.
 
 ## 2. Play Console steps (owner)
 

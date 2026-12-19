@@ -55,7 +55,8 @@
     "content:release": "tsx scripts/snapshot-release.ts",
     "tatoeba": "tsx scripts/import-tatoeba.ts",
     "review:export": "tsx scripts/review-export.ts",
-    "sounds": "tsx scripts/sounds/make.ts"
+    "sounds": "tsx scripts/sounds/make.ts",
+    "store:graphics": "tsx store/render-graphics.ts"
   },
   "private": true,
   "engines": {
