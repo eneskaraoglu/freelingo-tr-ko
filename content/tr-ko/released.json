@@ -44,6 +44,51 @@
         "item.turkiye": "튀르키예",
         "item.bangawoyo": "반가워요"
       }
+    },
+    {
+      "version": "1.0.1",
+      "versionCode": 2,
+      "date": "2026-12-19",
+      "schemaVersion": 4,
+      "lessonIds": [
+        "tr-ko.u01.l01",
+        "tr-ko.u01.l02",
+        "tr-ko.u01.l03",
+        "tr-ko.u02.l01",
+        "tr-ko.u02.l02",
+        "tr-ko.u02.l03"
+      ],
+      "items": {
+        "item.v_a": "아",
+        "item.v_eo": "어",
+        "item.v_o": "오",
+        "item.v_u": "우",
+        "item.v_eu": "으",
+        "item.v_i": "이",
+        "item.v_ya": "야",
+        "item.v_yeo": "여",
+        "item.v_yo": "요",
+        "item.v_yu": "유",
+        "item.ai": "아이",
+        "item.oi": "오이",
+        "item.uyu": "우유",
+        "item.yeou": "여우",
+        "item.annyeonghaseyo": "안녕하세요",
+        "item.ne": "네",
+        "item.aniyo": "아니요",
+        "item.gamsahamnida": "감사합니다",
+        "item.joesonghamnida": "죄송합니다",
+        "item.annyeonghi_gaseyo": "안녕히 가세요",
+        "item.annyeonghi_gyeseyo": "안녕히 계세요",
+        "item.jeo": "저",
+        "item.ireum": "이름",
+        "item.haksaeng": "학생",
+        "item.seonsaengnim": "선생님",
+        "item.hanguk": "한국",
+        "item.saram": "사람",
+        "item.turkiye": "튀르키예",
+        "item.bangawoyo": "반가워요"
+      }
     }
   ]
 }

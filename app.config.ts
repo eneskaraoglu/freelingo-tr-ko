@@ -8,7 +8,7 @@ import pkg from './package.json';
 // file is validated by src/config/langPair.ts in `npm run check` and when the
 // app starts (Expo cannot load other TypeScript files from this config).
 // Raise VERSION_CODE for every Google Play upload (docs/BUILD.md).
-const VERSION_CODE = 1;
+const VERSION_CODE = 2;
 
 export default function appConfig(): ExpoConfig {
   return {
