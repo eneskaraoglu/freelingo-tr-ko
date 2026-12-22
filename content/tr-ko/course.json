@@ -3,7 +3,7 @@
   "sourceLang": "tr",
   "targetLang": "ko",
   "title": "Korece",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "sections": [
     {
       "id": "tr-ko.s1",
@@ -11,7 +11,8 @@
       "cefr": "preA1",
       "title": "Hangul",
       "unitFiles": [
-        "u01.json"
+        "u01.json",
+        "u03.json"
       ]
     },
     {
