@@ -1,0 +1,101 @@
+{
+  "id": "tr-ko.u08",
+  "sectionId": "tr-ko.s1",
+  "order": 7,
+  "title": "Hangul: Bileşik ünlüler",
+  "canDo": "İki ünlüden oluşan ünlüleri okuyabilirim.",
+  "guidebook": "## İki ünlü, bir hece\n\nBazı ünlüler iki ünlünün birleşimidir ve tek hecede okunur:\n\n- **와** (wa) = ㅗ + ㅏ\n- **워** (wo) = ㅜ + ㅓ\n- **위** (wi) = ㅜ + ㅣ\n- **의** (ui) = ㅡ + ㅣ\n- **외** (oe) = ㅗ + ㅣ\n- **왜** (wae) = ㅗ + ㅐ\n- **웨** (we) = ㅜ + ㅔ\n\nBuradaki **w**, Türkçedeki v değildir. Dudaklarını u der gibi yuvarlayıp hemen sonraki ünlüye geç: **와** = \"ua\".\n\n## Üçü aynı ses\n\n**외**, **왜** ve **웨** bugünkü Korecede aynı okunur: \"ue\" gibi. Bu yüzden onları da dinleterek sormuyoruz; yazılışlarını kelimelerle öğren: **회사**, **돼지**, **웨이터**.\n\n## 의 nasıl okunur?\n\nKelime başında ı ile i'yi hızlıca birleştir: **의사**, **의자**.\n\n## Hem harf hem kelime\n\n**왜** aynı zamanda bir kelimedir: \"neden?\".\n\n## Kelimeler\n\n- **사과** = elma, **과자** = atıştırmalık\n- **뭐** = ne, **왜** = neden\n- **귀** = kulak, **가위** = makas\n- **의사** = doktor, **웨이터** = garson\n- **의자** = sandalye, **회사** = şirket\n- **돼지** = domuz",
+  "lessons": [
+    {
+      "id": "tr-ko.u08.l01",
+      "order": 1,
+      "kind": "learn",
+      "newItemIds": ["item.v_wa","item.v_wo","item.v_wi","item.sagwa","item.mwo","item.gwi"],
+      "exercises": [
+        {"id":"tr-ko.u08.l01.e01","type":"selectMeaning","itemIds":["item.v_wa"],"targetItemIds":["item.v_wa"],"direction":"toSource","prompt":"와","choices":["wa","wo","wi"],"answerIndex":0},
+        {"id":"tr-ko.u08.l01.e02","type":"selectMeaning","itemIds":["item.v_wo"],"targetItemIds":["item.v_wo"],"direction":"toSource","prompt":"워","choices":["wi","wo","wa"],"answerIndex":1},
+        {"id":"tr-ko.u08.l01.e03","type":"selectMeaning","itemIds":["item.v_wi"],"targetItemIds":["item.v_wi"],"direction":"toSource","prompt":"위","choices":["wa","wo","wi"],"answerIndex":2},
+        {"id":"tr-ko.u08.l01.e04","type":"selectMeaning","itemIds":["item.v_wo"],"targetItemIds":["item.v_wo"],"direction":"toTarget","prompt":"wo","choices":["와","위","워"],"answerIndex":2},
+        {"id":"tr-ko.u08.l01.e05","type":"selectMeaning","itemIds":["item.sagwa"],"targetItemIds":["item.sagwa"],"direction":"toSource","prompt":"사과","choices":["elma","üzüm","domates"],"answerIndex":0},
+        {"id":"tr-ko.u08.l01.e06","type":"selectMeaning","itemIds":["item.gwi"],"targetItemIds":["item.gwi"],"direction":"toSource","prompt":"귀","choices":["burun","kulak","baş"],"answerIndex":1},
+        {"id":"tr-ko.u08.l01.e07","type":"selectMeaning","itemIds":["item.mwo"],"targetItemIds":["item.mwo"],"direction":"toSource","prompt":"뭐","choices":["ne","bir","yine"],"answerIndex":0},
+        {"id":"tr-ko.u08.l01.e08","type":"matchPairs","itemIds":["item.sagwa","item.gwi","item.ko","item.podo"],"targetItemIds":["item.sagwa","item.gwi","item.ko","item.podo"],"pairs":[{"itemId":"item.sagwa","target":"사과","source":"elma"},{"itemId":"item.gwi","target":"귀","source":"kulak"},{"itemId":"item.ko","target":"코","source":"burun"},{"itemId":"item.podo","target":"포도","source":"üzüm"}]},
+        {"id":"tr-ko.u08.l01.e09","type":"selectMeaning","itemIds":["item.mwo"],"targetItemIds":["item.mwo"],"direction":"toTarget","prompt":"ne","choices":["또","뭐","코"],"answerIndex":1},
+        {"id":"tr-ko.u08.l01.e10","type":"listenTap","itemIds":["item.sagwa"],"targetItemIds":["item.sagwa"],"answer":"사과","distractors":["포도","사자"],"slowAudio":false},
+        {"id":"tr-ko.u08.l01.e11","type":"selectMeaning","itemIds":["item.v_wa","item.c_g"],"targetItemIds":["item.v_wa"],"direction":"toSource","prompt":"과","choices":["go","gwi","gwa"],"answerIndex":2},
+        {"id":"tr-ko.u08.l01.e12","type":"matchPairs","itemIds":["item.v_wa","item.v_wo","item.v_wi","item.v_yo"],"targetItemIds":["item.v_wa","item.v_wo","item.v_wi","item.v_yo"],"pairs":[{"itemId":"item.v_wa","target":"와","source":"wa"},{"itemId":"item.v_wo","target":"워","source":"wo"},{"itemId":"item.v_wi","target":"위","source":"wi"},{"itemId":"item.v_yo","target":"요","source":"yo"}]},
+        {"id":"tr-ko.u08.l01.e13","type":"selectMeaning","itemIds":["item.gwi"],"targetItemIds":["item.gwi"],"direction":"toTarget","prompt":"kulak","choices":["귀","뭐","코"],"answerIndex":0},
+        {"id":"tr-ko.u08.l01.e14","type":"typeAnswer","itemIds":["item.gwi"],"targetItemIds":["item.gwi"],"direction":"toSource","prompt":"귀","answers":["kulak"]}
+      ]
+    },
+    {
+      "id": "tr-ko.u08.l02",
+      "order": 2,
+      "kind": "learn",
+      "newItemIds": ["item.v_ui","item.v_oe","item.uisa","item.uija","item.hoesa","item.gwaja"],
+      "exercises": [
+        {"id":"tr-ko.u08.l02.e01","type":"selectMeaning","itemIds":["item.v_ui"],"targetItemIds":["item.v_ui"],"direction":"toSource","prompt":"의","choices":["ui","eu","wi"],"answerIndex":0},
+        {"id":"tr-ko.u08.l02.e02","type":"selectMeaning","itemIds":["item.v_oe"],"targetItemIds":["item.v_oe"],"direction":"toSource","prompt":"외","choices":["wo","oe","ui"],"answerIndex":1},
+        {"id":"tr-ko.u08.l02.e03","type":"selectMeaning","itemIds":["item.v_ui"],"targetItemIds":["item.v_ui"],"direction":"toTarget","prompt":"ui","choices":["위","으","의"],"answerIndex":2},
+        {"id":"tr-ko.u08.l02.e04","type":"selectMeaning","itemIds":["item.uisa"],"targetItemIds":["item.uisa"],"direction":"toSource","prompt":"의사","choices":["doktor","amca","bebek"],"answerIndex":0},
+        {"id":"tr-ko.u08.l02.e05","type":"selectMeaning","itemIds":["item.uija"],"targetItemIds":["item.uija"],"direction":"toSource","prompt":"의자","choices":["saat","sandalye","harita"],"answerIndex":1},
+        {"id":"tr-ko.u08.l02.e06","type":"matchPairs","itemIds":["item.uisa","item.uija","item.ajeossi","item.sigye"],"targetItemIds":["item.uisa","item.uija","item.ajeossi","item.sigye"],"pairs":[{"itemId":"item.uisa","target":"의사","source":"doktor"},{"itemId":"item.uija","target":"의자","source":"sandalye"},{"itemId":"item.ajeossi","target":"아저씨","source":"amca"},{"itemId":"item.sigye","target":"시계","source":"saat"}]},
+        {"id":"tr-ko.u08.l02.e07","type":"selectMeaning","itemIds":["item.hoesa"],"targetItemIds":["item.hoesa"],"direction":"toSource","prompt":"회사","choices":["şehir","dükkân","şirket"],"answerIndex":2},
+        {"id":"tr-ko.u08.l02.e08","type":"selectMeaning","itemIds":["item.gwaja"],"targetItemIds":["item.gwaja"],"direction":"toSource","prompt":"과자","choices":["atıştırmalık","elma","pizza"],"answerIndex":0},
+        {"id":"tr-ko.u08.l02.e09","type":"selectMeaning","itemIds":["item.hoesa"],"targetItemIds":["item.hoesa"],"direction":"toTarget","prompt":"şirket","choices":["의사","회사","가게"],"answerIndex":1},
+        {"id":"tr-ko.u08.l02.e10","type":"listenTap","itemIds":["item.uisa"],"targetItemIds":["item.uisa"],"answer":"의사","distractors":["의자","회사"],"slowAudio":false},
+        {"id":"tr-ko.u08.l02.e11","type":"matchPairs","itemIds":["item.hoesa","item.gwaja","item.sagwa","item.dosi"],"targetItemIds":["item.hoesa","item.gwaja","item.sagwa","item.dosi"],"pairs":[{"itemId":"item.hoesa","target":"회사","source":"şirket"},{"itemId":"item.gwaja","target":"과자","source":"atıştırmalık"},{"itemId":"item.sagwa","target":"사과","source":"elma"},{"itemId":"item.dosi","target":"도시","source":"şehir"}]},
+        {"id":"tr-ko.u08.l02.e12","type":"selectMeaning","itemIds":["item.uija"],"targetItemIds":["item.uija"],"direction":"toTarget","prompt":"sandalye","choices":["의사","과자","의자"],"answerIndex":2},
+        {"id":"tr-ko.u08.l02.e13","type":"listenTap","itemIds":["item.gwaja"],"targetItemIds":["item.gwaja"],"answer":"과자","distractors":["사과","기차"],"slowAudio":false},
+        {"id":"tr-ko.u08.l02.e14","type":"typeAnswer","itemIds":["item.uisa"],"targetItemIds":["item.uisa"],"direction":"toSource","prompt":"의사","answers":["doktor","hekim"]},
+        {"id":"tr-ko.u08.l02.e15","type":"typeAnswer","itemIds":["item.hoesa"],"targetItemIds":["item.hoesa"],"direction":"toSource","prompt":"회사","answers":["şirket"]}
+      ]
+    },
+    {
+      "id": "tr-ko.u08.l03",
+      "order": 3,
+      "kind": "learn",
+      "newItemIds": ["item.v_wae","item.v_we","item.dwaeji","item.wae","item.gawi","item.weiteo"],
+      "exercises": [
+        {"id":"tr-ko.u08.l03.e01","type":"selectMeaning","itemIds":["item.v_wae"],"targetItemIds":["item.v_wae"],"direction":"toSource","prompt":"왜","choices":["wae","wa","oe"],"answerIndex":0},
+        {"id":"tr-ko.u08.l03.e02","type":"selectMeaning","itemIds":["item.v_we"],"targetItemIds":["item.v_we"],"direction":"toSource","prompt":"웨","choices":["wi","we","wo"],"answerIndex":1},
+        {"id":"tr-ko.u08.l03.e03","type":"selectMeaning","itemIds":["item.v_we"],"targetItemIds":["item.v_we"],"direction":"toTarget","prompt":"we","choices":["왜","외","웨"],"answerIndex":2},
+        {"id":"tr-ko.u08.l03.e04","type":"selectMeaning","itemIds":["item.dwaeji"],"targetItemIds":["item.dwaeji"],"direction":"toSource","prompt":"돼지","choices":["domuz","köpek","tavşan"],"answerIndex":0},
+        {"id":"tr-ko.u08.l03.e05","type":"selectMeaning","itemIds":["item.gawi"],"targetItemIds":["item.gawi"],"direction":"toSource","prompt":"가위","choices":["elma","makas","kulak"],"answerIndex":1},
+        {"id":"tr-ko.u08.l03.e06","type":"matchPairs","itemIds":["item.dwaeji","item.gawi","item.tokki","item.uija"],"targetItemIds":["item.dwaeji","item.gawi","item.tokki","item.uija"],"pairs":[{"itemId":"item.dwaeji","target":"돼지","source":"domuz"},{"itemId":"item.gawi","target":"가위","source":"makas"},{"itemId":"item.tokki","target":"토끼","source":"tavşan"},{"itemId":"item.uija","target":"의자","source":"sandalye"}]},
+        {"id":"tr-ko.u08.l03.e07","type":"selectMeaning","itemIds":["item.weiteo"],"targetItemIds":["item.weiteo"],"direction":"toSource","prompt":"웨이터","choices":["doktor","amca","garson"],"answerIndex":2},
+        {"id":"tr-ko.u08.l03.e08","type":"selectMeaning","itemIds":["item.wae"],"targetItemIds":["item.wae"],"direction":"toSource","prompt":"왜","choices":["neden","ne","yine"],"answerIndex":0},
+        {"id":"tr-ko.u08.l03.e09","type":"selectMeaning","itemIds":["item.wae"],"targetItemIds":["item.wae"],"direction":"toTarget","prompt":"neden","choices":["뭐","왜","또"],"answerIndex":1},
+        {"id":"tr-ko.u08.l03.e10","type":"listenTap","itemIds":["item.gawi"],"targetItemIds":["item.gawi"],"answer":"가위","distractors":["가게","귀"],"slowAudio":false},
+        {"id":"tr-ko.u08.l03.e11","type":"matchPairs","itemIds":["item.wae","item.mwo","item.tto","item.weiteo"],"targetItemIds":["item.wae","item.mwo","item.tto","item.weiteo"],"pairs":[{"itemId":"item.wae","target":"왜","source":"neden"},{"itemId":"item.mwo","target":"뭐","source":"ne"},{"itemId":"item.tto","target":"또","source":"yine"},{"itemId":"item.weiteo","target":"웨이터","source":"garson"}]},
+        {"id":"tr-ko.u08.l03.e12","type":"selectMeaning","itemIds":["item.dwaeji"],"targetItemIds":["item.dwaeji"],"direction":"toTarget","prompt":"domuz","choices":["토끼","의자","돼지"],"answerIndex":2},
+        {"id":"tr-ko.u08.l03.e13","type":"listenTap","itemIds":["item.weiteo"],"targetItemIds":["item.weiteo"],"answer":"웨이터","distractors":["의사","커피"],"slowAudio":false},
+        {"id":"tr-ko.u08.l03.e14","type":"typeAnswer","itemIds":["item.gawi"],"targetItemIds":["item.gawi"],"direction":"toSource","prompt":"가위","answers":["makas"]},
+        {"id":"tr-ko.u08.l03.e15","type":"typeAnswer","itemIds":["item.wae"],"targetItemIds":["item.wae"],"direction":"toSource","prompt":"왜","answers":["neden","niçin","niye"]}
+      ]
+    },
+    {
+      "id": "tr-ko.u08.l04",
+      "order": 4,
+      "kind": "unitReview",
+      "newItemIds": [],
+      "exercises": [
+        {"id":"tr-ko.u08.l04.e01","type":"matchPairs","itemIds":["item.v_wa","item.v_wo","item.v_wi","item.v_ui","item.v_oe"],"targetItemIds":["item.v_wa","item.v_wo","item.v_wi","item.v_ui","item.v_oe"],"pairs":[{"itemId":"item.v_wa","target":"와","source":"wa"},{"itemId":"item.v_wo","target":"워","source":"wo"},{"itemId":"item.v_wi","target":"위","source":"wi"},{"itemId":"item.v_ui","target":"의","source":"ui"},{"itemId":"item.v_oe","target":"외","source":"oe"}]},
+        {"id":"tr-ko.u08.l04.e02","type":"selectMeaning","itemIds":["item.v_wae"],"targetItemIds":["item.v_wae"],"direction":"toSource","prompt":"왜","choices":["we","wae","wa"],"answerIndex":1},
+        {"id":"tr-ko.u08.l04.e03","type":"selectMeaning","itemIds":["item.v_we"],"targetItemIds":["item.v_we"],"direction":"toTarget","prompt":"we","choices":["웨","워","위"],"answerIndex":0},
+        {"id":"tr-ko.u08.l04.e04","type":"matchPairs","itemIds":["item.sagwa","item.gwaja","item.gwi","item.gawi","item.dwaeji"],"targetItemIds":["item.sagwa","item.gwaja","item.gwi","item.gawi","item.dwaeji"],"pairs":[{"itemId":"item.sagwa","target":"사과","source":"elma"},{"itemId":"item.gwaja","target":"과자","source":"atıştırmalık"},{"itemId":"item.gwi","target":"귀","source":"kulak"},{"itemId":"item.gawi","target":"가위","source":"makas"},{"itemId":"item.dwaeji","target":"돼지","source":"domuz"}]},
+        {"id":"tr-ko.u08.l04.e05","type":"selectMeaning","itemIds":["item.v_wi","item.c_d"],"targetItemIds":["item.v_wi"],"direction":"toSource","prompt":"뒤","choices":["dwi","dwa","dui"],"answerIndex":0},
+        {"id":"tr-ko.u08.l04.e06","type":"selectMeaning","itemIds":["item.v_wo","item.c_m"],"targetItemIds":["item.v_wo"],"direction":"toTarget","prompt":"mwo","choices":["무","뭐","모"],"answerIndex":1},
+        {"id":"tr-ko.u08.l04.e07","type":"matchPairs","itemIds":["item.uisa","item.hoesa","item.uija","item.weiteo"],"targetItemIds":["item.uisa","item.hoesa","item.uija","item.weiteo"],"pairs":[{"itemId":"item.uisa","target":"의사","source":"doktor"},{"itemId":"item.hoesa","target":"회사","source":"şirket"},{"itemId":"item.uija","target":"의자","source":"sandalye"},{"itemId":"item.weiteo","target":"웨이터","source":"garson"}]},
+        {"id":"tr-ko.u08.l04.e08","type":"selectMeaning","itemIds":["item.wae"],"targetItemIds":["item.wae"],"direction":"toTarget","prompt":"neden","choices":["또","뭐","왜"],"answerIndex":2},
+        {"id":"tr-ko.u08.l04.e09","type":"listenTap","itemIds":["item.hoesa"],"targetItemIds":["item.hoesa"],"answer":"회사","distractors":["의사","사과"],"slowAudio":false},
+        {"id":"tr-ko.u08.l04.e10","type":"selectMeaning","itemIds":["item.weiteo"],"targetItemIds":["item.weiteo"],"direction":"toSource","prompt":"웨이터","choices":["doktor","garson","şirket"],"answerIndex":1},
+        {"id":"tr-ko.u08.l04.e11","type":"listenTap","itemIds":["item.gwi"],"targetItemIds":["item.gwi"],"answer":"귀","distractors":["코","뭐"],"slowAudio":false},
+        {"id":"tr-ko.u08.l04.e12","type":"typeAnswer","itemIds":["item.mwo"],"targetItemIds":["item.mwo"],"direction":"toSource","prompt":"뭐","answers":["ne"]},
+        {"id":"tr-ko.u08.l04.e13","type":"typeAnswer","itemIds":["item.uija"],"targetItemIds":["item.uija"],"direction":"toSource","prompt":"의자","answers":["sandalye"]},
+        {"id":"tr-ko.u08.l04.e14","type":"typeAnswer","itemIds":["item.dwaeji"],"targetItemIds":["item.dwaeji"],"direction":"toSource","prompt":"돼지","answers":["domuz"]},
+        {"id":"tr-ko.u08.l04.e15","type":"typeAnswer","itemIds":["item.sagwa"],"targetItemIds":["item.sagwa"],"direction":"toSource","prompt":"사과","answers":["elma"]}
+      ]
+    }
+  ]
+}
