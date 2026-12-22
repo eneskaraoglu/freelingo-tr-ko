@@ -1,0 +1,79 @@
+{
+  "id": "tr-ko.u09",
+  "sectionId": "tr-ko.s1",
+  "order": 8,
+  "title": "Hangul: Son ünsüz 1",
+  "canDo": "Ünsüzle biten heceleri okuyabilirim.",
+  "guidebook": "## Hecenin altındaki harf\n\nBir hece ünsüzle bitebilir. Bu ünsüz bloğun **altına** yazılır ve adı **받침** (batchim), yani \"destek\"tir:\n\n- **사** (sa) + ㄴ → **산** (san) = dağ\n- **무** (mu) + ㄹ → **물** (mul) = su\n\n## Dört kolay son ses\n\n- **안** = an\n- **암** = am\n- **앙** = ang\n- **알** = al\n\n## ㅇ'ın iki yüzü\n\nHecenin başında ses vermeyen **ㅇ**, sonda **ng** okunur: Türkçe \"renk\" ya da \"yangın\" derken n'nin aldığı genizden ses. Okunuşta ng yazılır ama g ayrıca duyulmaz: **강**, **방**.\n\n## ㄹ'nin iki yüzü\n\nİki ünlü arasında r gibi olan **ㄹ**, sonda **l** okunur: **나라** (nara) ama **물** (mul). Dilin ucu damakta kalır.\n\n## Araya ünlü koyma\n\nSondaki ünsüzden sonra ı ya da u ekleme: **밤** tek hecedir.\n\n## Kelimeler\n\n- **산** = dağ, **강** = nehir, **물** = su\n- **눈** = göz; kar da aynı yazılır\n- **밤** = gece; kestane de aynı yazılır\n- **말** = at; söz de aynı yazılır\n- **문** = kapı, **방** = oda, **빵** = ekmek\n- **봄** = ilkbahar\n- **엄마** = anne (samimi)\n- **서울** = Seul, **한글** = Kore alfabesi",
+  "lessons": [
+    {
+      "id": "tr-ko.u09.l01",
+      "order": 1,
+      "kind": "learn",
+      "newItemIds": ["item.b_n","item.b_m","item.san","item.nun","item.mun","item.bam","item.bom","item.eomma"],
+      "exercises": [
+        {"id":"tr-ko.u09.l01.e01","type":"selectMeaning","itemIds":["item.b_n"],"targetItemIds":["item.b_n"],"direction":"toSource","prompt":"안","choices":["am","an","a"],"answerIndex":1},
+        {"id":"tr-ko.u09.l01.e02","type":"selectMeaning","itemIds":["item.b_m"],"targetItemIds":["item.b_m"],"direction":"toSource","prompt":"암","choices":["am","an","eom"],"answerIndex":0},
+        {"id":"tr-ko.u09.l01.e03","type":"selectMeaning","itemIds":["item.b_n"],"targetItemIds":["item.b_n"],"direction":"toTarget","prompt":"an","choices":["암","아","안"],"answerIndex":2},
+        {"id":"tr-ko.u09.l01.e04","type":"selectMeaning","itemIds":["item.san"],"targetItemIds":["item.san"],"direction":"toSource","prompt":"산","choices":["dağ","deniz","ağaç"],"answerIndex":0},
+        {"id":"tr-ko.u09.l01.e05","type":"selectMeaning","itemIds":["item.nun"],"targetItemIds":["item.nun"],"direction":"toSource","prompt":"눈","choices":["burun","göz","kulak"],"answerIndex":1},
+        {"id":"tr-ko.u09.l01.e06","type":"selectMeaning","itemIds":["item.mun"],"targetItemIds":["item.mun"],"direction":"toSource","prompt":"문","choices":["sandalye","dükkân","kapı"],"answerIndex":2},
+        {"id":"tr-ko.u09.l01.e07","type":"matchPairs","itemIds":["item.san","item.nun","item.mun","item.bada"],"targetItemIds":["item.san","item.nun","item.mun","item.bada"],"pairs":[{"itemId":"item.san","target":"산","source":"dağ"},{"itemId":"item.nun","target":"눈","source":"göz"},{"itemId":"item.mun","target":"문","source":"kapı"},{"itemId":"item.bada","target":"바다","source":"deniz"}]},
+        {"id":"tr-ko.u09.l01.e08","type":"selectMeaning","itemIds":["item.bam"],"targetItemIds":["item.bam"],"direction":"toSource","prompt":"밤","choices":["gece","ilkbahar","kapı"],"answerIndex":0},
+        {"id":"tr-ko.u09.l01.e09","type":"selectMeaning","itemIds":["item.bom"],"targetItemIds":["item.bom"],"direction":"toSource","prompt":"봄","choices":["gece","ilkbahar","dağ"],"answerIndex":1},
+        {"id":"tr-ko.u09.l01.e10","type":"selectMeaning","itemIds":["item.bom"],"targetItemIds":["item.bom"],"direction":"toTarget","prompt":"ilkbahar","choices":["밤","문","봄"],"answerIndex":2},
+        {"id":"tr-ko.u09.l01.e11","type":"listenTap","itemIds":["item.nun"],"targetItemIds":["item.nun"],"answer":"눈","distractors":["산","밤"],"slowAudio":false},
+        {"id":"tr-ko.u09.l01.e12","type":"selectMeaning","itemIds":["item.eomma"],"targetItemIds":["item.eomma"],"direction":"toSource","prompt":"엄마","choices":["anne","ağabey","abla"],"answerIndex":0},
+        {"id":"tr-ko.u09.l01.e13","type":"matchPairs","itemIds":["item.bam","item.bom","item.eomma","item.appa"],"targetItemIds":["item.bam","item.bom","item.eomma","item.appa"],"pairs":[{"itemId":"item.bam","target":"밤","source":"gece"},{"itemId":"item.bom","target":"봄","source":"ilkbahar"},{"itemId":"item.eomma","target":"엄마","source":"anne"},{"itemId":"item.appa","target":"아빠","source":"baba"}]},
+        {"id":"tr-ko.u09.l01.e14","type":"selectMeaning","itemIds":["item.mun"],"targetItemIds":["item.mun"],"direction":"toTarget","prompt":"kapı","choices":["눈","문","산"],"answerIndex":1},
+        {"id":"tr-ko.u09.l01.e15","type":"typeAnswer","itemIds":["item.san"],"targetItemIds":["item.san"],"direction":"toSource","prompt":"산","answers":["dağ"]}
+      ]
+    },
+    {
+      "id": "tr-ko.u09.l02",
+      "order": 2,
+      "kind": "learn",
+      "newItemIds": ["item.b_ng","item.b_l","item.gang","item.bang","item.ppang","item.mul","item.mal","item.seoul","item.hangeul"],
+      "exercises": [
+        {"id":"tr-ko.u09.l02.e01","type":"selectMeaning","itemIds":["item.b_ng"],"targetItemIds":["item.b_ng"],"direction":"toSource","prompt":"앙","choices":["an","ang","al"],"answerIndex":1},
+        {"id":"tr-ko.u09.l02.e02","type":"selectMeaning","itemIds":["item.b_l"],"targetItemIds":["item.b_l"],"direction":"toSource","prompt":"알","choices":["al","am","ang"],"answerIndex":0},
+        {"id":"tr-ko.u09.l02.e03","type":"selectMeaning","itemIds":["item.gang"],"targetItemIds":["item.gang"],"direction":"toSource","prompt":"강","choices":["dağ","deniz","nehir"],"answerIndex":2},
+        {"id":"tr-ko.u09.l02.e04","type":"selectMeaning","itemIds":["item.bang"],"targetItemIds":["item.bang"],"direction":"toSource","prompt":"방","choices":["oda","ekmek","kapı"],"answerIndex":0},
+        {"id":"tr-ko.u09.l02.e05","type":"selectMeaning","itemIds":["item.ppang"],"targetItemIds":["item.ppang"],"direction":"toSource","prompt":"빵","choices":["oda","ekmek","et"],"answerIndex":1},
+        {"id":"tr-ko.u09.l02.e06","type":"matchPairs","itemIds":["item.gang","item.bang","item.ppang","item.san"],"targetItemIds":["item.gang","item.bang","item.ppang","item.san"],"pairs":[{"itemId":"item.gang","target":"강","source":"nehir"},{"itemId":"item.bang","target":"방","source":"oda"},{"itemId":"item.ppang","target":"빵","source":"ekmek"},{"itemId":"item.san","target":"산","source":"dağ"}]},
+        {"id":"tr-ko.u09.l02.e07","type":"selectMeaning","itemIds":["item.mul"],"targetItemIds":["item.mul"],"direction":"toSource","prompt":"물","choices":["süt","çay","su"],"answerIndex":2},
+        {"id":"tr-ko.u09.l02.e08","type":"selectMeaning","itemIds":["item.mal"],"targetItemIds":["item.mal"],"direction":"toSource","prompt":"말","choices":["at","köpek","kuş"],"answerIndex":0},
+        {"id":"tr-ko.u09.l02.e09","type":"selectMeaning","itemIds":["item.mul"],"targetItemIds":["item.mul"],"direction":"toTarget","prompt":"su","choices":["말","물","문"],"answerIndex":1},
+        {"id":"tr-ko.u09.l02.e10","type":"listenTap","itemIds":["item.mul"],"targetItemIds":["item.mul"],"answer":"물","distractors":["말","산"],"slowAudio":false},
+        {"id":"tr-ko.u09.l02.e11","type":"selectMeaning","itemIds":["item.seoul"],"targetItemIds":["item.seoul"],"direction":"toSource","prompt":"서울","choices":["Kore alfabesi","sohbet","Seul"],"answerIndex":2},
+        {"id":"tr-ko.u09.l02.e12","type":"selectMeaning","itemIds":["item.hangeul"],"targetItemIds":["item.hangeul"],"direction":"toSource","prompt":"한글","choices":["Kore alfabesi","Seul","sohbet"],"answerIndex":0},
+        {"id":"tr-ko.u09.l02.e13","type":"matchPairs","itemIds":["item.mul","item.mal","item.seoul","item.hangeul"],"targetItemIds":["item.mul","item.mal","item.seoul","item.hangeul"],"pairs":[{"itemId":"item.mul","target":"물","source":"su"},{"itemId":"item.mal","target":"말","source":"at"},{"itemId":"item.seoul","target":"서울","source":"Seul"},{"itemId":"item.hangeul","target":"한글","source":"Kore alfabesi"}]},
+        {"id":"tr-ko.u09.l02.e14","type":"listenTap","itemIds":["item.seoul"],"targetItemIds":["item.seoul"],"answer":"서울","distractors":["한글","나라"],"slowAudio":false},
+        {"id":"tr-ko.u09.l02.e15","type":"typeAnswer","itemIds":["item.bang"],"targetItemIds":["item.bang"],"direction":"toSource","prompt":"방","answers":["oda"]}
+      ]
+    },
+    {
+      "id": "tr-ko.u09.l03",
+      "order": 3,
+      "kind": "unitReview",
+      "newItemIds": [],
+      "exercises": [
+        {"id":"tr-ko.u09.l03.e01","type":"matchPairs","itemIds":["item.b_n","item.b_m","item.b_ng","item.b_l"],"targetItemIds":["item.b_n","item.b_m","item.b_ng","item.b_l"],"pairs":[{"itemId":"item.b_n","target":"안","source":"an"},{"itemId":"item.b_m","target":"암","source":"am"},{"itemId":"item.b_ng","target":"앙","source":"ang"},{"itemId":"item.b_l","target":"알","source":"al"}]},
+        {"id":"tr-ko.u09.l03.e02","type":"selectMeaning","itemIds":["item.b_m","item.c_s"],"targetItemIds":["item.b_m"],"direction":"toTarget","prompt":"sam","choices":["산","삼","상"],"answerIndex":1},
+        {"id":"tr-ko.u09.l03.e03","type":"selectMeaning","itemIds":["item.b_l","item.c_d"],"targetItemIds":["item.b_l"],"direction":"toSource","prompt":"달","choices":["dan","dam","dal"],"answerIndex":2},
+        {"id":"tr-ko.u09.l03.e04","type":"matchPairs","itemIds":["item.gang","item.bang","item.ppang","item.mun","item.mul"],"targetItemIds":["item.gang","item.bang","item.ppang","item.mun","item.mul"],"pairs":[{"itemId":"item.gang","target":"강","source":"nehir"},{"itemId":"item.bang","target":"방","source":"oda"},{"itemId":"item.ppang","target":"빵","source":"ekmek"},{"itemId":"item.mun","target":"문","source":"kapı"},{"itemId":"item.mul","target":"물","source":"su"}]},
+        {"id":"tr-ko.u09.l03.e05","type":"matchPairs","itemIds":["item.san","item.nun","item.bam","item.bom","item.mal"],"targetItemIds":["item.san","item.nun","item.bam","item.bom","item.mal"],"pairs":[{"itemId":"item.san","target":"산","source":"dağ"},{"itemId":"item.nun","target":"눈","source":"göz"},{"itemId":"item.bam","target":"밤","source":"gece"},{"itemId":"item.bom","target":"봄","source":"ilkbahar"},{"itemId":"item.mal","target":"말","source":"at"}]},
+        {"id":"tr-ko.u09.l03.e06","type":"listenTap","itemIds":["item.gang"],"targetItemIds":["item.gang"],"answer":"강","distractors":["눈","물"],"slowAudio":false},
+        {"id":"tr-ko.u09.l03.e07","type":"selectMeaning","itemIds":["item.ppang"],"targetItemIds":["item.ppang"],"direction":"toTarget","prompt":"ekmek","choices":["방","빵","봄"],"answerIndex":1},
+        {"id":"tr-ko.u09.l03.e08","type":"selectMeaning","itemIds":["item.seoul"],"targetItemIds":["item.seoul"],"direction":"toSource","prompt":"서울","choices":["Seul","ülke","şehir"],"answerIndex":0},
+        {"id":"tr-ko.u09.l03.e09","type":"listenTap","itemIds":["item.bom"],"targetItemIds":["item.bom"],"answer":"봄","distractors":["밤","물"],"slowAudio":false},
+        {"id":"tr-ko.u09.l03.e10","type":"selectMeaning","itemIds":["item.hangeul"],"targetItemIds":["item.hangeul"],"direction":"toTarget","prompt":"Kore alfabesi","choices":["한글","서울","얘기"],"answerIndex":0},
+        {"id":"tr-ko.u09.l03.e11","type":"typeAnswer","itemIds":["item.ppang"],"targetItemIds":["item.ppang"],"direction":"toSource","prompt":"빵","answers":["ekmek"]},
+        {"id":"tr-ko.u09.l03.e12","type":"typeAnswer","itemIds":["item.mul"],"targetItemIds":["item.mul"],"direction":"toSource","prompt":"물","answers":["su"]},
+        {"id":"tr-ko.u09.l03.e13","type":"typeAnswer","itemIds":["item.nun"],"targetItemIds":["item.nun"],"direction":"toSource","prompt":"눈","answers":["göz","kar"]},
+        {"id":"tr-ko.u09.l03.e14","type":"typeAnswer","itemIds":["item.eomma"],"targetItemIds":["item.eomma"],"direction":"toSource","prompt":"엄마","answers":["anne","anneciğim"]},
+        {"id":"tr-ko.u09.l03.e15","type":"typeAnswer","itemIds":["item.bam"],"targetItemIds":["item.bam"],"direction":"toSource","prompt":"밤","answers":["gece","kestane"]}
+      ]
+    }
+  ]
+}
