@@ -1,0 +1,78 @@
+{
+  "id": "tr-ko.u05",
+  "sectionId": "tr-ko.s1",
+  "order": 4,
+  "title": "Hangul: ㅐ ve ㅔ",
+  "canDo": "ㅐ ve ㅔ ile yazılan kelimeleri okuyabilirim.",
+  "guidebook": "## İki harf, tek ses\n\n- **애** = ae\n- **에** = e\n\nYazılışları farklıdır ama bugünkü Seul Korecesinde ikisi de aynı okunur: Türkçedeki **e** gibi. Koreliler de hangisinin yazılacağını kelimeyle birlikte ezberler. Bu yüzden bu iki harfi sana dinleterek sormuyoruz; yazılışına bakarak ayırt et.\n\n## Y'li olanlar\n\n- **얘** = yae\n- **예** = ye\n\nİkisi de \"ye\" gibi okunur. **얘** çok az kelimede geçer. **예** bir ünsüzden sonra çoğu zaman y'siz okunur: **시계** yazılır, **[시게]** okunur.\n\n## Şekli nasıl hatırlarım?\n\nㅐ, ㅏ ile ㅣ'nin birleşimidir; ㅔ ise ㅓ ile ㅣ'nin. Kısa çizgi ikiye çıkınca yine başa y gelir: ㅐ → ㅒ, ㅔ → ㅖ.\n\n## Kelimeler\n\n- **개** = köpek, **새** = kuş\n- **배** = gemi; armut ve karın da aynı yazılır\n- **노래** = şarkı\n- **메뉴** = menü, **가게** = dükkân\n- **시계** = saat (kol saati, duvar saati)\n- **얘기** = sohbet, konuşma",
+  "lessons": [
+    {
+      "id": "tr-ko.u05.l01",
+      "order": 1,
+      "kind": "learn",
+      "newItemIds": ["item.v_ae","item.v_e","item.gae","item.sae","item.bae","item.norae"],
+      "exercises": [
+        {"id":"tr-ko.u05.l01.e01","type":"selectMeaning","itemIds":["item.v_ae"],"targetItemIds":["item.v_ae"],"direction":"toSource","prompt":"애","choices":["ae","a","eo"],"answerIndex":0},
+        {"id":"tr-ko.u05.l01.e02","type":"selectMeaning","itemIds":["item.v_e"],"targetItemIds":["item.v_e"],"direction":"toSource","prompt":"에","choices":["o","e","i"],"answerIndex":1},
+        {"id":"tr-ko.u05.l01.e03","type":"selectMeaning","itemIds":["item.v_ae"],"targetItemIds":["item.v_ae"],"direction":"toTarget","prompt":"ae","choices":["에","아","애"],"answerIndex":2},
+        {"id":"tr-ko.u05.l01.e04","type":"selectMeaning","itemIds":["item.v_e"],"targetItemIds":["item.v_e"],"direction":"toTarget","prompt":"e","choices":["에","애","이"],"answerIndex":0},
+        {"id":"tr-ko.u05.l01.e05","type":"selectMeaning","itemIds":["item.gae"],"targetItemIds":["item.gae"],"direction":"toSource","prompt":"개","choices":["kuş","köpek","aslan"],"answerIndex":1},
+        {"id":"tr-ko.u05.l01.e06","type":"selectMeaning","itemIds":["item.sae"],"targetItemIds":["item.sae"],"direction":"toSource","prompt":"새","choices":["kuş","köpek","tilki"],"answerIndex":0},
+        {"id":"tr-ko.u05.l01.e07","type":"selectMeaning","itemIds":["item.v_ae","item.c_n"],"targetItemIds":["item.v_ae"],"direction":"toSource","prompt":"내","choices":["ne","na","nae"],"answerIndex":2},
+        {"id":"tr-ko.u05.l01.e08","type":"matchPairs","itemIds":["item.gae","item.sae","item.saja","item.yeou"],"targetItemIds":["item.gae","item.sae","item.saja","item.yeou"],"pairs":[{"itemId":"item.gae","target":"개","source":"köpek"},{"itemId":"item.sae","target":"새","source":"kuş"},{"itemId":"item.saja","target":"사자","source":"aslan"},{"itemId":"item.yeou","target":"여우","source":"tilki"}]},
+        {"id":"tr-ko.u05.l01.e09","type":"selectMeaning","itemIds":["item.bae"],"targetItemIds":["item.bae"],"direction":"toSource","prompt":"배","choices":["şarkı","gemi","şapka"],"answerIndex":1},
+        {"id":"tr-ko.u05.l01.e10","type":"selectMeaning","itemIds":["item.norae"],"targetItemIds":["item.norae"],"direction":"toSource","prompt":"노래","choices":["şarkı","ülke","gemi"],"answerIndex":0},
+        {"id":"tr-ko.u05.l01.e11","type":"listenTap","itemIds":["item.norae"],"targetItemIds":["item.norae"],"answer":"노래","distractors":["나라","누나"],"slowAudio":false},
+        {"id":"tr-ko.u05.l01.e12","type":"matchPairs","itemIds":["item.bae","item.norae","item.gae","item.sae"],"targetItemIds":["item.bae","item.norae","item.gae","item.sae"],"pairs":[{"itemId":"item.bae","target":"배","source":"gemi"},{"itemId":"item.norae","target":"노래","source":"şarkı"},{"itemId":"item.gae","target":"개","source":"köpek"},{"itemId":"item.sae","target":"새","source":"kuş"}]},
+        {"id":"tr-ko.u05.l01.e13","type":"selectMeaning","itemIds":["item.norae"],"targetItemIds":["item.norae"],"direction":"toTarget","prompt":"şarkı","choices":["나라","머리","노래"],"answerIndex":2},
+        {"id":"tr-ko.u05.l01.e14","type":"typeAnswer","itemIds":["item.gae"],"targetItemIds":["item.gae"],"direction":"toSource","prompt":"개","answers":["köpek"]},
+        {"id":"tr-ko.u05.l01.e15","type":"typeAnswer","itemIds":["item.norae"],"targetItemIds":["item.norae"],"direction":"toSource","prompt":"노래","answers":["şarkı"]}
+      ]
+    },
+    {
+      "id": "tr-ko.u05.l02",
+      "order": 2,
+      "kind": "learn",
+      "newItemIds": ["item.v_yae","item.v_ye","item.menyu","item.gage","item.sigye","item.yaegi"],
+      "exercises": [
+        {"id":"tr-ko.u05.l02.e01","type":"selectMeaning","itemIds":["item.v_ye"],"targetItemIds":["item.v_ye"],"direction":"toSource","prompt":"예","choices":["yeo","ye","yae"],"answerIndex":1},
+        {"id":"tr-ko.u05.l02.e02","type":"selectMeaning","itemIds":["item.v_yae"],"targetItemIds":["item.v_yae"],"direction":"toSource","prompt":"얘","choices":["yae","ya","ye"],"answerIndex":0},
+        {"id":"tr-ko.u05.l02.e03","type":"selectMeaning","itemIds":["item.v_ye"],"targetItemIds":["item.v_ye"],"direction":"toTarget","prompt":"ye","choices":["야","여","예"],"answerIndex":2},
+        {"id":"tr-ko.u05.l02.e04","type":"selectMeaning","itemIds":["item.menyu"],"targetItemIds":["item.menyu"],"direction":"toSource","prompt":"메뉴","choices":["menü","dükkân","meyve suyu"],"answerIndex":0},
+        {"id":"tr-ko.u05.l02.e05","type":"selectMeaning","itemIds":["item.gage"],"targetItemIds":["item.gage"],"direction":"toSource","prompt":"가게","choices":["şehir","dükkân","gemi"],"answerIndex":1},
+        {"id":"tr-ko.u05.l02.e06","type":"selectMeaning","itemIds":["item.sigye"],"targetItemIds":["item.sigye"],"direction":"toSource","prompt":"시계","choices":["harita","şapka","saat"],"answerIndex":2},
+        {"id":"tr-ko.u05.l02.e07","type":"matchPairs","itemIds":["item.menyu","item.gage","item.sigye","item.bae"],"targetItemIds":["item.menyu","item.gage","item.sigye","item.bae"],"pairs":[{"itemId":"item.menyu","target":"메뉴","source":"menü"},{"itemId":"item.gage","target":"가게","source":"dükkân"},{"itemId":"item.sigye","target":"시계","source":"saat"},{"itemId":"item.bae","target":"배","source":"gemi"}]},
+        {"id":"tr-ko.u05.l02.e08","type":"selectMeaning","itemIds":["item.gage"],"targetItemIds":["item.gage"],"direction":"toTarget","prompt":"dükkân","choices":["가게","고기","노래"],"answerIndex":0},
+        {"id":"tr-ko.u05.l02.e09","type":"selectMeaning","itemIds":["item.yaegi"],"targetItemIds":["item.yaegi"],"direction":"toSource","prompt":"얘기","choices":["şarkı","sohbet","bebek"],"answerIndex":1},
+        {"id":"tr-ko.u05.l02.e10","type":"listenTap","itemIds":["item.sigye"],"targetItemIds":["item.sigye"],"answer":"시계","distractors":["가게","메뉴"],"slowAudio":false},
+        {"id":"tr-ko.u05.l02.e11","type":"selectMeaning","itemIds":["item.yaegi"],"targetItemIds":["item.yaegi"],"direction":"toTarget","prompt":"sohbet","choices":["아기","얘기","고기"],"answerIndex":1},
+        {"id":"tr-ko.u05.l02.e12","type":"listenTap","itemIds":["item.menyu"],"targetItemIds":["item.menyu"],"answer":"메뉴","distractors":["머리","누나"],"slowAudio":false},
+        {"id":"tr-ko.u05.l02.e13","type":"matchPairs","itemIds":["item.yaegi","item.norae","item.dosi","item.menyu"],"targetItemIds":["item.yaegi","item.norae","item.dosi","item.menyu"],"pairs":[{"itemId":"item.yaegi","target":"얘기","source":"sohbet"},{"itemId":"item.norae","target":"노래","source":"şarkı"},{"itemId":"item.dosi","target":"도시","source":"şehir"},{"itemId":"item.menyu","target":"메뉴","source":"menü"}]},
+        {"id":"tr-ko.u05.l02.e14","type":"typeAnswer","itemIds":["item.sigye"],"targetItemIds":["item.sigye"],"direction":"toSource","prompt":"시계","answers":["saat"]},
+        {"id":"tr-ko.u05.l02.e15","type":"typeAnswer","itemIds":["item.gage"],"targetItemIds":["item.gage"],"direction":"toSource","prompt":"가게","answers":["dükkân","mağaza"]}
+      ]
+    },
+    {
+      "id": "tr-ko.u05.l03",
+      "order": 3,
+      "kind": "unitReview",
+      "newItemIds": [],
+      "exercises": [
+        {"id":"tr-ko.u05.l03.e01","type":"matchPairs","itemIds":["item.v_ae","item.v_e","item.v_yae","item.v_ye","item.v_eo"],"targetItemIds":["item.v_ae","item.v_e","item.v_yae","item.v_ye","item.v_eo"],"pairs":[{"itemId":"item.v_ae","target":"애","source":"ae"},{"itemId":"item.v_e","target":"에","source":"e"},{"itemId":"item.v_yae","target":"얘","source":"yae"},{"itemId":"item.v_ye","target":"예","source":"ye"},{"itemId":"item.v_eo","target":"어","source":"eo"}]},
+        {"id":"tr-ko.u05.l03.e02","type":"selectMeaning","itemIds":["item.v_e","item.c_g"],"targetItemIds":["item.v_e"],"direction":"toSource","prompt":"게","choices":["gae","geo","ge"],"answerIndex":2},
+        {"id":"tr-ko.u05.l03.e03","type":"selectMeaning","itemIds":["item.v_ae","item.c_s"],"targetItemIds":["item.v_ae"],"direction":"toTarget","prompt":"sae","choices":["세","새","사"],"answerIndex":1},
+        {"id":"tr-ko.u05.l03.e04","type":"selectMeaning","itemIds":["item.v_ae","item.c_m"],"targetItemIds":["item.v_ae"],"direction":"toSource","prompt":"매","choices":["mae","me","ma"],"answerIndex":0},
+        {"id":"tr-ko.u05.l03.e05","type":"matchPairs","itemIds":["item.gae","item.sae","item.bae","item.norae","item.yaegi"],"targetItemIds":["item.gae","item.sae","item.bae","item.norae","item.yaegi"],"pairs":[{"itemId":"item.gae","target":"개","source":"köpek"},{"itemId":"item.sae","target":"새","source":"kuş"},{"itemId":"item.bae","target":"배","source":"gemi"},{"itemId":"item.norae","target":"노래","source":"şarkı"},{"itemId":"item.yaegi","target":"얘기","source":"sohbet"}]},
+        {"id":"tr-ko.u05.l03.e06","type":"listenTap","itemIds":["item.gage"],"targetItemIds":["item.gage"],"answer":"가게","distractors":["시계","노래"],"slowAudio":false},
+        {"id":"tr-ko.u05.l03.e07","type":"typeAnswer","itemIds":["item.sae"],"targetItemIds":["item.sae"],"direction":"toSource","prompt":"새","answers":["kuş"]},
+        {"id":"tr-ko.u05.l03.e08","type":"typeAnswer","itemIds":["item.menyu"],"targetItemIds":["item.menyu"],"direction":"toSource","prompt":"메뉴","answers":["menü"]},
+        {"id":"tr-ko.u05.l03.e09","type":"selectMeaning","itemIds":["item.bae"],"targetItemIds":["item.bae"],"direction":"toSource","prompt":"배","choices":["kuş","gemi","köpek"],"answerIndex":1},
+        {"id":"tr-ko.u05.l03.e10","type":"selectMeaning","itemIds":["item.sigye"],"targetItemIds":["item.sigye"],"direction":"toTarget","prompt":"saat","choices":["시계","가게","지도"],"answerIndex":0},
+        {"id":"tr-ko.u05.l03.e11","type":"listenTap","itemIds":["item.norae"],"targetItemIds":["item.norae"],"answer":"노래","distractors":["누나","메뉴"],"slowAudio":false},
+        {"id":"tr-ko.u05.l03.e12","type":"matchPairs","itemIds":["item.menyu","item.gage","item.sigye","item.juseu"],"targetItemIds":["item.menyu","item.gage","item.sigye","item.juseu"],"pairs":[{"itemId":"item.menyu","target":"메뉴","source":"menü"},{"itemId":"item.gage","target":"가게","source":"dükkân"},{"itemId":"item.sigye","target":"시계","source":"saat"},{"itemId":"item.juseu","target":"주스","source":"meyve suyu"}]},
+        {"id":"tr-ko.u05.l03.e13","type":"selectMeaning","itemIds":["item.gae"],"targetItemIds":["item.gae"],"direction":"toTarget","prompt":"köpek","choices":["새","배","개"],"answerIndex":2},
+        {"id":"tr-ko.u05.l03.e14","type":"typeAnswer","itemIds":["item.yaegi"],"targetItemIds":["item.yaegi"],"direction":"toSource","prompt":"얘기","answers":["sohbet","konuşma","hikâye"]}
+      ]
+    }
+  ]
+}

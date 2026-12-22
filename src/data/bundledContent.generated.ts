@@ -7,10 +7,11 @@ import released from '../../content/tr-ko/released.json';
 import unit_u01 from '../../content/tr-ko/units/u01.json';
 import unit_u03 from '../../content/tr-ko/units/u03.json';
 import unit_u04 from '../../content/tr-ko/units/u04.json';
+import unit_u05 from '../../content/tr-ko/units/u05.json';
 import unit_u02 from '../../content/tr-ko/units/u02.json';
 
 export const bundledCourse = course;
 export const bundledItems = items;
 export const bundledReleased = released;
-export const bundledUnits: Record<string, unknown> = { 'u01.json': unit_u01, 'u03.json': unit_u03, 'u04.json': unit_u04, 'u02.json': unit_u02 };
+export const bundledUnits: Record<string, unknown> = { 'u01.json': unit_u01, 'u03.json': unit_u03, 'u04.json': unit_u04, 'u05.json': unit_u05, 'u02.json': unit_u02 };
 export const bundledSheets: Record<string, unknown> = {};

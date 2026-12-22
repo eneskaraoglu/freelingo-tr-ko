@@ -8,6 +8,7 @@ reviewed them yet** (CLAUDE.md "Content rules", PROGRESS.md decision 5).
 - `u03.json` – Hangul: Ünsüzler 1: ㄱ ㄴ ㄷ ㄹ ㅁ, syllable blocks and nine words.
 - `u02.json` – Merhaba!: greetings, leaving (가세요 / 계세요), 저는 … 이에요.
 - `u04.json` – Hangul: Ünsüzler 2: ㅂ ㅅ ㅈ ㅎ and ten words.
+- `u05.json` – Hangul: ㅐ ve ㅔ: ㅐ ㅔ ㅒ ㅖ and eight words.
 
 Release rule (owner, 2026-12-22): draft units may be part of internal and
 closed testing releases, but **never of a production release** before the
