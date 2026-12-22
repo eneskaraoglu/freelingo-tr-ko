@@ -1,7 +1,7 @@
 # Freelingo – Google Play store listing
 
-Texts for the first upload (2026-12-19), describing only what is in the app
-today; update "Şu an uygulamada" / "In the app today" with every content
+Texts for the next upload (content of 2026-12-22, not in Play Console yet),
+describing only what is in the app today; update "Şu an uygulamada" / "In the app today" with every content
 release. Screenshot captions come with the phone screenshots (Phase 9).
 
 Copy each block into **Play Console → Grow users → Store presence → Main
@@ -64,7 +64,7 @@ MOTİVASYON
 • İstersen günlük hatırlatma (yerel bildirim).
 
 ŞU AN UYGULAMADA
-• İlk iki ünite: Hangul ünlüleri ve selamlaşma (6 ders).
+• 10 ünite, 32 ders: Hangul alfabesinin tamamı, 100 ilk kelime ve selamlaşma.
 • Yeni üniteler güncellemelerle eklenir; bitirdiğin dersler güncellemelerde korunur.
 
 Korece sesler telefonunun metin okuma (TTS) motoruyla çalınır; telefonunda Korece ses yüklü olmalıdır.
@@ -125,7 +125,7 @@ MOTIVATION
 • Optional daily reminder (local notification).
 
 IN THE APP TODAY
-• The first two units: Hangul vowels and greetings (6 lessons).
+• 10 units, 32 lessons: the whole Hangul alphabet, 100 first words and greetings.
 • New units arrive with updates; the lessons you finished are kept.
 
 Korean is spoken by your phone's text-to-speech engine; a Korean voice must be installed on your phone.
