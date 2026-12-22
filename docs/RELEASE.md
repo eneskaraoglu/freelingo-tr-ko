@@ -9,7 +9,7 @@ A separate app in the owner's Google Play developer account, next to the
 |---|---|
 | App name | Freelingo (launcher, `appName` in `langpair.json`); store title "Freelingo: Korece Öğren" (`storeTitle`) |
 | Package (application ID) | `com.freelingo.tr.ko` – permanent after the first upload |
-| Version | 1.0.1 (versionCode 2) in closed testing since 2026-12-21; 1.1.0 (versionCode 3) built 2026-12-22, not uploaded yet; versionCode is raised for every upload |
+| Version | 1.0.1 (versionCode 2) in closed testing since 2026-12-21; 1.1.0 (versionCode 3) sent for review for closed testing (Alpha, full rollout) 2026-12-22; versionCode is raised for every upload |
 | Default language | Turkish (tr-TR) |
 | Category | Education |
 | Price | Free; no ads; no in-app purchases |

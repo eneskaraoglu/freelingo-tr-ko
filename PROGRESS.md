@@ -1,6 +1,6 @@
 # Progress
 
-Current phase: **Phase 7 – Hangul module**: units done and 1.1.0 (3) built 2026-12-22, next its upload to closed testing (owner), then the open tasks of Phases 3–5
+Current phase: **Phase 7 – Hangul module**: units done and 1.1.0 (3) sent for review for closed testing 2026-12-22, next the open tasks of Phases 3–5
 
 Rule: one task per session. Tick the box, add a log line, commit.
 
@@ -159,3 +159,4 @@ and sent for review (u02 is released):
 - 2026-12-22 – u10 Hangul: Son ünsüz 2 ve ulama – final ㄱ ㄷ ㅂ (악 앋 압), the seven final sounds, liaison and twelve words (책 밖 부엌 밥 집 앞 옷 낮 꽃 한국어 음악 있어요): 15 items, 2 learn lessons, a unit review and the section review, 60 exercises. The Hangul module (H1–H9) is complete. Draft, not reviewed by a native speaker.
 - 2026-12-22 – Ready for a closed-testing release – 10 units, 32 lessons, 146 items (46 letters, 100 words and phrases), 460 exercises; the right answer of every exercise passes the app's own grading; store listing text updated in the repo. Not done yet: a native speaker's review, a run on a device, version bump, AAB, `content:release` (freezes the new IDs and Korean texts) and the Play upload.
 - 2026-12-22 – Release 1.1.0 (versionCode 3) prepared – owner asked to prepare everything. Prebuild and `bundleRelease assembleRelease` signed with the upload key (SHA-1 49:87:D3:89…:24:9A, same as 1.0.1): `release/freelingo-tr-ko-1.1.0-3.aab` and `.apk`; `content:release` recorded (32 lessons, 146 items, schema v4), release notes in `store/listing.md`. Tried on an API 36 emulator: 1.0.1 with lesson 1 done, updated in place, progress kept; jump test (12 words), section review of u10 and lesson 3 of u08 played to the end with every answer accepted, guidebook u10 read, no crash. Not checked: Korean speech (emulator without sound), a real phone, a native speaker's review. Not uploaded, not pushed. Closed testing only.
+- 2026-12-22 – 1.1.0 (3) sent to Google for review, closed testing Alpha, full rollout, with the owner's approval; the owner added the AAB. The new Turkish store description is saved in Play Console as a draft only: its review step asks for a declaration about AI-made store assets, which is the owner's to make. Production access still needs 12 opted-in testers for 14 days (4 today).
