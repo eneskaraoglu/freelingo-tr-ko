@@ -18,6 +18,19 @@ descriptions may say that the app is free.
 
 ---
 
+## Release notes 1.1.0 (Play Console, limit 500 characters)
+
+```
+<tr-TR>
+• 8 yeni ünite: Hangul alfabesinin tamamı artık uygulamada (26 yeni ders).
+• 80'den fazla yeni kelime ve Hangul bölüm tekrarı.
+• Tekrarlarda Korece yazman istenmiyor; doğru kelimeyi seçiyorsun.
+• İlerlemen korunur.
+</tr-TR>
+```
+
+---
+
 ## Türkçe (tr-TR) – default
 
 ### Uygulama adı

@@ -14,10 +14,10 @@ describe('app identity from langpair.json', () => {
     expect(app.ios?.bundleIdentifier).toBe(langPair.packageName);
   });
 
-  it('is at version 1.0.1, versionCode 2, with the version from package.json', () => {
+  it('is at version 1.1.0, versionCode 3, with the version from package.json', () => {
     expect(app.version).toBe(pkg.version);
-    expect(pkg.version).toBe('1.0.1');
-    expect(app.android?.versionCode).toBe(2);
+    expect(pkg.version).toBe('1.1.0');
+    expect(app.android?.versionCode).toBe(3);
   });
 
   it('names the npm package after the pair', () => {
