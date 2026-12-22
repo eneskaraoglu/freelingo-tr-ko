@@ -56,7 +56,8 @@
     "tatoeba": "tsx scripts/import-tatoeba.ts",
     "review:export": "tsx scripts/review-export.ts",
     "sounds": "tsx scripts/sounds/make.ts",
-    "store:graphics": "tsx store/render-graphics.ts"
+    "store:graphics": "tsx store/render-graphics.ts",
+    "prepare": "node scripts/install-hooks.js"
   },
   "private": true,
   "engines": {

@@ -71,7 +71,7 @@ Known state after Phase 1: `content/en-tr/` is gone, so `src/data/bundledContent
 - [ ] Dev-only TTS audit screen for all Hangul-module sounds; results on Google TTS, Samsung TTS and iOS in `docs/spikes/tts-ko.md`
 
 ## Phase 6 – Git protections
-- [ ] `package.json` `prepare` → `git config core.hooksPath .githooks`; tests for `.githooks/rules.js`
+- [x] `package.json` `prepare` → `git config core.hooksPath .githooks`; tests for `.githooks/rules.js`
 - [ ] CI: `validate:content`, commit-message lint, gitleaks
 - [ ] `.claude/settings.json`: empty attribution, ask before `git push`, deny reading keystore/env files
 
@@ -148,3 +148,4 @@ and sent for review (u02 is released):
 - 2026-12-21 – First Play upload – the reset upload key became valid (Play Console upload key SHA-1 49:87:D3:89…:24:9A checked against `release/freelingo-tr-ko-1.0.1-2.aab`); 1.0.1 (2) uploaded to internal testing (AAB dropped in by the owner, the failed 1.0.0 row of 2026-12-19 removed from the draft, Turkish release notes and publishing through Claude in Chrome). 7 phone screenshots of lesson 1 taken on the emulator (release APK, status bar demo mode) and saved as 1080x1920 (9:16, white side margins) in `store/screenshots/phone/`; in Play Console: category Education, contact email, screenshots, AI asset declaration "do not label", 1.0.1 promoted to Closed testing - Alpha (all countries, tester list "Tanıdık Test Listesi"), all changes sent for Google review (the app shows its icon and name only after that review).
 - 2026-12-22 – Curriculum – `docs/curriculum-tr-ko.md`: Hangul module H1–H9 (u01, u03–u10: 36 letter items, 81 words), A1 sections Temel 1 (u02, u11–u17) and Temel 2 (u18–u25) with can-do goals, grammar and main words, Turkish speakers' difficulties, approximate TOPIK mapping, reference sheets, authoring rules for Hangul units before Phase 4. Owner decisions 5, 9, 12 and 14 recorded; Phase 7 and 8 split into one task per unit. The Korean in the plan is not reviewed by a native speaker. No content or code changed.
 - 2026-12-22 – u03 Hangul: Ünsüzler 1 – ㄱ ㄴ ㄷ ㄹ ㅁ taught as 가 나 다 라 마, plus nine words (나무 나라 고기 다리 머리 누나 어머니 구두 아기): 14 items, 2 learn lessons and a unit review, 43 exercises. Syllables with other known vowels (고, 구, 러/로, 느/누) practise reading blocks and the ㅓ/ㅗ and ㅡ/ㅜ contrasts by eye; listening uses whole words only. Second unit of `tr-ko.s1`, before u02 on the path; `contentVersion` 2. Draft, not reviewed by a native speaker; not tried on a phone.
+- 2026-12-22 – Git hooks – `npm install` (`prepare`) points git at `.githooks/`, same as `tr -> de`: commit messages and secret files are checked on every commit; `tests/githooks.test.ts`. The hooks had never been active in this checkout.
