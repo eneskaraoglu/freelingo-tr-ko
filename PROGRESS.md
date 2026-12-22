@@ -84,7 +84,7 @@ Hangul units, one per session, each passing `validate:content` (u01 = H1 is rele
 - [x] u03 – H2 Ünsüzler 1 (ㄱ ㄴ ㄷ ㄹ ㅁ)
 - [x] u04 – H3 Ünsüzler 2 (ㅂ ㅅ ㅈ ㅎ)
 - [x] u05 – H4 ㅐ ve ㅔ (ㅐ ㅔ ㅒ ㅖ)
-- [ ] u06 – H5 Soluklu ünsüzler (ㅋ ㅌ ㅍ ㅊ)
+- [x] u06 – H5 Soluklu ünsüzler (ㅋ ㅌ ㅍ ㅊ)
 - [ ] u07 – H6 Sert ünsüzler (ㄲ ㄸ ㅃ ㅆ ㅉ)
 - [ ] u08 – H7 Bileşik ünlüler (ㅘ ㅝ ㅟ ㅢ ㅚ ㅙ ㅞ)
 - [ ] u09 – H8 Son ünsüz 1 (final ㄴ ㅁ ㅇ ㄹ)
@@ -152,3 +152,4 @@ and sent for review (u02 is released):
 - 2026-12-22 – Generated reviews for Hangul – owner asked to continue up to a releasable version. Generated review, practice and jump exercises no longer ask the learner to type Korean (`needsOwnKeyboard` in the language profile: choose the word instead; the Settings switch stays in Phase 4), never ask a single letter by ear, and never offer a word with the same text or meaning as a wrong choice or pair (SPEC §6.8). The review sheet names the course's languages. 10 new tests with the hooks.
 - 2026-12-22 – u04 Hangul: Ünsüzler 2 – ㅂ ㅅ ㅈ ㅎ as 바 사 자 하 and ten words (바다 버스 사자 모자 바지 지도 하나 아버지 주스 도시): 14 items, 2 learn lessons and a unit review, 44 exercises. Draft, not reviewed by a native speaker.
 - 2026-12-22 – u05 Hangul: ㅐ ve ㅔ – ㅐ ㅔ ㅒ ㅖ and eight words (개 새 배 노래 메뉴 가게 시계 얘기): 12 items, 2 learn lessons and a unit review, 44 exercises. ㅐ/ㅔ are contrasted by eye only. Draft, not reviewed by a native speaker.
+- 2026-12-22 – u06 Hangul: Soluklu ünsüzler – ㅋ ㅌ ㅍ ㅊ and nine words (코 커피 토마토 포도 치마 차 기차 카드 피자): 13 items, 2 learn lessons and a unit review, 45 exercises. Plain/aspirated pairs are contrasted by eye only until the TTS audit. Draft, not reviewed by a native speaker.

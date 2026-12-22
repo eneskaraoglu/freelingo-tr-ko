@@ -1,0 +1,79 @@
+{
+  "id": "tr-ko.u06",
+  "sectionId": "tr-ko.s1",
+  "order": 5,
+  "title": "Hangul: Soluklu ünsüzler",
+  "canDo": "Soluklu ünsüzleri yalın olanlardan ayırabilirim.",
+  "guidebook": "## Bir çizgi daha, bir nefes daha\n\nDört yalın ünsüzün **soluklu** bir eşi vardır. Söylerken ağızdan belirgin bir nefes çıkar:\n\n- **가** (ga) → **카** (ka)\n- **다** (da) → **타** (ta)\n- **바** (ba) → **파** (pa)\n- **자** (ja) → **차** (cha)\n\n## Türkçeyle karşılaştır\n\nTürkçede kelime başındaki **k, t, p, ç** zaten hafif solukludur: \"kapı\", \"tatlı\", \"para\", \"çay\". Korecedeki soluklu ünsüzler bunlara çok yakındır, yalnızca nefes biraz daha güçlüdür.\n\nElini ağzının önüne tut: **카** derken nefesi hissetmelisin, **가** derken çok daha az.\n\n## Okunuş yazımı\n\n**ch** Türkçedeki **ç** sesidir: **차** = \"ça\".\n\n## Kelimeler\n\n- **커피** = kahve, **차** = çay; araba da aynı yazılır\n- **토마토** = domates, **포도** = üzüm, **피자** = pizza\n- **코** = burun\n- **치마** = etek\n- **기차** = tren\n- **카드** = kart",
+  "lessons": [
+    {
+      "id": "tr-ko.u06.l01",
+      "order": 1,
+      "kind": "learn",
+      "newItemIds": ["item.c_k","item.c_t","item.c_p","item.c_ch","item.ko","item.keopi","item.tomato"],
+      "exercises": [
+        {"id":"tr-ko.u06.l01.e01","type":"selectMeaning","itemIds":["item.c_k"],"targetItemIds":["item.c_k"],"direction":"toSource","prompt":"카","choices":["ka","ga","na"],"answerIndex":0},
+        {"id":"tr-ko.u06.l01.e02","type":"selectMeaning","itemIds":["item.c_t"],"targetItemIds":["item.c_t"],"direction":"toSource","prompt":"타","choices":["da","ta","ra"],"answerIndex":1},
+        {"id":"tr-ko.u06.l01.e03","type":"selectMeaning","itemIds":["item.c_p"],"targetItemIds":["item.c_p"],"direction":"toSource","prompt":"파","choices":["ba","ma","pa"],"answerIndex":2},
+        {"id":"tr-ko.u06.l01.e04","type":"selectMeaning","itemIds":["item.c_ch"],"targetItemIds":["item.c_ch"],"direction":"toSource","prompt":"차","choices":["cha","ja","sa"],"answerIndex":0},
+        {"id":"tr-ko.u06.l01.e05","type":"matchPairs","itemIds":["item.c_k","item.c_t","item.c_p","item.c_ch"],"targetItemIds":["item.c_k","item.c_t","item.c_p","item.c_ch"],"pairs":[{"itemId":"item.c_k","target":"카","source":"ka"},{"itemId":"item.c_t","target":"타","source":"ta"},{"itemId":"item.c_p","target":"파","source":"pa"},{"itemId":"item.c_ch","target":"차","source":"cha"}]},
+        {"id":"tr-ko.u06.l01.e06","type":"selectMeaning","itemIds":["item.c_k"],"targetItemIds":["item.c_k"],"direction":"toTarget","prompt":"ka","choices":["가","카","다"],"answerIndex":1},
+        {"id":"tr-ko.u06.l01.e07","type":"selectMeaning","itemIds":["item.c_t"],"targetItemIds":["item.c_t"],"direction":"toTarget","prompt":"ta","choices":["다","파","타"],"answerIndex":2},
+        {"id":"tr-ko.u06.l01.e08","type":"selectMeaning","itemIds":["item.ko"],"targetItemIds":["item.ko"],"direction":"toSource","prompt":"코","choices":["burun","baş","bacak"],"answerIndex":0},
+        {"id":"tr-ko.u06.l01.e09","type":"selectMeaning","itemIds":["item.keopi"],"targetItemIds":["item.keopi"],"direction":"toSource","prompt":"커피","choices":["meyve suyu","kahve","süt"],"answerIndex":1},
+        {"id":"tr-ko.u06.l01.e10","type":"selectMeaning","itemIds":["item.tomato"],"targetItemIds":["item.tomato"],"direction":"toSource","prompt":"토마토","choices":["et","salatalık","domates"],"answerIndex":2},
+        {"id":"tr-ko.u06.l01.e11","type":"listenTap","itemIds":["item.keopi"],"targetItemIds":["item.keopi"],"answer":"커피","distractors":["우유","주스"],"slowAudio":false},
+        {"id":"tr-ko.u06.l01.e12","type":"selectMeaning","itemIds":["item.ko"],"targetItemIds":["item.ko"],"direction":"toTarget","prompt":"burun","choices":["코","머리","다리"],"answerIndex":0},
+        {"id":"tr-ko.u06.l01.e13","type":"matchPairs","itemIds":["item.ko","item.keopi","item.tomato","item.oi"],"targetItemIds":["item.ko","item.keopi","item.tomato","item.oi"],"pairs":[{"itemId":"item.ko","target":"코","source":"burun"},{"itemId":"item.keopi","target":"커피","source":"kahve"},{"itemId":"item.tomato","target":"토마토","source":"domates"},{"itemId":"item.oi","target":"오이","source":"salatalık"}]},
+        {"id":"tr-ko.u06.l01.e14","type":"selectMeaning","itemIds":["item.c_p","item.v_o"],"targetItemIds":["item.c_p"],"direction":"toSource","prompt":"포","choices":["bo","po","ko"],"answerIndex":1},
+        {"id":"tr-ko.u06.l01.e15","type":"typeAnswer","itemIds":["item.keopi"],"targetItemIds":["item.keopi"],"direction":"toSource","prompt":"커피","answers":["kahve"]}
+      ]
+    },
+    {
+      "id": "tr-ko.u06.l02",
+      "order": 2,
+      "kind": "learn",
+      "newItemIds": ["item.podo","item.chima","item.cha","item.gicha","item.kadeu","item.pija"],
+      "exercises": [
+        {"id":"tr-ko.u06.l02.e01","type":"selectMeaning","itemIds":["item.podo"],"targetItemIds":["item.podo"],"direction":"toSource","prompt":"포도","choices":["üzüm","domates","harita"],"answerIndex":0},
+        {"id":"tr-ko.u06.l02.e02","type":"selectMeaning","itemIds":["item.chima"],"targetItemIds":["item.chima"],"direction":"toSource","prompt":"치마","choices":["pantolon","etek","şapka"],"answerIndex":1},
+        {"id":"tr-ko.u06.l02.e03","type":"matchPairs","itemIds":["item.podo","item.chima","item.tomato","item.baji"],"targetItemIds":["item.podo","item.chima","item.tomato","item.baji"],"pairs":[{"itemId":"item.podo","target":"포도","source":"üzüm"},{"itemId":"item.chima","target":"치마","source":"etek"},{"itemId":"item.tomato","target":"토마토","source":"domates"},{"itemId":"item.baji","target":"바지","source":"pantolon"}]},
+        {"id":"tr-ko.u06.l02.e04","type":"selectMeaning","itemIds":["item.gicha"],"targetItemIds":["item.gicha"],"direction":"toSource","prompt":"기차","choices":["otobüs","gemi","tren"],"answerIndex":2},
+        {"id":"tr-ko.u06.l02.e05","type":"selectMeaning","itemIds":["item.cha"],"targetItemIds":["item.cha"],"direction":"toSource","prompt":"차","choices":["çay","kahve","meyve suyu"],"answerIndex":0},
+        {"id":"tr-ko.u06.l02.e06","type":"selectMeaning","itemIds":["item.cha"],"targetItemIds":["item.cha"],"direction":"toTarget","prompt":"çay","choices":["커피","차","우유"],"answerIndex":1},
+        {"id":"tr-ko.u06.l02.e07","type":"selectMeaning","itemIds":["item.kadeu"],"targetItemIds":["item.kadeu"],"direction":"toSource","prompt":"카드","choices":["harita","saat","kart"],"answerIndex":2},
+        {"id":"tr-ko.u06.l02.e08","type":"selectMeaning","itemIds":["item.pija"],"targetItemIds":["item.pija"],"direction":"toSource","prompt":"피자","choices":["pizza","et","domates"],"answerIndex":0},
+        {"id":"tr-ko.u06.l02.e09","type":"listenTap","itemIds":["item.gicha"],"targetItemIds":["item.gicha"],"answer":"기차","distractors":["버스","치마"],"slowAudio":false},
+        {"id":"tr-ko.u06.l02.e10","type":"matchPairs","itemIds":["item.cha","item.gicha","item.kadeu","item.pija","item.podo"],"targetItemIds":["item.cha","item.gicha","item.kadeu","item.pija","item.podo"],"pairs":[{"itemId":"item.cha","target":"차","source":"çay"},{"itemId":"item.gicha","target":"기차","source":"tren"},{"itemId":"item.kadeu","target":"카드","source":"kart"},{"itemId":"item.pija","target":"피자","source":"pizza"},{"itemId":"item.podo","target":"포도","source":"üzüm"}]},
+        {"id":"tr-ko.u06.l02.e11","type":"selectMeaning","itemIds":["item.kadeu"],"targetItemIds":["item.kadeu"],"direction":"toTarget","prompt":"kart","choices":["구두","카드","코"],"answerIndex":1},
+        {"id":"tr-ko.u06.l02.e12","type":"listenTap","itemIds":["item.podo"],"targetItemIds":["item.podo"],"answer":"포도","distractors":["토마토","모자"],"slowAudio":false},
+        {"id":"tr-ko.u06.l02.e13","type":"selectMeaning","itemIds":["item.chima"],"targetItemIds":["item.chima"],"direction":"toTarget","prompt":"etek","choices":["바지","모자","치마"],"answerIndex":2},
+        {"id":"tr-ko.u06.l02.e14","type":"typeAnswer","itemIds":["item.chima"],"targetItemIds":["item.chima"],"direction":"toSource","prompt":"치마","answers":["etek"]},
+        {"id":"tr-ko.u06.l02.e15","type":"typeAnswer","itemIds":["item.gicha"],"targetItemIds":["item.gicha"],"direction":"toSource","prompt":"기차","answers":["tren"]}
+      ]
+    },
+    {
+      "id": "tr-ko.u06.l03",
+      "order": 3,
+      "kind": "unitReview",
+      "newItemIds": [],
+      "exercises": [
+        {"id":"tr-ko.u06.l03.e01","type":"matchPairs","itemIds":["item.c_k","item.c_t","item.c_p","item.c_ch","item.c_j"],"targetItemIds":["item.c_k","item.c_t","item.c_p","item.c_ch","item.c_j"],"pairs":[{"itemId":"item.c_k","target":"카","source":"ka"},{"itemId":"item.c_t","target":"타","source":"ta"},{"itemId":"item.c_p","target":"파","source":"pa"},{"itemId":"item.c_ch","target":"차","source":"cha"},{"itemId":"item.c_j","target":"자","source":"ja"}]},
+        {"id":"tr-ko.u06.l03.e02","type":"selectMeaning","itemIds":["item.c_ch","item.v_u"],"targetItemIds":["item.c_ch"],"direction":"toTarget","prompt":"chu","choices":["주","추","쿠"],"answerIndex":1},
+        {"id":"tr-ko.u06.l03.e03","type":"selectMeaning","itemIds":["item.c_t","item.v_eo"],"targetItemIds":["item.c_t"],"direction":"toSource","prompt":"터","choices":["to","deo","teo"],"answerIndex":2},
+        {"id":"tr-ko.u06.l03.e04","type":"selectMeaning","itemIds":["item.c_k","item.v_eu"],"targetItemIds":["item.c_k"],"direction":"toSource","prompt":"크","choices":["keu","ku","geu"],"answerIndex":0},
+        {"id":"tr-ko.u06.l03.e05","type":"matchPairs","itemIds":["item.ko","item.keopi","item.tomato","item.podo","item.pija"],"targetItemIds":["item.ko","item.keopi","item.tomato","item.podo","item.pija"],"pairs":[{"itemId":"item.ko","target":"코","source":"burun"},{"itemId":"item.keopi","target":"커피","source":"kahve"},{"itemId":"item.tomato","target":"토마토","source":"domates"},{"itemId":"item.podo","target":"포도","source":"üzüm"},{"itemId":"item.pija","target":"피자","source":"pizza"}]},
+        {"id":"tr-ko.u06.l03.e06","type":"listenTap","itemIds":["item.tomato"],"targetItemIds":["item.tomato"],"answer":"토마토","distractors":["포도","커피"],"slowAudio":false},
+        {"id":"tr-ko.u06.l03.e07","type":"typeAnswer","itemIds":["item.cha"],"targetItemIds":["item.cha"],"direction":"toSource","prompt":"차","answers":["çay","araba"]},
+        {"id":"tr-ko.u06.l03.e08","type":"typeAnswer","itemIds":["item.tomato"],"targetItemIds":["item.tomato"],"direction":"toSource","prompt":"토마토","answers":["domates"]},
+        {"id":"tr-ko.u06.l03.e09","type":"selectMeaning","itemIds":["item.gicha"],"targetItemIds":["item.gicha"],"direction":"toTarget","prompt":"tren","choices":["배","버스","기차"],"answerIndex":2},
+        {"id":"tr-ko.u06.l03.e10","type":"selectMeaning","itemIds":["item.chima"],"targetItemIds":["item.chima"],"direction":"toSource","prompt":"치마","choices":["etek","pantolon","ayakkabı"],"answerIndex":0},
+        {"id":"tr-ko.u06.l03.e11","type":"listenTap","itemIds":["item.kadeu","item.keopi"],"targetItemIds":["item.kadeu","item.keopi"],"answer":"카드 커피","distractors":["피자","치마"],"slowAudio":false},
+        {"id":"tr-ko.u06.l03.e12","type":"matchPairs","itemIds":["item.chima","item.gicha","item.kadeu","item.cha"],"targetItemIds":["item.chima","item.gicha","item.kadeu","item.cha"],"pairs":[{"itemId":"item.chima","target":"치마","source":"etek"},{"itemId":"item.gicha","target":"기차","source":"tren"},{"itemId":"item.kadeu","target":"카드","source":"kart"},{"itemId":"item.cha","target":"차","source":"çay"}]},
+        {"id":"tr-ko.u06.l03.e13","type":"selectMeaning","itemIds":["item.podo"],"targetItemIds":["item.podo"],"direction":"toSource","prompt":"포도","choices":["domates","üzüm","pizza"],"answerIndex":1},
+        {"id":"tr-ko.u06.l03.e14","type":"typeAnswer","itemIds":["item.ko"],"targetItemIds":["item.ko"],"direction":"toSource","prompt":"코","answers":["burun"]},
+        {"id":"tr-ko.u06.l03.e15","type":"typeAnswer","itemIds":["item.pija"],"targetItemIds":["item.pija"],"direction":"toSource","prompt":"피자","answers":["pizza"]}
+      ]
+    }
+  ]
+}
