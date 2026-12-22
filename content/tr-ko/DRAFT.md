@@ -10,6 +10,7 @@ reviewed them yet** (CLAUDE.md "Content rules", PROGRESS.md decision 5).
 - `u04.json` – Hangul: Ünsüzler 2: ㅂ ㅅ ㅈ ㅎ and ten words.
 - `u05.json` – Hangul: ㅐ ve ㅔ: ㅐ ㅔ ㅒ ㅖ and eight words.
 - `u06.json` – Hangul: Soluklu ünsüzler: ㅋ ㅌ ㅍ ㅊ and nine words.
+- `u07.json` – Hangul: Sert ünsüzler: ㄲ ㄸ ㅃ ㅆ ㅉ and nine words.
 
 Release rule (owner, 2026-12-22): draft units may be part of internal and
 closed testing releases, but **never of a production release** before the

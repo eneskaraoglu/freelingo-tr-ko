@@ -1,0 +1,78 @@
+{
+  "id": "tr-ko.u07",
+  "sectionId": "tr-ko.s1",
+  "order": 6,
+  "title": "Hangul: Sert ünsüzler",
+  "canDo": "Sert ünsüzleri tanıyıp okuyabilirim.",
+  "guidebook": "## İkiz harfler\n\nBeş ünsüz iki kez yazılınca **sert** okunur:\n\n- **까** = kka\n- **따** = tta\n- **빠** = ppa\n- **싸** = ssa\n- **짜** = jja\n\n## Nasıl söylenir?\n\nBoğazını kısa bir an sıkıp sesi **nefessiz** bırak. Türkçede \"dikkat\", \"hatta\", \"hoppa\" derken ortadaki çift ünsüz bu sese iyi bir başlangıç noktasıdır.\n\n## Üç kardeş\n\nArtık üçünü de biliyorsun:\n\n- **가** yalın: yumuşak, az nefesli\n- **카** soluklu: güçlü nefesli\n- **까** sert: gergin, nefessiz\n\nKulağın bu farka zamanla alışır. Önce yazılışlarını ayırt etmen yeterli.\n\n## Aile sözleri\n\n- **아빠** = baba (samimi); **아버지** daha kibardır.\n- **오빠** = ağabey: kadınlar kendi ağabeyleri için kullanır.\n- **아저씨** = amca: akraba olmayan orta yaşlı erkekler için.\n\n## Kelimeler\n\n- **토끼** = tavşan, **꼬리** = kuyruk\n- **찌개** = güveç: baharatlı, sulu Kore yemeği\n- **또** = yine\n- **싸요** = ucuz, **짜요** = tuzlu",
+  "lessons": [
+    {
+      "id": "tr-ko.u07.l01",
+      "order": 1,
+      "kind": "learn",
+      "newItemIds": ["item.c_kk","item.c_tt","item.c_pp","item.c_ss","item.c_jj","item.appa","item.oppa"],
+      "exercises": [
+        {"id":"tr-ko.u07.l01.e01","type":"selectMeaning","itemIds":["item.c_kk"],"targetItemIds":["item.c_kk"],"direction":"toSource","prompt":"까","choices":["ga","kka","ka"],"answerIndex":1},
+        {"id":"tr-ko.u07.l01.e02","type":"selectMeaning","itemIds":["item.c_tt"],"targetItemIds":["item.c_tt"],"direction":"toSource","prompt":"따","choices":["tta","ta","da"],"answerIndex":0},
+        {"id":"tr-ko.u07.l01.e03","type":"selectMeaning","itemIds":["item.c_pp"],"targetItemIds":["item.c_pp"],"direction":"toSource","prompt":"빠","choices":["pa","ba","ppa"],"answerIndex":2},
+        {"id":"tr-ko.u07.l01.e04","type":"selectMeaning","itemIds":["item.c_ss"],"targetItemIds":["item.c_ss"],"direction":"toTarget","prompt":"ssa","choices":["사","싸","자"],"answerIndex":1},
+        {"id":"tr-ko.u07.l01.e05","type":"selectMeaning","itemIds":["item.c_jj"],"targetItemIds":["item.c_jj"],"direction":"toSource","prompt":"짜","choices":["jja","ja","cha"],"answerIndex":0},
+        {"id":"tr-ko.u07.l01.e06","type":"matchPairs","itemIds":["item.c_kk","item.c_tt","item.c_pp","item.c_ss","item.c_jj"],"targetItemIds":["item.c_kk","item.c_tt","item.c_pp","item.c_ss","item.c_jj"],"pairs":[{"itemId":"item.c_kk","target":"까","source":"kka"},{"itemId":"item.c_tt","target":"따","source":"tta"},{"itemId":"item.c_pp","target":"빠","source":"ppa"},{"itemId":"item.c_ss","target":"싸","source":"ssa"},{"itemId":"item.c_jj","target":"짜","source":"jja"}]},
+        {"id":"tr-ko.u07.l01.e07","type":"selectMeaning","itemIds":["item.c_kk"],"targetItemIds":["item.c_kk"],"direction":"toTarget","prompt":"kka","choices":["가","카","까"],"answerIndex":2},
+        {"id":"tr-ko.u07.l01.e08","type":"selectMeaning","itemIds":["item.appa"],"targetItemIds":["item.appa"],"direction":"toSource","prompt":"아빠","choices":["baba","anne","abla"],"answerIndex":0},
+        {"id":"tr-ko.u07.l01.e09","type":"selectMeaning","itemIds":["item.oppa"],"targetItemIds":["item.oppa"],"direction":"toSource","prompt":"오빠","choices":["abla","ağabey","bebek"],"answerIndex":1},
+        {"id":"tr-ko.u07.l01.e10","type":"matchPairs","itemIds":["item.appa","item.oppa","item.eomeoni","item.nuna"],"targetItemIds":["item.appa","item.oppa","item.eomeoni","item.nuna"],"pairs":[{"itemId":"item.appa","target":"아빠","source":"baba"},{"itemId":"item.oppa","target":"오빠","source":"ağabey"},{"itemId":"item.eomeoni","target":"어머니","source":"anne"},{"itemId":"item.nuna","target":"누나","source":"abla"}]},
+        {"id":"tr-ko.u07.l01.e11","type":"selectMeaning","itemIds":["item.oppa"],"targetItemIds":["item.oppa"],"direction":"toTarget","prompt":"ağabey","choices":["누나","아빠","오빠"],"answerIndex":2},
+        {"id":"tr-ko.u07.l01.e12","type":"selectMeaning","itemIds":["item.c_tt","item.v_eo"],"targetItemIds":["item.c_tt"],"direction":"toTarget","prompt":"tteo","choices":["떠","터","더"],"answerIndex":0},
+        {"id":"tr-ko.u07.l01.e13","type":"listenTap","itemIds":["item.appa"],"targetItemIds":["item.appa"],"answer":"아빠","distractors":["오빠","어머니"],"slowAudio":false},
+        {"id":"tr-ko.u07.l01.e14","type":"selectMeaning","itemIds":["item.c_pp","item.v_o"],"targetItemIds":["item.c_pp"],"direction":"toSource","prompt":"뽀","choices":["bo","ppo","po"],"answerIndex":1},
+        {"id":"tr-ko.u07.l01.e15","type":"typeAnswer","itemIds":["item.oppa"],"targetItemIds":["item.oppa"],"direction":"toSource","prompt":"오빠","answers":["ağabey","abi"]}
+      ]
+    },
+    {
+      "id": "tr-ko.u07.l02",
+      "order": 2,
+      "kind": "learn",
+      "newItemIds": ["item.tokki","item.kkori","item.ajeossi","item.jjigae","item.tto","item.ssayo","item.jjayo"],
+      "exercises": [
+        {"id":"tr-ko.u07.l02.e01","type":"selectMeaning","itemIds":["item.tokki"],"targetItemIds":["item.tokki"],"direction":"toSource","prompt":"토끼","choices":["tavşan","tilki","köpek"],"answerIndex":0},
+        {"id":"tr-ko.u07.l02.e02","type":"selectMeaning","itemIds":["item.kkori"],"targetItemIds":["item.kkori"],"direction":"toSource","prompt":"꼬리","choices":["burun","kuyruk","bacak"],"answerIndex":1},
+        {"id":"tr-ko.u07.l02.e03","type":"matchPairs","itemIds":["item.tokki","item.kkori","item.yeou","item.ko"],"targetItemIds":["item.tokki","item.kkori","item.yeou","item.ko"],"pairs":[{"itemId":"item.tokki","target":"토끼","source":"tavşan"},{"itemId":"item.kkori","target":"꼬리","source":"kuyruk"},{"itemId":"item.yeou","target":"여우","source":"tilki"},{"itemId":"item.ko","target":"코","source":"burun"}]},
+        {"id":"tr-ko.u07.l02.e04","type":"selectMeaning","itemIds":["item.ajeossi"],"targetItemIds":["item.ajeossi"],"direction":"toSource","prompt":"아저씨","choices":["ağabey","bebek","amca"],"answerIndex":2},
+        {"id":"tr-ko.u07.l02.e05","type":"selectMeaning","itemIds":["item.jjigae"],"targetItemIds":["item.jjigae"],"direction":"toSource","prompt":"찌개","choices":["güveç","pizza","et"],"answerIndex":0},
+        {"id":"tr-ko.u07.l02.e06","type":"selectMeaning","itemIds":["item.jjigae"],"targetItemIds":["item.jjigae"],"direction":"toTarget","prompt":"güveç","choices":["가게","찌개","시계"],"answerIndex":1},
+        {"id":"tr-ko.u07.l02.e07","type":"selectMeaning","itemIds":["item.tto"],"targetItemIds":["item.tto"],"direction":"toSource","prompt":"또","choices":["bir","sohbet","yine"],"answerIndex":2},
+        {"id":"tr-ko.u07.l02.e08","type":"selectMeaning","itemIds":["item.ssayo"],"targetItemIds":["item.ssayo"],"direction":"toSource","prompt":"싸요","choices":["ucuz","tuzlu","yine"],"answerIndex":0},
+        {"id":"tr-ko.u07.l02.e09","type":"selectMeaning","itemIds":["item.jjayo"],"targetItemIds":["item.jjayo"],"direction":"toSource","prompt":"짜요","choices":["ucuz","tuzlu","bir"],"answerIndex":1},
+        {"id":"tr-ko.u07.l02.e10","type":"matchPairs","itemIds":["item.ssayo","item.jjayo","item.tto","item.jjigae"],"targetItemIds":["item.ssayo","item.jjayo","item.tto","item.jjigae"],"pairs":[{"itemId":"item.ssayo","target":"싸요","source":"ucuz"},{"itemId":"item.jjayo","target":"짜요","source":"tuzlu"},{"itemId":"item.tto","target":"또","source":"yine"},{"itemId":"item.jjigae","target":"찌개","source":"güveç"}]},
+        {"id":"tr-ko.u07.l02.e11","type":"listenTap","itemIds":["item.tokki"],"targetItemIds":["item.tokki"],"answer":"토끼","distractors":["꼬리","포도"],"slowAudio":false},
+        {"id":"tr-ko.u07.l02.e12","type":"selectMeaning","itemIds":["item.ssayo"],"targetItemIds":["item.ssayo"],"direction":"toTarget","prompt":"ucuz","choices":["짜요","또","싸요"],"answerIndex":2},
+        {"id":"tr-ko.u07.l02.e13","type":"listenTap","itemIds":["item.ajeossi"],"targetItemIds":["item.ajeossi"],"answer":"아저씨","distractors":["아버지","어머니"],"slowAudio":false},
+        {"id":"tr-ko.u07.l02.e14","type":"typeAnswer","itemIds":["item.tokki"],"targetItemIds":["item.tokki"],"direction":"toSource","prompt":"토끼","answers":["tavşan"]},
+        {"id":"tr-ko.u07.l02.e15","type":"typeAnswer","itemIds":["item.kkori"],"targetItemIds":["item.kkori"],"direction":"toSource","prompt":"꼬리","answers":["kuyruk"]}
+      ]
+    },
+    {
+      "id": "tr-ko.u07.l03",
+      "order": 3,
+      "kind": "unitReview",
+      "newItemIds": [],
+      "exercises": [
+        {"id":"tr-ko.u07.l03.e01","type":"matchPairs","itemIds":["item.c_kk","item.c_tt","item.c_pp","item.c_ss","item.c_jj"],"targetItemIds":["item.c_kk","item.c_tt","item.c_pp","item.c_ss","item.c_jj"],"pairs":[{"itemId":"item.c_kk","target":"까","source":"kka"},{"itemId":"item.c_tt","target":"따","source":"tta"},{"itemId":"item.c_pp","target":"빠","source":"ppa"},{"itemId":"item.c_ss","target":"싸","source":"ssa"},{"itemId":"item.c_jj","target":"짜","source":"jja"}]},
+        {"id":"tr-ko.u07.l03.e02","type":"selectMeaning","itemIds":["item.c_kk","item.v_o"],"targetItemIds":["item.c_kk"],"direction":"toTarget","prompt":"kko","choices":["고","코","꼬"],"answerIndex":2},
+        {"id":"tr-ko.u07.l03.e03","type":"selectMeaning","itemIds":["item.c_ss","item.v_eu"],"targetItemIds":["item.c_ss"],"direction":"toSource","prompt":"쓰","choices":["sseu","seu","ssu"],"answerIndex":0},
+        {"id":"tr-ko.u07.l03.e04","type":"selectMeaning","itemIds":["item.c_jj","item.v_i"],"targetItemIds":["item.c_jj"],"direction":"toSource","prompt":"찌","choices":["ji","jji","chi"],"answerIndex":1},
+        {"id":"tr-ko.u07.l03.e05","type":"matchPairs","itemIds":["item.appa","item.oppa","item.ajeossi","item.tokki","item.kkori"],"targetItemIds":["item.appa","item.oppa","item.ajeossi","item.tokki","item.kkori"],"pairs":[{"itemId":"item.appa","target":"아빠","source":"baba"},{"itemId":"item.oppa","target":"오빠","source":"ağabey"},{"itemId":"item.ajeossi","target":"아저씨","source":"amca"},{"itemId":"item.tokki","target":"토끼","source":"tavşan"},{"itemId":"item.kkori","target":"꼬리","source":"kuyruk"}]},
+        {"id":"tr-ko.u07.l03.e06","type":"typeAnswer","itemIds":["item.appa"],"targetItemIds":["item.appa"],"direction":"toSource","prompt":"아빠","answers":["baba","babacığım"]},
+        {"id":"tr-ko.u07.l03.e07","type":"typeAnswer","itemIds":["item.jjigae"],"targetItemIds":["item.jjigae"],"direction":"toSource","prompt":"찌개","answers":["güveç","yahni"]},
+        {"id":"tr-ko.u07.l03.e08","type":"listenTap","itemIds":["item.kkori"],"targetItemIds":["item.kkori"],"answer":"꼬리","distractors":["토끼","머리"],"slowAudio":false},
+        {"id":"tr-ko.u07.l03.e09","type":"selectMeaning","itemIds":["item.jjayo"],"targetItemIds":["item.jjayo"],"direction":"toTarget","prompt":"tuzlu","choices":["싸요","짜요","또"],"answerIndex":1},
+        {"id":"tr-ko.u07.l03.e10","type":"selectMeaning","itemIds":["item.ajeossi"],"targetItemIds":["item.ajeossi"],"direction":"toSource","prompt":"아저씨","choices":["amca","bebek","ağabey"],"answerIndex":0},
+        {"id":"tr-ko.u07.l03.e11","type":"listenTap","itemIds":["item.tokki","item.oppa"],"targetItemIds":["item.tokki","item.oppa"],"answer":"토끼 오빠","distractors":["아빠","아기"],"slowAudio":false},
+        {"id":"tr-ko.u07.l03.e12","type":"matchPairs","itemIds":["item.ssayo","item.jjayo","item.jjigae","item.tto"],"targetItemIds":["item.ssayo","item.jjayo","item.jjigae","item.tto"],"pairs":[{"itemId":"item.ssayo","target":"싸요","source":"ucuz"},{"itemId":"item.jjayo","target":"짜요","source":"tuzlu"},{"itemId":"item.jjigae","target":"찌개","source":"güveç"},{"itemId":"item.tto","target":"또","source":"yine"}]},
+        {"id":"tr-ko.u07.l03.e13","type":"typeAnswer","itemIds":["item.tto"],"targetItemIds":["item.tto"],"direction":"toSource","prompt":"또","answers":["yine","tekrar"]},
+        {"id":"tr-ko.u07.l03.e14","type":"typeAnswer","itemIds":["item.ssayo"],"targetItemIds":["item.ssayo"],"direction":"toSource","prompt":"싸요","answers":["ucuz"]}
+      ]
+    }
+  ]
+}

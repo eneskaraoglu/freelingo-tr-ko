@@ -85,7 +85,7 @@ Hangul units, one per session, each passing `validate:content` (u01 = H1 is rele
 - [x] u04 – H3 Ünsüzler 2 (ㅂ ㅅ ㅈ ㅎ)
 - [x] u05 – H4 ㅐ ve ㅔ (ㅐ ㅔ ㅒ ㅖ)
 - [x] u06 – H5 Soluklu ünsüzler (ㅋ ㅌ ㅍ ㅊ)
-- [ ] u07 – H6 Sert ünsüzler (ㄲ ㄸ ㅃ ㅆ ㅉ)
+- [x] u07 – H6 Sert ünsüzler (ㄲ ㄸ ㅃ ㅆ ㅉ)
 - [ ] u08 – H7 Bileşik ünlüler (ㅘ ㅝ ㅟ ㅢ ㅚ ㅙ ㅞ)
 - [ ] u09 – H8 Son ünsüz 1 (final ㄴ ㅁ ㅇ ㄹ)
 - [ ] u10 – H9 Son ünsüz 2 ve ulama (final ㄱ ㄷ ㅂ, liaison) + section review
@@ -153,3 +153,4 @@ and sent for review (u02 is released):
 - 2026-12-22 – u04 Hangul: Ünsüzler 2 – ㅂ ㅅ ㅈ ㅎ as 바 사 자 하 and ten words (바다 버스 사자 모자 바지 지도 하나 아버지 주스 도시): 14 items, 2 learn lessons and a unit review, 44 exercises. Draft, not reviewed by a native speaker.
 - 2026-12-22 – u05 Hangul: ㅐ ve ㅔ – ㅐ ㅔ ㅒ ㅖ and eight words (개 새 배 노래 메뉴 가게 시계 얘기): 12 items, 2 learn lessons and a unit review, 44 exercises. ㅐ/ㅔ are contrasted by eye only. Draft, not reviewed by a native speaker.
 - 2026-12-22 – u06 Hangul: Soluklu ünsüzler – ㅋ ㅌ ㅍ ㅊ and nine words (코 커피 토마토 포도 치마 차 기차 카드 피자): 13 items, 2 learn lessons and a unit review, 45 exercises. Plain/aspirated pairs are contrasted by eye only until the TTS audit. Draft, not reviewed by a native speaker.
+- 2026-12-22 – u07 Hangul: Sert ünsüzler – ㄲ ㄸ ㅃ ㅆ ㅉ and nine words (아빠 오빠 토끼 꼬리 아저씨 찌개 또 싸요 짜요): 14 items, 2 learn lessons and a unit review, 44 exercises. Tense/plain/aspirated are contrasted by eye only. Draft, not reviewed by a native speaker.

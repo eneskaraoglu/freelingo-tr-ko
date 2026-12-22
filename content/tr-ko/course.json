@@ -3,7 +3,7 @@
   "sourceLang": "tr",
   "targetLang": "ko",
   "title": "Korece",
-  "contentVersion": 5,
+  "contentVersion": 6,
   "sections": [
     {
       "id": "tr-ko.s1",
@@ -15,7 +15,8 @@
         "u03.json",
         "u04.json",
         "u05.json",
-        "u06.json"
+        "u06.json",
+        "u07.json"
       ]
     },
     {
