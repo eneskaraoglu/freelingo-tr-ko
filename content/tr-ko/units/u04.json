@@ -1,0 +1,78 @@
+{
+  "id": "tr-ko.u04",
+  "sectionId": "tr-ko.s1",
+  "order": 3,
+  "title": "Hangul: Ünsüzler 2",
+  "canDo": "Bütün yalın ünsüzleri okuyabilirim.",
+  "guidebook": "## Dört yeni ünsüz\n\n- **ㅂ** = b: **바**\n- **ㅅ** = s: **사**\n- **ㅈ** = j: **자**\n- **ㅎ** = h: **하**\n\nBunlarla birlikte bütün yalın ünsüzleri öğrenmiş oluyorsun: ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅅ ㅇ ㅈ ㅎ.\n\n## ㅂ ve ㅈ\n\nBu iki ses de ㄱ ve ㄷ gibi davranır. Kelime başında daha serttir: ㅂ p'ye, ㅈ ç'ye yakın duyulur. İki ünlü arasında yumuşar: **아버지** kelimesinde ㅂ b gibi, ㅈ c gibidir.\n\nOkunuşta **j** yazılır ama bu Türkçedeki j değildir; **c** sesini düşün.\n\n## ㅅ sesi\n\nㅅ Türkçedeki s gibidir. Yalnız **ㅣ** ünlüsünden önce ş'ye yakın okunur: **도시** (dosi) kelimesinde son hece \"şi\" gibi duyulur.\n\n## Yabancı kelimeler\n\nKorecede s sesi hece sonunda söylenmez. Yabancı kelimelerin sonundaki s'ye bu yüzden **ㅡ** eklenir: İngilizce \"bus\" → **버스** (beoseu), \"juice\" → **주스** (juseu).\n\n## Kelimeler\n\n- **바다** = deniz, **도시** = şehir, **지도** = harita\n- **버스** = otobüs, **주스** = meyve suyu\n- **모자** = şapka, **바지** = pantolon\n- **사자** = aslan\n- **아버지** = baba\n- **하나** = bir (sayarken)",
+  "lessons": [
+    {
+      "id": "tr-ko.u04.l01",
+      "order": 1,
+      "kind": "learn",
+      "newItemIds": ["item.c_b","item.c_s","item.c_j","item.c_h","item.bada","item.beoseu","item.saja"],
+      "exercises": [
+        {"id":"tr-ko.u04.l01.e01","type":"selectMeaning","itemIds":["item.c_b"],"targetItemIds":["item.c_b"],"direction":"toSource","prompt":"바","choices":["ba","ma","da"],"answerIndex":0},
+        {"id":"tr-ko.u04.l01.e02","type":"selectMeaning","itemIds":["item.c_s"],"targetItemIds":["item.c_s"],"direction":"toSource","prompt":"사","choices":["ja","sa","ga"],"answerIndex":1},
+        {"id":"tr-ko.u04.l01.e03","type":"selectMeaning","itemIds":["item.c_h"],"targetItemIds":["item.c_h"],"direction":"toSource","prompt":"하","choices":["na","ra","ha"],"answerIndex":2},
+        {"id":"tr-ko.u04.l01.e04","type":"selectMeaning","itemIds":["item.c_j"],"targetItemIds":["item.c_j"],"direction":"toTarget","prompt":"ja","choices":["사","자","바"],"answerIndex":1},
+        {"id":"tr-ko.u04.l01.e05","type":"matchPairs","itemIds":["item.c_b","item.c_s","item.c_j","item.c_h"],"targetItemIds":["item.c_b","item.c_s","item.c_j","item.c_h"],"pairs":[{"itemId":"item.c_b","target":"바","source":"ba"},{"itemId":"item.c_s","target":"사","source":"sa"},{"itemId":"item.c_j","target":"자","source":"ja"},{"itemId":"item.c_h","target":"하","source":"ha"}]},
+        {"id":"tr-ko.u04.l01.e06","type":"selectMeaning","itemIds":["item.c_s","item.v_i"],"targetItemIds":["item.c_s"],"direction":"toSource","prompt":"시","choices":["si","ji","hi"],"answerIndex":0},
+        {"id":"tr-ko.u04.l01.e07","type":"selectMeaning","itemIds":["item.bada"],"targetItemIds":["item.bada"],"direction":"toSource","prompt":"바다","choices":["otobüs","deniz","ağaç"],"answerIndex":1},
+        {"id":"tr-ko.u04.l01.e08","type":"selectMeaning","itemIds":["item.beoseu"],"targetItemIds":["item.beoseu"],"direction":"toSource","prompt":"버스","choices":["ülke","aslan","otobüs"],"answerIndex":2},
+        {"id":"tr-ko.u04.l01.e09","type":"listenTap","itemIds":["item.bada"],"targetItemIds":["item.bada"],"answer":"바다","distractors":["버스","나라"],"slowAudio":false},
+        {"id":"tr-ko.u04.l01.e10","type":"selectMeaning","itemIds":["item.saja"],"targetItemIds":["item.saja"],"direction":"toSource","prompt":"사자","choices":["aslan","deniz","tilki"],"answerIndex":0},
+        {"id":"tr-ko.u04.l01.e11","type":"matchPairs","itemIds":["item.bada","item.beoseu","item.saja","item.nara"],"targetItemIds":["item.bada","item.beoseu","item.saja","item.nara"],"pairs":[{"itemId":"item.bada","target":"바다","source":"deniz"},{"itemId":"item.beoseu","target":"버스","source":"otobüs"},{"itemId":"item.saja","target":"사자","source":"aslan"},{"itemId":"item.nara","target":"나라","source":"ülke"}]},
+        {"id":"tr-ko.u04.l01.e12","type":"selectMeaning","itemIds":["item.c_b","item.v_o"],"targetItemIds":["item.c_b"],"direction":"toTarget","prompt":"bo","choices":["조","호","보"],"answerIndex":2},
+        {"id":"tr-ko.u04.l01.e13","type":"listenTap","itemIds":["item.beoseu"],"targetItemIds":["item.beoseu"],"answer":"버스","distractors":["사자","바다"],"slowAudio":false},
+        {"id":"tr-ko.u04.l01.e14","type":"selectMeaning","itemIds":["item.c_h","item.v_eo"],"targetItemIds":["item.c_h"],"direction":"toTarget","prompt":"heo","choices":["호","허","저"],"answerIndex":1},
+        {"id":"tr-ko.u04.l01.e15","type":"typeAnswer","itemIds":["item.bada"],"targetItemIds":["item.bada"],"direction":"toSource","prompt":"바다","answers":["deniz"]}
+      ]
+    },
+    {
+      "id": "tr-ko.u04.l02",
+      "order": 2,
+      "kind": "learn",
+      "newItemIds": ["item.moja","item.baji","item.jido","item.hana","item.abeoji","item.juseu","item.dosi"],
+      "exercises": [
+        {"id":"tr-ko.u04.l02.e01","type":"selectMeaning","itemIds":["item.moja"],"targetItemIds":["item.moja"],"direction":"toSource","prompt":"모자","choices":["şapka","pantolon","ayakkabı"],"answerIndex":0},
+        {"id":"tr-ko.u04.l02.e02","type":"selectMeaning","itemIds":["item.baji"],"targetItemIds":["item.baji"],"direction":"toSource","prompt":"바지","choices":["şapka","pantolon","bacak"],"answerIndex":1},
+        {"id":"tr-ko.u04.l02.e03","type":"matchPairs","itemIds":["item.moja","item.baji","item.gudu","item.saja"],"targetItemIds":["item.moja","item.baji","item.gudu","item.saja"],"pairs":[{"itemId":"item.moja","target":"모자","source":"şapka"},{"itemId":"item.baji","target":"바지","source":"pantolon"},{"itemId":"item.gudu","target":"구두","source":"ayakkabı"},{"itemId":"item.saja","target":"사자","source":"aslan"}]},
+        {"id":"tr-ko.u04.l02.e04","type":"selectMeaning","itemIds":["item.jido"],"targetItemIds":["item.jido"],"direction":"toSource","prompt":"지도","choices":["şehir","deniz","harita"],"answerIndex":2},
+        {"id":"tr-ko.u04.l02.e05","type":"selectMeaning","itemIds":["item.dosi"],"targetItemIds":["item.dosi"],"direction":"toSource","prompt":"도시","choices":["şehir","ülke","harita"],"answerIndex":0},
+        {"id":"tr-ko.u04.l02.e06","type":"selectMeaning","itemIds":["item.dosi"],"targetItemIds":["item.dosi"],"direction":"toTarget","prompt":"şehir","choices":["지도","도시","바다"],"answerIndex":1},
+        {"id":"tr-ko.u04.l02.e07","type":"selectMeaning","itemIds":["item.hana"],"targetItemIds":["item.hana"],"direction":"toSource","prompt":"하나","choices":["anne","bir","baş"],"answerIndex":1},
+        {"id":"tr-ko.u04.l02.e08","type":"selectMeaning","itemIds":["item.abeoji"],"targetItemIds":["item.abeoji"],"direction":"toSource","prompt":"아버지","choices":["anne","abla","baba"],"answerIndex":2},
+        {"id":"tr-ko.u04.l02.e09","type":"selectMeaning","itemIds":["item.juseu"],"targetItemIds":["item.juseu"],"direction":"toSource","prompt":"주스","choices":["meyve suyu","süt","deniz"],"answerIndex":0},
+        {"id":"tr-ko.u04.l02.e10","type":"matchPairs","itemIds":["item.abeoji","item.juseu","item.dosi","item.jido","item.hana"],"targetItemIds":["item.abeoji","item.juseu","item.dosi","item.jido","item.hana"],"pairs":[{"itemId":"item.abeoji","target":"아버지","source":"baba"},{"itemId":"item.juseu","target":"주스","source":"meyve suyu"},{"itemId":"item.dosi","target":"도시","source":"şehir"},{"itemId":"item.jido","target":"지도","source":"harita"},{"itemId":"item.hana","target":"하나","source":"bir"}]},
+        {"id":"tr-ko.u04.l02.e11","type":"listenTap","itemIds":["item.abeoji"],"targetItemIds":["item.abeoji"],"answer":"아버지","distractors":["어머니","아기"],"slowAudio":false},
+        {"id":"tr-ko.u04.l02.e12","type":"selectMeaning","itemIds":["item.juseu"],"targetItemIds":["item.juseu"],"direction":"toTarget","prompt":"meyve suyu","choices":["버스","우유","주스"],"answerIndex":2},
+        {"id":"tr-ko.u04.l02.e13","type":"listenTap","itemIds":["item.jido","item.dosi"],"targetItemIds":["item.jido","item.dosi"],"answer":"지도 도시","distractors":["바다","모자"],"slowAudio":false},
+        {"id":"tr-ko.u04.l02.e14","type":"typeAnswer","itemIds":["item.moja"],"targetItemIds":["item.moja"],"direction":"toSource","prompt":"모자","answers":["şapka"]},
+        {"id":"tr-ko.u04.l02.e15","type":"typeAnswer","itemIds":["item.baji"],"targetItemIds":["item.baji"],"direction":"toSource","prompt":"바지","answers":["pantolon"]}
+      ]
+    },
+    {
+      "id": "tr-ko.u04.l03",
+      "order": 3,
+      "kind": "unitReview",
+      "newItemIds": [],
+      "exercises": [
+        {"id":"tr-ko.u04.l03.e01","type":"matchPairs","itemIds":["item.c_b","item.c_s","item.c_j","item.c_h","item.c_d"],"targetItemIds":["item.c_b","item.c_s","item.c_j","item.c_h","item.c_d"],"pairs":[{"itemId":"item.c_b","target":"바","source":"ba"},{"itemId":"item.c_s","target":"사","source":"sa"},{"itemId":"item.c_j","target":"자","source":"ja"},{"itemId":"item.c_h","target":"하","source":"ha"},{"itemId":"item.c_d","target":"다","source":"da"}]},
+        {"id":"tr-ko.u04.l03.e02","type":"selectMeaning","itemIds":["item.c_j","item.v_eo"],"targetItemIds":["item.c_j"],"direction":"toTarget","prompt":"jeo","choices":["조","저","주"],"answerIndex":1},
+        {"id":"tr-ko.u04.l03.e03","type":"selectMeaning","itemIds":["item.c_b","item.v_u"],"targetItemIds":["item.c_b"],"direction":"toSource","prompt":"부","choices":["bu","bo","beu"],"answerIndex":0},
+        {"id":"tr-ko.u04.l03.e04","type":"selectMeaning","itemIds":["item.c_h","item.v_eu"],"targetItemIds":["item.c_h"],"direction":"toSource","prompt":"흐","choices":["hu","heo","heu"],"answerIndex":2},
+        {"id":"tr-ko.u04.l03.e05","type":"matchPairs","itemIds":["item.bada","item.beoseu","item.saja","item.moja","item.baji"],"targetItemIds":["item.bada","item.beoseu","item.saja","item.moja","item.baji"],"pairs":[{"itemId":"item.bada","target":"바다","source":"deniz"},{"itemId":"item.beoseu","target":"버스","source":"otobüs"},{"itemId":"item.saja","target":"사자","source":"aslan"},{"itemId":"item.moja","target":"모자","source":"şapka"},{"itemId":"item.baji","target":"바지","source":"pantolon"}]},
+        {"id":"tr-ko.u04.l03.e06","type":"listenTap","itemIds":["item.saja"],"targetItemIds":["item.saja"],"answer":"사자","distractors":["모자","바지"],"slowAudio":false},
+        {"id":"tr-ko.u04.l03.e07","type":"selectMeaning","itemIds":["item.hana"],"targetItemIds":["item.hana"],"direction":"toTarget","prompt":"bir","choices":["하나","누나","나라"],"answerIndex":0},
+        {"id":"tr-ko.u04.l03.e08","type":"typeAnswer","itemIds":["item.abeoji"],"targetItemIds":["item.abeoji"],"direction":"toSource","prompt":"아버지","answers":["baba"]},
+        {"id":"tr-ko.u04.l03.e09","type":"typeAnswer","itemIds":["item.jido"],"targetItemIds":["item.jido"],"direction":"toSource","prompt":"지도","answers":["harita"]},
+        {"id":"tr-ko.u04.l03.e10","type":"listenTap","itemIds":["item.juseu"],"targetItemIds":["item.juseu"],"answer":"주스","distractors":["버스","도시"],"slowAudio":false},
+        {"id":"tr-ko.u04.l03.e11","type":"matchPairs","itemIds":["item.jido","item.hana","item.dosi","item.abeoji","item.juseu"],"targetItemIds":["item.jido","item.hana","item.dosi","item.abeoji","item.juseu"],"pairs":[{"itemId":"item.jido","target":"지도","source":"harita"},{"itemId":"item.hana","target":"하나","source":"bir"},{"itemId":"item.dosi","target":"도시","source":"şehir"},{"itemId":"item.abeoji","target":"아버지","source":"baba"},{"itemId":"item.juseu","target":"주스","source":"meyve suyu"}]},
+        {"id":"tr-ko.u04.l03.e12","type":"selectMeaning","itemIds":["item.dosi"],"targetItemIds":["item.dosi"],"direction":"toTarget","prompt":"şehir","choices":["나라","도시","지도"],"answerIndex":1},
+        {"id":"tr-ko.u04.l03.e13","type":"selectMeaning","itemIds":["item.bada"],"targetItemIds":["item.bada"],"direction":"toSource","prompt":"바다","choices":["harita","otobüs","deniz"],"answerIndex":2},
+        {"id":"tr-ko.u04.l03.e14","type":"typeAnswer","itemIds":["item.beoseu"],"targetItemIds":["item.beoseu"],"direction":"toSource","prompt":"버스","answers":["otobüs"]}
+      ]
+    }
+  ]
+}
