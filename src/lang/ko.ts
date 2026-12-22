@@ -29,6 +29,7 @@ const lexSchema = z.strictObject({
 export const ko: LanguageProfile = {
   code: 'ko',
   locale: 'ko',
+  needsOwnKeyboard: true,
   strictWords: new Set(),
   strictSuffixes: [],
   lexSchema,

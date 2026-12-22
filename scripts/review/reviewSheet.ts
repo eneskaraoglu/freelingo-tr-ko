@@ -9,6 +9,10 @@ export function reviewSheet(files: CourseFiles, unitFile: string): string {
   if (!unit) throw new Error(`${unitFile} not found`);
   const items = new Map(files.items.items.map((i) => [i.id, i]));
   const cell = (s: string) => s.replace(/\|/g, '\\|');
+  // The sheet's own words are English; the columns name the course's languages.
+  const languageName = (code: string) => new Intl.DisplayNames(['en'], { type: 'language' }).of(code) ?? code;
+  const target = languageName(files.course.targetLang);
+  const source = languageName(files.course.sourceLang);
   const lines: string[] = [
     `# Review: ${unit.title} (${unit.id})`,
     '',
@@ -20,15 +24,15 @@ export function reviewSheet(files: CourseFiles, unitFile: string): string {
     '',
     '## Words',
     '',
-    '| English | Turkish (all accepted) | Note |',
+    `| ${target} | ${source} (all accepted) | Note |`,
     '|---|---|---|',
   ];
   for (const lesson of unit.lessons) {
     for (const id of lesson.newItemIds) {
       const item = items.get(id);
       if (!item) continue;
-      const english = [item.text, ...(item.variants ?? [])].join(' / ');
-      lines.push(`| ${cell(english)} | ${cell(item.translations.join(', '))} | ${cell(item.note ?? '')} |`);
+      const text = [item.text, ...(item.variants ?? [])].join(' / ');
+      lines.push(`| ${cell(text)} | ${cell(item.translations.join(', '))} | ${cell(item.note ?? '')} |`);
     }
   }
 
@@ -36,7 +40,7 @@ export function reviewSheet(files: CourseFiles, unitFile: string): string {
   for (const lesson of unit.lessons) {
     const sentences = lesson.exercises.map(sentenceLine).filter((s): s is string => s !== null);
     if (sentences.length === 0) continue;
-    lines.push(`### ${lesson.kind === 'unitReview' ? 'Unit review' : `Lesson ${lesson.order}`}`, '', ...sentences.map((s) => `- [ ] ${s}`), '');
+    lines.push(`### ${{ learn: `Lesson ${lesson.order}`, unitReview: 'Unit review', sectionReview: 'Section review' }[lesson.kind]}`, '', ...sentences.map((s) => `- [ ] ${s}`), '');
   }
 
   lines.push('## Rehber', '', unit.guidebook, '');

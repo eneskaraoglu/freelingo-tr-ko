@@ -12,6 +12,13 @@ describe('reviewSheet (native-speaker review, docs/content-review-checklist.md)'
     expect(sheet).toContain('| please | lütfen |');
   });
 
+  it('names the languages of the course in the word table', () => {
+    expect(sheet).toContain('| English | Turkish (all accepted) | Note |');
+    const files = validCourse();
+    files.course.targetLang = 'ko';
+    expect(reviewSheet(files, 'u01.json')).toContain('| Korean | Turkish (all accepted) | Note |');
+  });
+
   it('lists every sentence a learner sees and every answer the app accepts', () => {
     // wordBank, listenTap and typeAnswer sentences with their answers
     expect(sheet).toMatch(/Evet, lütfen\. → Yes, please\./);

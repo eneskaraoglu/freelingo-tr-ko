@@ -1,5 +1,6 @@
 import { buildCourse } from '../../content/buildCourse';
 import { validCourse } from '../../content/__tests__/fixtures';
+import { pairLanguages } from '../../../lang';
 import type { ItemMemory } from '../../types';
 import { buildReviewExercises } from '../reviewExercises';
 
@@ -154,5 +155,65 @@ describe('buildReviewExercises – generated variety (SPEC §5.5, Phase 12 R6)',
     if (ex?.type !== 'selectMeaning') throw new Error('expected selectMeaning');
     expect(ex.choices[0]).toBe('bread');
     expect(new Set(ex.choices).size).toBe(3);
+  });
+});
+
+// Korean: no typing without a Korean keyboard (PROGRESS.md decision 8), letters
+// that sound alike, and many short words with the same text or meaning.
+describe('buildReviewExercises for look-alike words and other scripts', () => {
+  const item = (id: string, text: string, meaning: string, pos: string) => ({
+    id: `item.${id}`,
+    text,
+    translations: [meaning],
+    pos,
+    cefr: 'preA1' as const,
+  });
+  const courseOf = (items: ReturnType<typeof item>[]) => {
+    const files = validCourse();
+    files.items.items.push(...items);
+    return { ...buildCourse(files), languages: pairLanguages('tr', 'ko') };
+  };
+  const extra = [
+    item('v_ae', '애', 'ae', 'letter'),
+    item('v_e', '에', 'e', 'letter'),
+    item('c_ch', '차', 'cha', 'letter'),
+    item('cha', '차', 'çay', 'noun'),
+    item('appa', '아빠', 'baba', 'noun'),
+    item('abeoji', '아버지', 'baba', 'noun'),
+  ];
+  const course = courseOf(extra);
+  const all = new Set([...course.items.keys()]);
+
+  it('asks to choose the word instead of typing it when the language needs its own keyboard', () => {
+    const [ex] = buildReviewExercises(course, [memory('item.appa', 30)], all);
+    expect(ex).toMatchObject({ type: 'selectMeaning', direction: 'toTarget', prompt: 'baba' });
+  });
+
+  it('never offers another word with the same meaning or the same text as a wrong choice', () => {
+    for (const stability of [2, 30]) {
+      for (const [id, other] of [['item.appa', '아버지'], ['item.abeoji', '아빠']] as const) {
+        const [ex] = buildReviewExercises(course, [memory(id, stability)], all);
+        if (ex?.type !== 'selectMeaning') throw new Error('expected selectMeaning');
+        expect(ex.choices).not.toContain(other);
+      }
+    }
+    const small = courseOf([item('c_ch', '차', 'cha', 'letter'), item('cha', '차', 'çay', 'noun')]);
+    const [ex] = buildReviewExercises(small, [memory('item.cha', 2)], all);
+    if (ex?.type !== 'selectMeaning') throw new Error('expected selectMeaning');
+    expect(ex.choices).not.toContain('cha');
+  });
+
+  it('never asks for a single letter by ear, and never uses one as a wrong tile', () => {
+    const [letter] = buildReviewExercises(course, [{ ...memory('item.v_ae', 2), reps: 1 }], all, { listening: true });
+    expect(letter?.type).toBe('selectMeaning');
+    const [word] = buildReviewExercises(course, [{ ...memory('item.appa', 2), reps: 1 }], all, { listening: true });
+    if (word?.type !== 'listenTap') throw new Error('expected listenTap');
+    for (const letterText of ['애', '에']) expect(word.distractors).not.toContain(letterText);
+  });
+
+  it('does not put two words with the same text into one matching exercise', () => {
+    const due = ['item.c_ch', 'item.cha', 'item.v_ae', 'item.appa'].map((id) => memory(id, 2));
+    const types = buildReviewExercises(course, due, all, { groupPairs: true }).map((e) => e.type);
+    expect(types).not.toContain('matchPairs');
   });
 });

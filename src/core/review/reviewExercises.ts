@@ -1,5 +1,6 @@
 import type { Direction } from '../content/direction';
 import type { Course, CourseExercise } from '../content/buildCourse';
+import type { ContentItem } from '../content/schema';
 import { seededShuffle } from '../shuffle';
 import { exerciseKindFor } from '../srs/reviewQueue';
 import type { ItemMemory } from '../types';
@@ -96,7 +97,10 @@ function generatedFor(
   learnedItemIds: ReadonlySet<string>,
   options: ReviewExerciseOptions,
 ): CourseExercise | null {
-  if (exerciseKindFor(memory) === 'production') return generatedTyping(course, memory.itemId);
+  if (exerciseKindFor(memory) === 'production') {
+    const choice = course.languages.target.needsOwnKeyboard ? generatedChoice(course, memory.itemId, 'toTarget') : null;
+    return choice ?? generatedTyping(course, memory.itemId);
+  }
   if (options.listening && memory.reps % 2 === 1) {
     const listen = generatedListen(course, memory.itemId, learnedItemIds);
     if (listen) return listen;
@@ -104,10 +108,18 @@ function generatedFor(
   return generatedChoice(course, memory.itemId, memory.lapses > 0 ? 'toTarget' : 'toSource') ?? generatedTyping(course, memory.itemId);
 }
 
+// Two words a learner cannot tell apart in one exercise: written the same
+// (차 "cha" / 차 "çay") or meaning the same (아빠 / 아버지, "baba").
+const sameTextOrMeaning = (a: ContentItem, b: ContentItem): boolean =>
+  a.text === b.text || a.translations.some((t) => b.translations.includes(t));
+
+// A letter alone is never asked by ear: some sound the same (애 / 에).
+const isLetter = (item: ContentItem): boolean => item.pos === 'letter';
+
 // Words of the other learned items, ranked: same part of speech first.
 function rankedOthers(course: Course, itemId: string) {
   const item = course.items.get(itemId)!;
-  const others = [...course.items.values()].filter((i) => i.id !== itemId);
+  const others = [...course.items.values()].filter((i) => i.id !== itemId && !sameTextOrMeaning(i, item));
   return [
     ...seededShuffle(others.filter((i) => i.pos === item.pos), itemId),
     ...seededShuffle(others.filter((i) => i.pos !== item.pos), itemId),
@@ -140,12 +152,12 @@ function generatedChoice(course: Course, itemId: string, direction: Direction): 
 // Hear the word, build it from tiles; distractor tiles are other learned words.
 function generatedListen(course: Course, itemId: string, learnedItemIds: ReadonlySet<string>): CourseExercise | null {
   const item = course.items.get(itemId);
-  if (!item) return null;
+  if (!item || isLetter(item)) return null;
   const answerWords = new Set(item.text.toLowerCase().split(/\s+/));
   const distractors = [
     ...new Set(
       rankedOthers(course, itemId)
-        .filter((i) => learnedItemIds.has(i.id))
+        .filter((i) => learnedItemIds.has(i.id) && !isLetter(i))
         .flatMap((i) => i.text.split(/\s+/))
         .filter((w) => !answerWords.has(w.toLowerCase())),
     ),
@@ -167,7 +179,7 @@ function generatedListen(course: Course, itemId: string, learnedItemIds: Readonl
 // only due words are rated (SPEC §5.5).
 function generatedPairs(course: Course, itemIds: string[]): CourseExercise | null {
   const items = itemIds.map((id) => course.items.get(id)!);
-  if (new Set(items.map((i) => i.translations[0])).size < items.length) return null; // same meaning twice: not matchable
+  if (items.some((a, i) => items.slice(i + 1).some((b) => sameTextOrMeaning(a, b)))) return null; // not matchable
   return {
     id: `review.pairs.${itemIds.join('+')}`,
     lessonId: REVIEW_LESSON_ID,

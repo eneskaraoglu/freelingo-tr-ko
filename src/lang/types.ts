@@ -14,6 +14,9 @@ export type LanguageProfile = {
   // letters it changes, so the feedback can show the right spelling.
   foldLetters?: (normalized: string) => string;
   specialLetters?: RegExp;
+  // The language is written with a script the learner's keyboard does not
+  // have (Hangul): generated exercises let them choose a word, not type it.
+  needsOwnKeyboard?: boolean;
   // Learning targets: never accepted as a typo, typed or expected (§6.4).
   strictWords: ReadonlySet<string>;
   // Two words that differ only by one of these endings are never a typo.

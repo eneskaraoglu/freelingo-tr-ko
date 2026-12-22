@@ -407,6 +407,12 @@ For review and practice sessions (§5.5), `selectMeaning`, `matchPairs`,
 generated from `Item.text` and `Item.translations` alone. Sentence
 exercises always come from authored content.
 
+- A target language with its own keyboard (`needsOwnKeyboard` in its profile,
+  Korean) gets "choose the word" instead of generated typing.
+- Wrong choices and pairs never share the text or a meaning with the asked
+  word (아빠 / 아버지 are both *baba*).
+- Single letters (`pos: "letter"`) are never asked by ear.
+
 Sheet drills (§8.12) are the other generated kind: `fillBlank`,
 `selectMeaning` and `wordBank` built from a sheet's rows, with empty
 `itemIds` and `targetItemIds`, so they never rate word memory.
