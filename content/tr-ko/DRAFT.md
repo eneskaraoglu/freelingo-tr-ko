@@ -13,6 +13,7 @@ reviewed them yet** (CLAUDE.md "Content rules", PROGRESS.md decision 5).
 - `u07.json` – Hangul: Sert ünsüzler: ㄲ ㄸ ㅃ ㅆ ㅉ and nine words.
 - `u08.json` – Hangul: Bileşik ünlüler: ㅘ ㅝ ㅟ ㅢ ㅚ ㅙ ㅞ and eleven words.
 - `u09.json` – Hangul: Son ünsüz 1: final ㄴ ㅁ ㅇ ㄹ and thirteen words.
+- `u10.json` – Hangul: Son ünsüz 2 ve ulama: final ㄱ ㄷ ㅂ, the seven final sounds, liaison, twelve words, section review.
 
 Release rule (owner, 2026-12-22): draft units may be part of internal and
 closed testing releases, but **never of a production release** before the

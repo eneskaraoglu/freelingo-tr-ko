@@ -1,6 +1,6 @@
 # Progress
 
-Current phase: **Phase 7 – Hangul module** (owner's order, 2026-12-22)
+Current phase: **Phase 7 – Hangul module**: units done 2026-12-22, next the release for closed testing, then the open tasks of Phases 3–5
 
 Rule: one task per session. Tick the box, add a log line, commit.
 
@@ -88,7 +88,7 @@ Hangul units, one per session, each passing `validate:content` (u01 = H1 is rele
 - [x] u07 – H6 Sert ünsüzler (ㄲ ㄸ ㅃ ㅆ ㅉ)
 - [x] u08 – H7 Bileşik ünlüler (ㅘ ㅝ ㅟ ㅢ ㅚ ㅙ ㅞ)
 - [x] u09 – H8 Son ünsüz 1 (final ㄴ ㅁ ㅇ ㄹ)
-- [ ] u10 – H9 Son ünsüz 2 ve ulama (final ㄱ ㄷ ㅂ, liaison) + section review
+- [x] u10 – H9 Son ünsüz 2 ve ulama (final ㄱ ㄷ ㅂ, liaison) + section review
 - [ ] Onboarding "Hangul okuyabiliyorum" jump
 
 ## Phase 8 – Korean A1 course
@@ -156,3 +156,4 @@ and sent for review (u02 is released):
 - 2026-12-22 – u07 Hangul: Sert ünsüzler – ㄲ ㄸ ㅃ ㅆ ㅉ and nine words (아빠 오빠 토끼 꼬리 아저씨 찌개 또 싸요 짜요): 14 items, 2 learn lessons and a unit review, 44 exercises. Tense/plain/aspirated are contrasted by eye only. Draft, not reviewed by a native speaker.
 - 2026-12-22 – u08 Hangul: Bileşik ünlüler – ㅘ ㅝ ㅟ ㅢ ㅚ ㅙ ㅞ and eleven words (사과 뭐 귀 의사 의자 회사 과자 돼지 왜 가위 웨이터): 18 items, 3 learn lessons and a unit review, 59 exercises. ㅙ/ㅚ/ㅞ are contrasted by eye only. Draft, not reviewed by a native speaker.
 - 2026-12-22 – u09 Hangul: Son ünsüz 1 – final ㄴ ㅁ ㅇ ㄹ (안 암 앙 알) and thirteen words (산 눈 문 밤 봄 엄마 강 방 빵 물 말 서울 한글): 17 items, 2 learn lessons and a unit review, 45 exercises. Draft, not reviewed by a native speaker.
+- 2026-12-22 – u10 Hangul: Son ünsüz 2 ve ulama – final ㄱ ㄷ ㅂ (악 앋 압), the seven final sounds, liaison and twelve words (책 밖 부엌 밥 집 앞 옷 낮 꽃 한국어 음악 있어요): 15 items, 2 learn lessons, a unit review and the section review, 60 exercises. The Hangul module (H1–H9) is complete. Draft, not reviewed by a native speaker.

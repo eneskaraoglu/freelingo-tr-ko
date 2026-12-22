@@ -124,12 +124,16 @@ with the same Korean text.
 
 | Text | Meanings in the course |
 |---|---|
+| 차 | letter ㅊ and *çay / araba* (u06) |
+| 왜 | letter ㅙ and *neden* (u08) |
+| 위 | letter ㅟ (u08), *üst* (u13) |
+| 사 | letter ㅅ (u04), 4 (u14) |
 | 이 | letter ㅣ (u01), *bu* (u12), 2 (u14) |
 | 오 | letter ㅗ (u01), 5 (u14) |
 | 저 | *ben* (u02), *o, şuradaki* (u12) |
 | 일 | 1, day of the month (u14); 일해요 *çalışıyor* (u15) |
 | 개 | *köpek* (u05), counter *tane* (u17) |
-| 안 | *iç* (u13), *-me* negation (u20) |
+| 안 | final ㄴ (u09), *iç* (u13), *-me* negation (u20) |
 | 분 | *dakika* (u18); as the honorific counter for people only in guidebooks |
 | 배, 차, 눈, 밤, 말, 다리 | one item each; the second meaning (배 *gemi / armut / karın*, 차 *çay / araba*, 눈 *kar / göz*, 밤 *gece / kestane*, 말 *söz / at*, 다리 *bacak / köprü*) goes into `translations` or the note |
 
